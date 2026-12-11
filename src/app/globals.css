@@ -18,7 +18,14 @@ body {
   margin: 0;
   background: #f6efe2;
   color: #0b0b0b;
-  overflow-x: hidden;
+  overflow-x: clip;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
 }
 
 /* Subtle film grain overlay */
@@ -32,6 +39,58 @@ body {
     -2px 0 0 rgba(35, 228, 203, 0.38),
     2px 0 0 rgba(217, 108, 255, 0.35),
     0 2px 24px rgba(210, 244, 242, 0.22);
+}
+
+@keyframes listFadeInScale {
+  0% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.list-cursor-image {
+  animation: listFadeInScale 0.5s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+}
+
+@keyframes moveAlongShowreel {
+  0% {
+    offset-distance: -100%;
+  }
+  100% {
+    offset-distance: 0%;
+  }
+}
+
+.showreel-marquee-char {
+  animation: moveAlongShowreel 12s linear infinite;
+  font-size: 18px;
+  font-weight: 500;
+  left: 0;
+  offset-anchor: bottom;
+  offset-path: path("M29.5684 182H274.432C290.14 182 304 169 304 152.286V29.7143C304 13 291.064 0 274.432 0H29.5684C12.9362 0 0 13 0 29.7143V152.286C0 169 13.8602 182 29.5684 182Z");
+  offset-rotate: auto 180deg;
+  position: absolute;
+  top: 0;
+  color: #fafafa;
+}
+
+@keyframes projectFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.project-fade-enter {
+  animation: projectFadeIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {

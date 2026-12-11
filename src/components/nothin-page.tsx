@@ -3,7 +3,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import Lenis from 'lenis';
 import NothinHero from '@/components/nothin-hero';
 import {
   CLIENT_CLUSTERS,
@@ -104,15 +103,6 @@ export default function NothinPage() {
   }, []);
 
   useEffect(() => {
-    const lenis = new Lenis({ lerp: 0.085, smoothWheel: true });
-    let rafId = 0;
-    const raf = (time: number) => {
-      lenis.raf(time);
-      rafId = requestAnimationFrame(raf);
-    };
-    rafId = requestAnimationFrame(raf);
-    lenis.on('scroll', ScrollTrigger.update);
-
     const videoEl = videoRef.current;
     if (videoEl) {
       videoEl.muted = true;
@@ -246,9 +236,7 @@ export default function NothinPage() {
     }, rootRef);
 
     return () => {
-      cancelAnimationFrame(rafId);
       ctx.revert();
-      lenis.destroy();
     };
   }, [activeCategory, isDesktop]);
 

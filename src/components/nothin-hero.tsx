@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
 import * as THREE from 'three';
 
 type MaterialStyle = 'gold-balloon' | 'donut' | 'chrome' | 'purple-foil' | 'cloud';
@@ -754,20 +755,29 @@ export default function NothinHero({ lang: controlledLang, onLangChange }: Nothi
           </a>
         </div>
 
-        <button
-          type="button"
-          onClick={() => setMenuOpen((prev) => !prev)}
-          aria-expanded={menuOpen}
-          className="pointer-events-auto flex items-center gap-2 font-mono text-[11px] font-bold tracking-[0.08em] text-[#0B0B0B] transition-opacity hover:opacity-70"
-        >
-          <span>MENU</span>
-          <span className="grid grid-cols-2 gap-0.5" aria-hidden="true">
-            <span className="h-1 w-1 rounded-[1px] bg-[#0B0B0B]" />
-            <span className="h-1 w-1 rounded-[1px] bg-[#0B0B0B]" />
-            <span className="h-1 w-1 rounded-[1px] bg-[#0B0B0B]" />
-            <span className="h-1 w-1 rounded-[1px] bg-[#0B0B0B]" />
-          </span>
-        </button>
+        <div className="pointer-events-auto flex items-center gap-5">
+          <Link
+            href="/reels"
+            className="font-mono text-[11px] font-bold tracking-[0.08em] text-[#0B0B0B] underline-offset-4 transition-opacity hover:underline hover:opacity-70"
+          >
+            REELS
+          </Link>
+
+          <button
+            type="button"
+            onClick={() => setMenuOpen((prev) => !prev)}
+            aria-expanded={menuOpen}
+            className="flex items-center gap-2 font-mono text-[11px] font-bold tracking-[0.08em] text-[#0B0B0B] transition-opacity hover:opacity-70"
+          >
+            <span>MENU</span>
+            <span className="grid grid-cols-2 gap-0.5" aria-hidden="true">
+              <span className="h-1 w-1 rounded-[1px] bg-[#0B0B0B]" />
+              <span className="h-1 w-1 rounded-[1px] bg-[#0B0B0B]" />
+              <span className="h-1 w-1 rounded-[1px] bg-[#0B0B0B]" />
+              <span className="h-1 w-1 rounded-[1px] bg-[#0B0B0B]" />
+            </span>
+          </button>
+        </div>
       </header>
 
       <footer className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex items-center justify-between px-6 pb-6 sm:px-10 sm:pb-7">
@@ -841,9 +851,9 @@ export default function NothinHero({ lang: controlledLang, onLangChange }: Nothi
               <a href="#work" onClick={() => setMenuOpen(false)} className="hover:opacity-70">
                 WORK
               </a>
-              <a href="#collections" onClick={() => setMenuOpen(false)} className="hover:opacity-70">
-                COLLECTIONS
-              </a>
+              <Link href="/reels" onClick={() => setMenuOpen(false)} className="hover:opacity-70">
+                REELS
+              </Link>
               <a href="mailto:info@obsidiansix.com" onClick={() => setMenuOpen(false)} className="hover:opacity-70">
                 CONTACT
               </a>

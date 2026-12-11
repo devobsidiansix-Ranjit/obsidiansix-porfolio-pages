@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import './globals.css';
+import LenisProvider from '@/components/lenis-provider';
 
 export const metadata: Metadata = {
   title: 'Active Theory Work Page Recreation',
@@ -7,5 +8,11 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body>{children}</body></html>;
+  return (
+    <html lang="en">
+      <body>
+        <LenisProvider>{children}</LenisProvider>
+      </body>
+    </html>
+  );
 }
