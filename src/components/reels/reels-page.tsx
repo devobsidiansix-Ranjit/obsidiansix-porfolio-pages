@@ -5,8 +5,8 @@ import Link from 'next/link';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { REEL_PROJECTS, type ReelProject } from '@/lib/reels-projects';
-import ReelsSpiralCanvas, { createReelPosterDataUrl } from '@/components/reels-spiral-canvas';
-import FullscreenVideoPlayer from '@/components/fullscreen-video-player';
+import ReelsSpiralCanvas, { createReelPosterDataUrl } from '@/components/reels/reels-spiral-canvas';
+import FullscreenVideoPlayer from '@/components/common/fullscreen-video-player';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -196,6 +196,8 @@ function useRealAudioEngine() {
 
 export default function ReelsPage() {
   const [entered, setEntered] = useState(false);
+  const [loaderStage, setLoaderStage] = useState<0 | 1 | 2>(0);
+  const [loaderLeaving, setLoaderLeaving] = useState(false);
   const [loadPct, setLoadPct] = useState(0);
   const [viewMode, setViewMode] = useState<'spiral' | 'list'>('spiral');
   const [menuOpen, setMenuOpen] = useState(false);
@@ -222,6 +224,7 @@ export default function ReelsPage() {
   } | null>(null);
 
   const mainRef = useRef<HTMLElement>(null);
+  const loaderRef = useRef<HTMLDivElement>(null);
   const listWrapperRef = useRef<HTMLDivElement>(null);
   const listLeavingRef = useRef(false);
   const projectInfosRef = useRef<HTMLDivElement>(null);
@@ -233,17 +236,72 @@ export default function ReelsPage() {
   const { soundOn, startAudio, toggleSound, playSound } = useRealAudioEngine();
 
   useEffect(() => {
+    if (entered || !loaderRef.current) return;
     const obj = { val: 0 };
-    const tween = gsap.to(obj, {
-      val: 100,
-      duration: 1.0,
-      ease: 'power2.out',
-      onUpdate: () => setLoadPct(Math.round(obj.val)),
-    });
-    return () => {
-      tween.kill();
-    };
-  }, []);
+    const ctx = gsap.context(() => {
+      gsap.to(obj, {
+        val: 100,
+        duration: 2.3,
+        ease: 'power2.out',
+        onUpdate: () => setLoadPct(Math.round(obj.val)),
+      });
+
+      const tl = gsap.timeline();
+      // Continuous single-flow physics:
+      // 1. Blue dot shoots UP -> drops DOWN straight INTO the geometric box + "hey !"
+      tl.set('.loader-dot', { y: 0, scaleX: 1, scaleY: 1, opacity: 1 })
+        .set('.loader-box', { scaleX: 0.25, scaleY: 0.45, opacity: 0, borderRadius: '14px' })
+        .set('.loader-smiley', { scale: 0.35, y: 14, opacity: 0 })
+        .set('.loader-text-hey', { yPercent: 100, opacity: 0 })
+        .set('.loader-text-brand', { yPercent: 100, opacity: 0 })
+        .set('.loader-final-line', { yPercent: -100, opacity: 0 })
+        // Dot shoots up
+        .to('.loader-dot', { y: -92, scaleY: 1.28, scaleX: 0.84, duration: 0.3, ease: 'power3.out' })
+        .to('.loader-text-hey', { yPercent: 0, opacity: 1, duration: 0.26, ease: 'power3.out' }, '<0.04')
+        // Dot falls down straight into the box
+        .to('.loader-dot', { y: 0, scaleY: 0.72, scaleX: 1.25, duration: 0.22, ease: 'power2.in' })
+        // Impact! Dot gets absorbed inside box while box bursts outward from impact
+        .to('.loader-dot', { scale: 0.2, opacity: 0, duration: 0.14, ease: 'power2.in' }, '>-0.03')
+        .to(
+          '.loader-box',
+          { scaleX: 1.06, scaleY: 1.04, opacity: 1, duration: 0.24, ease: 'power3.out' },
+          '<'
+        )
+        .to('.loader-box', { scaleX: 1, scaleY: 1, duration: 0.18, ease: 'power2.out' })
+        .to('.loader-text-hey', { yPercent: -100, opacity: 0, duration: 0.18, ease: 'power2.in' }, '<')
+        .to(
+          '.loader-text-brand',
+          { yPercent: 0, opacity: 1, duration: 0.28, ease: 'power3.out' },
+          '<0.08'
+        )
+        // 3. Box contracts/morphs while smiley sphere pops OUT from inside the box!
+        .to(
+          '.loader-box',
+          { scaleX: 0.55, scaleY: 0.78, borderRadius: '9999px', opacity: 0, duration: 0.28, ease: 'power2.inOut' },
+          '>0.15'
+        )
+        .to(
+          '.loader-smiley',
+          { scale: 1, y: 0, opacity: 1, duration: 0.52, ease: 'elastic.out(1, 0.52)' },
+          '<0.06'
+        )
+        .to('.loader-text-brand', { yPercent: -100, opacity: 0, duration: 0.2, ease: 'power2.in' }, '<')
+        .call(() => setLoaderStage(2))
+        .to(
+          '.loader-final-line',
+          {
+            yPercent: 0,
+            opacity: 1,
+            stagger: { each: 0.09 },
+            duration: 0.55,
+            ease: 'power1.out',
+          },
+          '-=0.3'
+        );
+    }, loaderRef);
+
+    return () => ctx.revert();
+  }, [entered]);
 
   // Exact pacomepertant.com ProjectList enter animation (y: -30, opacity: 0, scaleY: 0.5 -> 0, 1, 1)
   useEffect(() => {
@@ -634,8 +692,13 @@ export default function ReelsPage() {
   }, [activeFullscreenVideo, menuOpen, selectedReel, closeProjectInfos, stepProjectInfos, playSound]);
 
   const enterExperience = (withSound: boolean) => {
+    if (loaderLeaving) return;
     if (withSound) startAudio();
-    setEntered(true);
+    else playSound('click');
+    setLoaderLeaving(true);
+    setTimeout(() => {
+      setEntered(true);
+    }, 520);
   };
 
   const nextProject = useMemo(() => {
@@ -657,44 +720,124 @@ export default function ReelsPage() {
         backgroundSize: '44px 44px',
       }}
     >
-      {/* Audio-Visual Gateway */}
+      {/* Exact pacomepertant.com LoaderTimeline (blue dot up/down -> box -> smiley, ObsidianSix) */}
       {!entered && (
-        <div className="fixed inset-0 z-50 flex flex-col items-center justify-between bg-[#0b0b0c] px-6 py-10 text-center">
-          <div className="flex w-full max-w-6xl items-center justify-between font-mono text-[10px] tracking-[0.16em] text-zinc-400">
-            <span>OBSIDIAN SIX // REELS</span>
-            <span>{String(loadPct).padStart(3, '0')}</span>
-          </div>
+        <div
+          ref={loaderRef}
+          className={`loader fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#0a0a0a] px-[20px] text-center text-[#fafafa] transition-transform duration-500 ${
+            loaderLeaving ? 'translate-y-full' : 'translate-y-0'
+          }`}
+          style={{ transitionTimingFunction: 'cubic-bezier(0.455, 0.03, 0.515, 0.955)' }}
+        >
+          {/* Morphing Center Emblem Stack */}
+          <div
+            className={`relative mb-[24px] flex h-[88px] w-[140px] items-center justify-center transition-opacity duration-300 ${
+              loaderLeaving ? 'opacity-0' : 'opacity-100'
+            }`}
+          >
+            {/* Stage 0: Blue dot (shoots up then drops down) */}
+            <div className="loader-dot absolute h-[44px] w-[44px] rounded-full bg-[#0018ff] shadow-[0_0_28px_rgba(0,24,255,0.55)]" />
 
-          <div className="max-w-xl">
-            <p className="font-mono text-[10px] tracking-[0.22em] text-emerald-300">
-              MOTION &amp; SOUND ARCHIVE
-            </p>
-            <h1 className="mt-4 text-4xl font-light tracking-tight text-white sm:text-6xl">
-              RHYTHM, MOTION
-              <br />
-              &amp; NARRATIVE.
-            </h1>
+            {/* Stage 1: Geometric rounded box (starts hidden with opacity-0 to prevent FOUC) */}
+            <div className="loader-box absolute h-[68px] w-[124px] overflow-hidden rounded-[14px] bg-[#0d1042] opacity-0 shadow-2xl">
+              <div className="absolute -left-2 -top-2 h-12 w-12 rounded-full bg-[#06092e]" />
+              <div className="absolute right-0 top-0 h-full w-[58%] bg-[#2234ff]" />
+              <div className="absolute right-6 top-0 h-5 w-8 rounded-b-full bg-[#21ffc0]" />
+              <div
+                className="absolute bottom-0 right-0 h-10 w-14 bg-[#ff4b2b]"
+                style={{ clipPath: 'polygon(100% 0, 0 100%, 100% 100%)' }}
+              />
+            </div>
 
-            <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-              <button
-                type="button"
-                onClick={() => enterExperience(true)}
-                className="rounded-full bg-[#f4eee4] px-7 py-3.5 font-mono text-[10px] font-semibold tracking-[0.12em] text-[#0b0b0c] transition hover:scale-[1.03]"
-              >
-                ENTER WITH SOUND
-              </button>
-              <button
-                type="button"
-                onClick={() => enterExperience(false)}
-                className="rounded-full border border-white/25 px-7 py-3.5 font-mono text-[10px] tracking-[0.12em] text-zinc-300 transition hover:border-white hover:text-white"
-              >
-                ENTER WITHOUT SOUND
-              </button>
+            {/* Stage 2: Glowing 3D green-teal smiley sphere (starts hidden with opacity-0) */}
+            <div
+              className="loader-smiley absolute grid h-[80px] w-[80px] place-items-center rounded-full opacity-0 shadow-[0_0_32px_rgba(33,255,192,0.3)]"
+              style={{
+                background:
+                  'radial-gradient(circle at 35% 28%, #d9f99d 0%, #21ffc0 34%, #065f46 72%, #050505 100%)',
+              }}
+            >
+              <svg viewBox="0 0 32 32" className="h-12 w-12 text-[#052e2b]" fill="none">
+                <ellipse cx="11.5" cy="12" rx="2.1" ry="2.7" fill="currentColor" />
+                <ellipse cx="20.5" cy="12" rx="2.1" ry="2.7" fill="currentColor" />
+                <path
+                  d="M8.8 17.4C11.2 22.2 20.8 22.2 23.2 17.4"
+                  stroke="currentColor"
+                  strokeWidth="2.3"
+                  strokeLinecap="round"
+                />
+              </svg>
             </div>
           </div>
 
-          <p className="font-mono text-[9px] tracking-[0.16em] text-zinc-500">
-            SPIRAL &amp; LIST ARCHIVE · OBSIDIAN SIX
+          {/* Masked text stage ("hey !" -> "we're ObsidianSix" -> "motion & sound studio") */}
+          <div
+            className={`relative mb-[32px] h-[58px] w-full max-w-[320px] overflow-hidden text-[24px] font-medium leading-[1.2] tracking-[-0.04em] transition-opacity duration-300 ${
+              loaderLeaving ? 'opacity-0' : 'opacity-100'
+            }`}
+          >
+            <p className="loader-text-hey absolute inset-x-0 top-0 m-0 opacity-0">hey !</p>
+            <p className="loader-text-brand absolute inset-x-0 top-0 m-0 opacity-0">
+              we&apos;re ObsidianSix
+            </p>
+            <p className="m-0 flex flex-col items-center">
+              <span className="block overflow-hidden">
+                <span className="loader-final-line block opacity-0">motion &amp; sound studio</span>
+              </span>
+              <span className="block overflow-hidden">
+                <span className="loader-final-line block opacity-0">by ObsidianSix</span>
+              </span>
+            </p>
+          </div>
+
+          {/* "enter with sound •" white pill */}
+          <button
+            type="button"
+            onClick={() => enterExperience(true)}
+            className={`group inline-flex items-center whitespace-nowrap rounded-[50px] bg-[#fafafa] px-[18px] py-[14px] text-[18px] font-medium leading-none text-[#0a0a0a] transition-all duration-300 hover:scale-[1.04] ${
+              loaderStage === 2 && !loaderLeaving
+                ? 'pointer-events-auto opacity-100'
+                : 'pointer-events-none opacity-0'
+            }`}
+          >
+            <span className="inline-flex items-center">
+              {'enter with sound'.split('').map((ch, idx) => (
+                <span
+                  key={idx}
+                  className="inline-block transition-transform duration-200 group-hover:-translate-y-0.5"
+                  style={{ transitionDelay: `${idx * 12}ms` }}
+                >
+                  {ch === ' ' ? '\u00A0' : ch}
+                </span>
+              ))}
+            </span>
+            <span
+              aria-hidden="true"
+              className="ml-[8px] inline-block h-[6px] w-[6px] rounded-full bg-[#0a0a0a]"
+            />
+          </button>
+
+          {/* Bottom "enter without sound" link */}
+          <button
+            type="button"
+            onClick={() => enterExperience(false)}
+            className={`group absolute bottom-[30px] cursor-pointer text-[14px] font-normal tracking-[-0.02em] text-[#fafafa] transition-all duration-300 ${
+              loaderStage === 2 && !loaderLeaving
+                ? 'pointer-events-auto translate-y-0 opacity-70 hover:opacity-100'
+                : 'pointer-events-none translate-y-[20px] opacity-0'
+            }`}
+          >
+            enter without sound
+            <span className="block h-[1px] w-full origin-right scale-x-0 bg-[#fafafa] transition-transform duration-150 ease-in-out group-hover:origin-left group-hover:scale-x-100" />
+          </button>
+
+          {/* Bottom-left percentage counter (0 -> 100) */}
+          <p
+            className={`percentage pointer-events-none fixed bottom-[30px] left-[30px] m-0 text-[18px] font-medium tabular-nums text-[#fafafa] transition-opacity duration-300 ${
+              loaderStage === 2 || loaderLeaving ? 'opacity-0' : 'opacity-70'
+            }`}
+          >
+            {loadPct}
           </p>
         </div>
       )}

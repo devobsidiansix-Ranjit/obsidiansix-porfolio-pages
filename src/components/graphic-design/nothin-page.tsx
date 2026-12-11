@@ -3,7 +3,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import NothinHero from '@/components/nothin-hero';
+import NothinHero from '@/components/graphic-design/nothin-hero';
+import RevealText from '@/components/common/reveal-text';
+import ScrollToTop from '@/components/common/scroll-to-top';
 import {
   CLIENT_CLUSTERS,
   type ArtworkItem,
@@ -67,7 +69,6 @@ function SpecimenPlate({
 }
 
 export default function NothinPage() {
-  const [lang, setLang] = useState<'FR' | 'ENG'>('ENG');
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>('ALL');
   const [selectedClient, setSelectedClient] = useState<ClientCluster | null>(null);
   const [isDesktop, setIsDesktop] = useState(true);
@@ -78,6 +79,7 @@ export default function NothinPage() {
   const videoBoxRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const worksSectionRef = useRef<HTMLElement>(null);
+  const [isWorksDark, setIsWorksDark] = useState(false);
 
   const allArtworks = useMemo(
     () =>
@@ -115,6 +117,15 @@ export default function NothinPage() {
     }
 
     const ctx = gsap.context(() => {
+      if (worksSectionRef.current) {
+        ScrollTrigger.create({
+          trigger: worksSectionRef.current,
+          start: 'top 68%',
+          onEnter: () => setIsWorksDark(true),
+          onLeaveBack: () => setIsWorksDark(false),
+        });
+      }
+
       if (brandMarkRef.current) {
         gsap.set(brandMarkRef.current, { autoAlpha: 0 });
         ScrollTrigger.create({
@@ -240,51 +251,54 @@ export default function NothinPage() {
     };
   }, [activeCategory, isDesktop]);
 
-  const copy =
-    lang === 'FR'
-      ? {
-          headline: ['La plupart des marques', 'produisent du contenu.', 'Nous créons des systèmes.'],
-          sideStep: '(Design Graphique)',
-          sideBody:
-            'Les visuels sont partout ; ce qui est rare, c’est la clarté. Une identité défend une idée, un packaging marque les esprits, et le design transforme une marque.',
-          worksStatement: ['Les bonnes marques communiquent.', 'Les meilleures surprennent.'],
-        }
-      : {
-          headline: ['Most brands', 'produce content.', 'We design systems.'],
-          sideStep: '(Graphic Design)',
-          sideBody:
-            'Visuals are everywhere; what is rare is clarity. An identity defends an idea, packaging commands the shelf, and craft makes a brand unforgettable.',
-          worksStatement: ['Good brands communicate.', 'The best ones surprise.'],
-        };
+  const copy = {
+    headline: ['Most brands', 'produce content.', 'We design systems.'],
+    sideStep: '(Graphic Design)',
+    sideBody:
+      'Visuals are everywhere; what is rare is clarity. An identity defends an idea, packaging commands the shelf, and craft makes a brand unforgettable.',
+    worksStatement: ['Good brands communicate.', 'The best ones surprise.'],
+  };
 
   return (
-    <div ref={rootRef} className="relative w-full bg-[#F6EFE2] font-sans text-[#0B0B0B]">
+    <div
+      ref={rootRef}
+      className={`relative w-full font-sans transition-colors duration-700 ease-out ${
+        isWorksDark ? 'bg-[#0B0B0B] text-[#F6EFE2]' : 'bg-white text-[#0B0B0B]'
+      }`}
+    >
       {/* Fixed ObsidianSix Mark 06 */}
       <a
         ref={brandMarkRef}
         href="#top"
         aria-label="ObsidianSix Graphic Design"
-        className="fixed left-6 top-6 z-40 rounded-full bg-[#F6EFE2]/80 px-2.5 py-0.5 font-display text-sm font-black tracking-tighter text-[#0B0B0B] backdrop-blur-sm sm:left-10 sm:top-7"
+        className={`fixed left-6 top-6 z-40 rounded-full px-2.5 py-0.5 font-display text-sm font-black tracking-tighter backdrop-blur-sm transition-colors duration-700 ease-out sm:left-10 sm:top-7 ${
+          isWorksDark ? 'bg-[#0B0B0B]/80 text-[#F6EFE2]' : 'bg-white/80 text-[#0B0B0B]'
+        }`}
       >
         06
       </a>
 
-      {/* SECTION 1: WebGL Fluid Reveal Hero ("GRAPHIC") */}
+      {/* SECTION 1 & 2: WebGL Fluid Reveal Hero ("GRAPHIC") + Editorial Statement & Showreel */}
       <div id="top">
-        <NothinHero lang={lang} onLangChange={setLang} />
-      </div>
-
-      {/* SECTION 2: Editorial Statement + .section.showreel */}
-      <section
-        ref={showreelSectionRef}
-        className="section showreel relative bg-[#F6EFE2] px-5 pb-16 pt-16 sm:px-10 sm:pt-24 lg:pb-24"
-      >
-        <div className="lg:sticky lg:top-0 lg:flex lg:min-h-screen lg:flex-col lg:justify-between lg:py-8">
-          <h2 className="reveal-block mb-10 max-w-3xl text-4xl font-medium leading-[1.04] tracking-[-0.03em] text-[#0B0B0B] sm:text-6xl lg:mb-8 lg:text-[66px]">
-            {copy.headline.map((line) => (
-              <span key={line} className="block overflow-clip">
-                <span className="line-child block">{line}</span>
-              </span>
+        <NothinHero>
+          <section
+            ref={showreelSectionRef}
+            className="section showreel relative bg-transparent px-5 pb-16 pt-16 sm:px-10 sm:pt-24 lg:pb-24"
+          >
+        <div className="lg:flex lg:min-h-screen lg:flex-col lg:justify-between lg:py-8">
+          <h2 className="relative z-20 mb-10 max-w-3xl mix-blend-difference text-4xl font-medium leading-[1.04] tracking-[-0.03em] text-white sm:text-6xl lg:mb-8 lg:text-[66px]">
+            {copy.headline.map((line, i) => (
+              <RevealText
+                key={line}
+                as="span"
+                mode="words"
+                duration={1.0}
+                stagger={0.05}
+                delay={i * 0.12}
+                className="block"
+              >
+                {line}
+              </RevealText>
             ))}
           </h2>
 
@@ -305,60 +319,83 @@ export default function NothinPage() {
               />
             </div>
 
-            <div className="video-showreel-flip p-m reveal-block relative left-auto z-0 flex flex-col gap-6 p-0 lg:absolute lg:bottom-0 lg:left-0 lg:max-w-[56%] lg:gap-[6.25rem] lg:pb-2">
-              <div className="line-mask-child-mask overflow-clip">
-                <div className="line-child font-mono text-xs tracking-[0.04em] text-[#0B0B0B]/70 sm:text-sm">
-                  {copy.sideStep}
-                </div>
-              </div>
+            <div className="video-showreel-flip p-m relative left-auto z-20 flex flex-col gap-6 p-0 mix-blend-difference text-white lg:absolute lg:bottom-0 lg:left-0 lg:max-w-[56%] lg:gap-[6.25rem] lg:pb-2">
+              <RevealText
+                mode="block"
+                duration={0.9}
+                className="font-mono text-xs tracking-[0.04em] text-white/75 sm:text-sm"
+              >
+                {copy.sideStep}
+              </RevealText>
 
-              <div className="text-block-2 line-mask-child-mask overflow-clip">
-                <div className="line-child text-xl font-medium leading-[1.25] tracking-[-0.02em] text-[#0B0B0B] sm:text-3xl lg:text-[32px]">
-                  {copy.sideBody}
-                </div>
-              </div>
+              <RevealText
+                mode="words"
+                duration={0.95}
+                stagger={0.035}
+                delay={0.1}
+                className="text-block-2 text-xl font-medium leading-[1.25] tracking-[-0.02em] text-white sm:text-3xl lg:text-[32px]"
+              >
+                {copy.sideBody}
+              </RevealText>
             </div>
           </div>
         </div>
-      </section>
+          </section>
+        </NothinHero>
+      </div>
 
       {/* SECTION 3: Exact noth.in/fr Dark WORKS Section (12-Col Staggered Grid + Dual Scroll Parallax + Clip-Path Reveal) */}
       <section
         id="work"
         ref={worksSectionRef}
-        className="section works relative bg-[#0B0B0B] px-5 pb-32 pt-20 text-[#F6EFE2] sm:px-10 sm:pt-28"
+        className="section works relative bg-transparent px-5 pb-32 pt-20 text-[#F6EFE2] sm:px-10 sm:pt-28"
       >
         {/* Top Header matching media_1796988347661_a73921ca.jpg */}
         <div className="mb-16 flex flex-col justify-between gap-10 lg:mb-24 lg:flex-row lg:items-start">
-          <div className="reveal-block">
-            <h2 className="overflow-clip font-display text-3xl font-black tracking-tight text-white sm:text-5xl">
-              <span className="line-child block">WORKS</span>
-            </h2>
-            <div className="mt-5 flex flex-wrap gap-2">
-              {CATEGORIES.map((cat) => (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => setActiveCategory(cat)}
-                  className={`rounded-full border px-3.5 py-1 font-mono text-[10px] tracking-[0.08em] transition ${
-                    activeCategory === cat
-                      ? 'border-[#F6EFE2] bg-[#F6EFE2] text-[#0B0B0B] font-semibold'
-                      : 'border-[#F6EFE2]/25 text-[#F6EFE2]/70 hover:border-[#F6EFE2]'
-                  }`}
-                >
-                  {cat.toUpperCase()}
-                </button>
-              ))}
-            </div>
+          <div>
+            <RevealText
+              as="h2"
+              mode="chars"
+              duration={1.0}
+              stagger={0.06}
+              className="font-display text-3xl font-black tracking-tight text-white sm:text-5xl"
+            >
+              WORKS
+            </RevealText>
+            <RevealText mode="block" duration={0.9} delay={0.15} className="mt-5">
+              <div className="flex flex-wrap gap-2">
+                {CATEGORIES.map((cat) => (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setActiveCategory(cat)}
+                    className={`rounded-full border px-3.5 py-1 font-mono text-[10px] tracking-[0.08em] transition ${
+                      activeCategory === cat
+                        ? 'border-[#F6EFE2] bg-[#F6EFE2] text-[#0B0B0B] font-semibold'
+                        : 'border-[#F6EFE2]/25 text-[#F6EFE2]/70 hover:border-[#F6EFE2]'
+                    }`}
+                  >
+                    {cat.toUpperCase()}
+                  </button>
+                ))}
+              </div>
+            </RevealText>
           </div>
 
-          <p className="reveal-block max-w-lg text-2xl font-medium leading-[1.14] tracking-[-0.02em] text-[#F6EFE2] sm:text-4xl lg:text-[38px]">
-            {copy.worksStatement.map((line) => (
-              <span key={line} className="block overflow-clip">
-                <span className="line-child block">{line}</span>
-              </span>
+          <div className="max-w-lg text-2xl font-medium leading-[1.14] tracking-[-0.02em] text-[#F6EFE2] sm:text-4xl lg:text-[38px]">
+            {copy.worksStatement.map((line, i) => (
+              <RevealText
+                key={line}
+                as="p"
+                mode="words"
+                duration={0.95}
+                stagger={0.045}
+                delay={i * 0.12}
+              >
+                {line}
+              </RevealText>
             ))}
-          </p>
+          </div>
         </div>
 
         {/* 12-Column Asymmetrical Staggered Grid (pp pattern on desktop, 2-col on mobile) */}
@@ -391,12 +428,24 @@ export default function NothinPage() {
                 {/* Metadata above artwork matching noth.in/fr */}
                 <div className="mb-3.5 flex items-end justify-between gap-4">
                   <div>
-                    <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#F6EFE2]/55">
-                      {cluster.client} · {artwork.kind}
-                    </p>
-                    <h3 className="mt-1 text-lg font-medium tracking-[-0.01em] text-[#F6EFE2] sm:text-[22px]">
+                    <RevealText
+                      as="p"
+                      mode="block"
+                      duration={0.85}
+                      className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#F6EFE2]/55"
+                    >
+                      {`${cluster.client} · ${artwork.kind}`}
+                    </RevealText>
+                    <RevealText
+                      as="h3"
+                      mode="words"
+                      duration={0.9}
+                      stagger={0.04}
+                      delay={0.06}
+                      className="mt-1 text-lg font-medium tracking-[-0.01em] text-[#F6EFE2] sm:text-[22px]"
+                    >
                       {artwork.label}
-                    </h3>
+                    </RevealText>
                   </div>
                   <span className="font-mono text-xs text-[#F6EFE2]/60 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white">
                     ↗
@@ -421,16 +470,24 @@ export default function NothinPage() {
 
         {/* Footer CTA */}
         <div className="mt-28 flex flex-col items-start justify-between gap-6 border-t border-[#F6EFE2]/15 pt-10 sm:flex-row sm:items-center">
-          <p className="font-mono text-xs tracking-[0.12em] text-[#F6EFE2]/60">
-            OBSIDIAN SIX — GRAPHIC DESIGN STUDIO (MUMBAI · BHOPAL)
-          </p>
-          <a
-            href="mailto:info@obsidiansix.com"
-            className="inline-flex items-center gap-3 rounded-full bg-[#F6EFE2] px-6 py-3 font-mono text-[10px] font-semibold tracking-[0.08em] text-[#0B0B0B] transition-transform hover:scale-[1.03]"
+          <RevealText
+            as="p"
+            mode="words"
+            duration={0.9}
+            stagger={0.04}
+            className="font-mono text-xs tracking-[0.12em] text-[#F6EFE2]/60"
           >
-            <span>START A PROJECT</span>
-            <span aria-hidden="true">→</span>
-          </a>
+            OBSIDIAN SIX — GRAPHIC DESIGN STUDIO (MUMBAI · BHOPAL)
+          </RevealText>
+          <RevealText mode="block" duration={0.9} delay={0.12}>
+            <a
+              href="mailto:info@obsidiansix.com"
+              className="inline-flex items-center gap-3 rounded-full bg-[#F6EFE2] px-6 py-3 font-mono text-[10px] font-semibold tracking-[0.08em] text-[#0B0B0B] transition-transform hover:scale-[1.03]"
+            >
+              <span>START A PROJECT</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </RevealText>
         </div>
       </section>
 
@@ -478,6 +535,8 @@ export default function NothinPage() {
           </div>
         </div>
       )}
+
+      <ScrollToTop dark={isWorksDark} />
     </div>
   );
 }

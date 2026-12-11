@@ -1,8 +1,9 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import * as THREE from 'three';
+import RevealText from '@/components/common/reveal-text';
 
 type MaterialStyle = 'gold-balloon' | 'donut' | 'chrome' | 'purple-foil' | 'cloud';
 const MATERIAL_STYLES: MaterialStyle[] = [
@@ -15,14 +16,29 @@ const MATERIAL_STYLES: MaterialStyle[] = [
 
 function drawNothinWordmark(ctx: CanvasRenderingContext2D, w: number, h: number, color: string) {
   ctx.fillStyle = color;
-  ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  const fontSize = Math.round(w * 0.138);
+  const refSize = 200;
+  ctx.font = `900 ${refSize}px "Unbounded", "Arial Black", sans-serif`;
+  const measured = ctx.measureText('GRAPHIC').width || refSize * 4.8;
+  const isDesktop = typeof window !== 'undefined' ? window.innerWidth >= 1024 : w >= 1024;
+  const maxWidth = isDesktop ? w * 0.78 : w * 0.9;
+  const fontSize = Math.round((maxWidth / measured) * refSize);
   ctx.font = `900 ${fontSize}px "Unbounded", "Arial Black", sans-serif`;
+
+  const lineOffsetY = fontSize * 0.52;
+  const tabIndent = isDesktop ? w * 0.1 : 0;
+
+  ctx.textAlign = 'center';
   ctx.save();
-  ctx.translate(w / 2, h * 0.51);
-  ctx.scale(1.02, 1.32);
+  ctx.translate(w / 2 - (isDesktop ? w * 0.04 : 0), h * 0.565 - lineOffsetY);
+  ctx.scale(1, 1.24);
   ctx.fillText('GRAPHIC', 0, 0);
+  ctx.restore();
+
+  ctx.save();
+  ctx.translate(w / 2 + tabIndent, h * 0.565 + lineOffsetY);
+  ctx.scale(1, 1.24);
+  ctx.fillText('DESIGN', 0, 0);
   ctx.restore();
 }
 
@@ -33,7 +49,7 @@ function createBaseTextTexture(w: number, h: number): THREE.CanvasTexture {
   const ctx = canvas.getContext('2d');
   if (!ctx) return new THREE.CanvasTexture(canvas);
 
-  ctx.fillStyle = '#F6EFE2';
+  ctx.fillStyle = '#FFFFFF';
   ctx.fillRect(0, 0, w, h);
   drawNothinWordmark(ctx, w, h, '#0B0B0B');
 
@@ -352,14 +368,19 @@ uniform sampler2D uDye;
 uniform float uRevealSize;
 uniform float uEdgeSoftness;
 uniform float uEdgeWidth;
+uniform float uScrollNorm;
 varying vec2 vUv;
 
 void main() {
   float dye = texture2D(uDye, vUv).r;
+  float texY = vUv.y - uScrollNorm;
+  vec2 texUv = vec2(clamp(vUv.x, 0.001, 0.999), clamp(texY, 0.001, 0.999));
 
-  vec4 baseColor = texture2D(uBaseTexture, clamp(vUv, 0.001, 0.999));
-  vec4 revA = texture2D(uRevealTextureA, clamp(vUv, 0.001, 0.999));
-  vec4 revB = texture2D(uRevealTextureB, clamp(vUv, 0.001, 0.999));
+  vec4 baseColor = (texY >= 0.0 && texY <= 1.0)
+    ? texture2D(uBaseTexture, texUv)
+    : vec4(0.0);
+  vec4 revA = texture2D(uRevealTextureA, texUv);
+  vec4 revB = texture2D(uRevealTextureB, texUv);
   vec4 revealColor = mix(revA, revB, uRevealMix);
 
   float raw = dye * uRevealSize;
@@ -410,27 +431,27 @@ function createDoubleFBO(w: number, h: number, filter: THREE.MagnificationTextur
 }
 
 type NothinHeroProps = {
-  lang?: 'FR' | 'ENG';
-  onLangChange?: (next: 'FR' | 'ENG') => void;
+  children?: React.ReactNode;
 };
 
-export default function NothinHero({ lang: controlledLang, onLangChange }: NothinHeroProps = {}) {
+export default function NothinHero({ children }: NothinHeroProps = {}) {
   const canvasHostRef = useRef<HTMLDivElement>(null);
-  const [internalLang, setInternalLang] = useState<'FR' | 'ENG'>('FR');
+  const heroSectionRef = useRef<HTMLElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [fluidReady, setFluidReady] = useState(false);
 
-  const lang = controlledLang ?? internalLang;
-  const toggleLang = () => {
-    const next = lang === 'FR' ? 'ENG' : 'FR';
-    if (onLangChange) onLangChange(next);
-    else setInternalLang(next);
-  };
+  // Hand off from staggered "GRAPHIC" reveal to WebGL fluid canvas on all devices
+  const handleWordmarkComplete = useCallback(() => {
+    setFluidReady(true);
+  }, []);
 
   useEffect(() => {
     const host = canvasHostRef.current;
     if (!host) return;
 
     let disposed = false;
+    const isMobile =
+      window.innerWidth < 1024 || window.matchMedia('(pointer: coarse)').matches;
     const width = host.clientWidth || window.innerWidth;
     const height = host.clientHeight || window.innerHeight;
 
@@ -440,14 +461,16 @@ export default function NothinHero({ lang: controlledLang, onLangChange }: Nothi
       premultipliedAlpha: false,
       powerPreference: 'high-performance',
     });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(isMobile ? 1 : Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(width, height, false);
     renderer.setClearColor(0, 0);
     renderer.autoClear = false;
     renderer.domElement.className = 'block h-full w-full';
     host.appendChild(renderer.domElement);
 
-    const { simResolution, dyeResolution } = FLUID_SETTINGS;
+    const simResolution = isMobile ? 64 : FLUID_SETTINGS.simResolution;
+    const dyeResolution = isMobile ? 256 : FLUID_SETTINGS.dyeResolution;
+    const pressureIterations = isMobile ? 10 : FLUID_SETTINGS.pressureIterations;
     const velocity = createDoubleFBO(simResolution, simResolution, THREE.LinearFilter);
     const pressure = createDoubleFBO(simResolution, simResolution, THREE.NearestFilter);
     const dye = createDoubleFBO(dyeResolution, dyeResolution, THREE.LinearFilter);
@@ -531,6 +554,7 @@ export default function NothinHero({ lang: controlledLang, onLangChange }: Nothi
         uRevealSize: { value: FLUID_SETTINGS.revealSize },
         uEdgeSoftness: { value: FLUID_SETTINGS.edgeSoftness },
         uEdgeWidth: { value: FLUID_SETTINGS.edgeWidth },
+        uScrollNorm: { value: 0 },
       },
     });
 
@@ -561,10 +585,22 @@ export default function NothinHero({ lang: controlledLang, onLangChange }: Nothi
       mouseHasMoved = true;
     };
 
+    const onTouchStart = (e: TouchEvent) => {
+      if (!e.touches.length) return;
+      const t = e.touches[0];
+      const rect = renderer.domElement.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      mouse.x = (t.clientX - rect.left) / rect.width;
+      mouse.y = 1 - (t.clientY - rect.top) / rect.height;
+      prevMouse.x = mouse.x;
+      prevMouse.y = mouse.y;
+    };
+
     const onTouchMove = (e: TouchEvent) => {
       if (!e.touches.length) return;
       const t = e.touches[0];
       const rect = renderer.domElement.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
       mouse.x = (t.clientX - rect.left) / rect.width;
       mouse.y = 1 - (t.clientY - rect.top) / rect.height;
       mouseHasMoved = true;
@@ -585,6 +621,7 @@ export default function NothinHero({ lang: controlledLang, onLangChange }: Nothi
     };
 
     window.addEventListener('mousemove', onMouseMove, { passive: true });
+    window.addEventListener('touchstart', onTouchStart, { passive: true });
     window.addEventListener('touchmove', onTouchMove, { passive: true });
     window.addEventListener('resize', onResize);
 
@@ -592,6 +629,10 @@ export default function NothinHero({ lang: controlledLang, onLangChange }: Nothi
     const clock = new THREE.Clock();
 
     const animate = () => {
+      if (window.scrollY > window.innerHeight * 2.5) {
+        rafId = requestAnimationFrame(animate);
+        return;
+      }
       const elapsed = clock.getElapsedTime();
       const aspect = (host.clientWidth || window.innerWidth) / (host.clientHeight || window.innerHeight);
 
@@ -655,7 +696,7 @@ export default function NothinHero({ lang: controlledLang, onLangChange }: Nothi
       renderer.setRenderTarget(null);
 
       pressureMat.uniforms.uDivergence.value = divergenceRT.texture;
-      for (let i = 0; i < FLUID_SETTINGS.pressureIterations; i++) {
+      for (let i = 0; i < pressureIterations; i++) {
         pressureMat.uniforms.uPressure.value = pressure.read.texture;
         renderPass(pressureMat, pressure.write);
         pressure.swap();
@@ -676,6 +717,7 @@ export default function NothinHero({ lang: controlledLang, onLangChange }: Nothi
       maskMat.uniforms.uRevealTextureB.value = materialTextures[idxB];
       maskMat.uniforms.uRevealMix.value = Math.max(0, Math.min(1, (frac - 0.72) / 0.28));
       maskMat.uniforms.uDye.value = dye.read.texture;
+      maskMat.uniforms.uScrollNorm.value = window.scrollY / Math.max(1, window.innerHeight);
 
       renderer.setRenderTarget(null);
       renderer.clear();
@@ -689,6 +731,7 @@ export default function NothinHero({ lang: controlledLang, onLangChange }: Nothi
       disposed = true;
       cancelAnimationFrame(rafId);
       window.removeEventListener('mousemove', onMouseMove);
+      window.removeEventListener('touchstart', onTouchStart);
       window.removeEventListener('touchmove', onTouchMove);
       window.removeEventListener('resize', onResize);
 
@@ -713,52 +756,86 @@ export default function NothinHero({ lang: controlledLang, onLangChange }: Nothi
     };
   }, []);
 
-  const copy =
-    lang === 'FR'
-      ? {
-        line1: 'Pas seulement du design, une perspective.',
-        line2: 'ObsidianSix — Studio de Design Graphique.',
-        cta: 'RÉSERVER UN APPEL',
-        location: 'Mumbai · Bhopal — ObsidianSix',
-      }
-      : {
-        line1: 'Not just visuals, a perspective.',
-        line2: 'ObsidianSix — Graphic Design Studio.',
-        cta: 'BOOK A DISCOVERY CALL',
-        location: 'Mumbai · Bhopal — ObsidianSix',
-      };
+  const copy = {
+    line1: 'Not just visuals, a perspective.',
+    line2: 'ObsidianSix — Graphic Design Studio.',
+    cta: 'BOOK A DISCOVERY CALL',
+    location: 'Mumbai · Bhopal — ObsidianSix',
+  };
 
   return (
-    <section
-      aria-label="ObsidianSix Graphic Design hero"
-      className="relative h-screen w-screen overflow-hidden bg-[#F6EFE2] font-sans text-[#0B0B0B] select-none"
-    >
-      <div ref={canvasHostRef} className="absolute inset-0 z-0" />
+    <div className="relative w-full overflow-x-clip bg-transparent font-sans text-inherit select-none">
+      {/* Sticky WebGL Fluid Canvas (smoothly enabled across desktop, tablet & mobile) */}
+      <div
+        ref={canvasHostRef}
+        className={`pointer-events-none sticky top-0 z-0 h-screen w-screen transition-opacity duration-500 ${
+          fluidReady ? 'opacity-100' : 'opacity-0'
+        }`}
+      />
 
-      <header className="pointer-events-none relative z-20 flex items-start justify-between px-6 pt-7 sm:px-10 sm:pt-8">
-        <div className="pointer-events-auto max-w-md">
-          <p className="text-[19px] font-medium leading-[1.18] tracking-[-0.02em] text-[#0B0B0B] sm:text-[22px]">
-            <span className="block overflow-clip">
-              <span className="line-child block">{copy.line1}</span>
-            </span>
-            <span className="block overflow-clip">
-              <span className="line-child block">{copy.line2}</span>
-            </span>
-          </p>
-
-          <a
-            href="mailto:info@obsidiansix.com"
-            className="mt-5 inline-flex items-center gap-3 rounded-full bg-[#0B0B0B] px-6 py-3 font-mono text-[10px] font-semibold tracking-[0.08em] text-[#F6EFE2] transition-transform duration-200 hover:scale-[1.03]"
-          >
-            <span>{copy.cta}</span>
-            <span aria-hidden="true">→</span>
-          </a>
+      <section
+        ref={heroSectionRef}
+        aria-label="ObsidianSix Graphic Design hero"
+        className="relative -mt-[100vh] flex h-screen w-screen flex-col justify-between overflow-hidden bg-transparent"
+      >
+        {/* Staggered bottom-up stacked "GRAPHIC / DESIGN" wordmark (tab-indented on laptop, hands off to WebGL) */}
+        <div
+          aria-hidden="true"
+          className={`pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center px-[4vw] pt-[8vh] transition-opacity duration-500 sm:pt-[9vh] ${
+            fluidReady ? 'opacity-0' : 'opacity-100'
+          }`}
+        >
+          <div className="flex flex-col items-center">
+            <RevealText
+              mode="chars"
+              scrollTrigger={false}
+              duration={1.08}
+              stagger={0.075}
+              delay={0.12}
+              className="flex font-display text-[12vw] font-black leading-[0.82] tracking-[-0.04em] text-[#0B0B0B] scale-y-[1.2] lg:-translate-x-[4vw] lg:text-[10.8vw]"
+            >
+              GRAPHIC
+            </RevealText>
+            <RevealText
+              mode="chars"
+              scrollTrigger={false}
+              duration={1.08}
+              stagger={0.075}
+              delay={0.34}
+              onComplete={handleWordmarkComplete}
+              className="mt-0 flex font-display text-[12vw] font-black leading-[0.82] tracking-[-0.04em] text-[#0B0B0B] scale-y-[1.2] lg:translate-x-[10vw] lg:text-[10.8vw]"
+            >
+              DESIGN
+            </RevealText>
+          </div>
         </div>
 
-        <div className="pointer-events-auto flex items-center gap-5">
+      <header className="pointer-events-none relative flex items-start justify-between px-6 pt-7 sm:px-10 sm:pt-8">
+        <div className="pointer-events-auto max-w-md">
+          <div className="relative z-20 mix-blend-difference text-[19px] font-medium leading-[1.18] tracking-[-0.02em] text-white sm:text-[22px]">
+            <RevealText as="p" mode="words" scrollTrigger={false} duration={0.9} stagger={0.045} delay={0.15}>
+              {copy.line1}
+            </RevealText>
+            <RevealText as="p" mode="words" scrollTrigger={false} duration={0.9} stagger={0.045} delay={0.3}>
+              {copy.line2}
+            </RevealText>
+          </div>
+
+          <RevealText mode="block" scrollTrigger={false} duration={0.9} delay={0.45} className="relative z-20 mt-5 inline-block">
+            <a
+              href="mailto:info@obsidiansix.com"
+              className="inline-flex items-center gap-3 rounded-full bg-[#0B0B0B] px-6 py-3 font-mono text-[10px] font-semibold tracking-[0.08em] text-[#F6EFE2] transition-transform duration-200 hover:scale-[1.03]"
+            >
+              <span>{copy.cta}</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </RevealText>
+        </div>
+
+        <div className="pointer-events-auto relative z-20 flex items-center gap-5 mix-blend-difference text-white">
           <Link
             href="/reels"
-            className="font-mono text-[11px] font-bold tracking-[0.08em] text-[#0B0B0B] underline-offset-4 transition-opacity hover:underline hover:opacity-70"
+            className="font-mono text-[11px] font-bold tracking-[0.08em] text-white underline-offset-4 transition-opacity hover:underline hover:opacity-70"
           >
             REELS
           </Link>
@@ -767,31 +844,39 @@ export default function NothinHero({ lang: controlledLang, onLangChange }: Nothi
             type="button"
             onClick={() => setMenuOpen((prev) => !prev)}
             aria-expanded={menuOpen}
-            className="flex items-center gap-2 font-mono text-[11px] font-bold tracking-[0.08em] text-[#0B0B0B] transition-opacity hover:opacity-70"
+            className="flex items-center gap-2 font-mono text-[11px] font-bold tracking-[0.08em] text-white transition-opacity hover:opacity-70"
           >
             <span>MENU</span>
             <span className="grid grid-cols-2 gap-0.5" aria-hidden="true">
-              <span className="h-1 w-1 rounded-[1px] bg-[#0B0B0B]" />
-              <span className="h-1 w-1 rounded-[1px] bg-[#0B0B0B]" />
-              <span className="h-1 w-1 rounded-[1px] bg-[#0B0B0B]" />
-              <span className="h-1 w-1 rounded-[1px] bg-[#0B0B0B]" />
+              <span className="h-1 w-1 rounded-[1px] bg-white" />
+              <span className="h-1 w-1 rounded-[1px] bg-white" />
+              <span className="h-1 w-1 rounded-[1px] bg-white" />
+              <span className="h-1 w-1 rounded-[1px] bg-white" />
             </span>
           </button>
         </div>
       </header>
 
-      <footer className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex items-center justify-between px-6 pb-6 sm:px-10 sm:pb-7">
-        <p className="pointer-events-auto text-xs font-medium tracking-[-0.01em] text-[#0B0B0B]">
+      <footer className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between px-6 pb-6 sm:px-10 sm:pb-7">
+        <RevealText
+          as="p"
+          mode="words"
+          scrollTrigger={false}
+          duration={0.85}
+          stagger={0.04}
+          delay={0.4}
+          className="pointer-events-auto relative z-20 mix-blend-difference text-xs font-medium tracking-[-0.01em] text-white"
+        >
           {copy.location}
-        </p>
+        </RevealText>
 
         <div
           aria-hidden="true"
-          className="hidden h-1.5 w-7 rounded-full bg-[#0B0B0B]/25 sm:block"
+          className="relative z-20 hidden h-1.5 w-7 rounded-full bg-white/35 mix-blend-difference sm:block"
         />
 
-        <div className="pointer-events-auto flex items-center gap-5">
-          <div className="hidden items-center gap-2.5 font-mono text-[10px] font-semibold tracking-[0.06em] text-[#0B0B0B] sm:flex">
+        <div className="pointer-events-auto relative z-20 flex items-center gap-5">
+          <div className="hidden items-center gap-2.5 mix-blend-difference font-mono text-[10px] font-semibold tracking-[0.06em] text-white sm:flex">
             <a
               href="https://www.linkedin.com"
               target="_blank"
@@ -800,7 +885,7 @@ export default function NothinHero({ lang: controlledLang, onLangChange }: Nothi
             >
               LINKEDIN
             </a>
-            <span className="text-[#0B0B0B]/40">/</span>
+            <span className="text-white/50">/</span>
             <a
               href="https://www.instagram.com"
               target="_blank"
@@ -810,22 +895,6 @@ export default function NothinHero({ lang: controlledLang, onLangChange }: Nothi
               INSTAGRAM
             </a>
           </div>
-
-          <button
-            type="button"
-            onClick={toggleLang}
-            aria-label="Toggle language between French and English"
-            className="flex items-center gap-2 rounded-full bg-[#0B0B0B] px-3 py-1 font-mono text-[9px] font-semibold tracking-[0.08em] text-[#F6EFE2]"
-          >
-            <span className={lang === 'FR' ? 'opacity-100' : 'opacity-45'}>FR</span>
-            <span className="relative inline-flex h-2.5 w-5 items-center rounded-full border border-[#F6EFE2]/60 p-0.5">
-              <span
-                className={`h-1.5 w-1.5 rounded-full bg-[#F6EFE2] transition-transform duration-200 ${lang === 'ENG' ? 'translate-x-2.5' : 'translate-x-0'
-                  }`}
-              />
-            </span>
-            <span className={lang === 'ENG' ? 'opacity-100' : 'opacity-45'}>ENG</span>
-          </button>
         </div>
       </footer>
 
@@ -862,5 +931,8 @@ export default function NothinHero({ lang: controlledLang, onLangChange }: Nothi
         </div>
       )}
     </section>
+
+      {children && <div className="relative">{children}</div>}
+    </div>
   );
 }

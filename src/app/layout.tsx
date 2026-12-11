@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import './globals.css';
-import LenisProvider from '@/components/lenis-provider';
+import LenisProvider from '@/components/common/lenis-provider';
 
 export const metadata: Metadata = {
   title: 'Active Theory Work Page Recreation',
