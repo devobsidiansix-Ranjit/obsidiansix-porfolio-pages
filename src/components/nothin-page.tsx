@@ -289,7 +289,7 @@ export default function NothinPage() {
       {/* SECTION 2: Editorial Statement + .section.showreel */}
       <section
         ref={showreelSectionRef}
-        className="section showreel relative bg-[#F6EFE2] px-5 pb-16 pt-16 sm:px-10 sm:pt-24 lg:min-h-[220vh] lg:pb-24"
+        className="section showreel relative bg-[#F6EFE2] px-5 pb-16 pt-16 sm:px-10 sm:pt-24 lg:pb-24"
       >
         <div className="lg:sticky lg:top-0 lg:flex lg:min-h-screen lg:flex-col lg:justify-between lg:py-8">
           <h2 className="reveal-block mb-10 max-w-3xl text-4xl font-medium leading-[1.04] tracking-[-0.03em] text-[#0B0B0B] sm:text-6xl lg:mb-8 lg:text-[66px]">
