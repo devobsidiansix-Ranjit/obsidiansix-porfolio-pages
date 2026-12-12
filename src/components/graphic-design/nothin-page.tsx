@@ -8,12 +8,12 @@ import NothinHero from '@/components/graphic-design/nothin-hero';
 import RevealText from '@/components/common/reveal-text';
 import ScrollToTop from '@/components/common/scroll-to-top';
 import LiquidPosterCard from '@/components/graphic-design/liquid-poster-card';
+import WorkDetailsModal from '@/components/graphic-design/work-details-modal';
 import {
   CLIENT_CLUSTERS,
   type ArtworkItem,
   type ClientCluster,
 } from '@/lib/graphic-design-projects';
-import { createArtworkDataUrl } from '@/components/infinite-artboard-canvas';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -41,41 +41,10 @@ const DESKTOP_PATTERN = [
   { col: '4 / 9', rowOffset: 3, alignSelf: 'start' },
 ] as const;
 
-function SpecimenPlate({
-  cluster,
-  artwork,
-  className = '',
-}: {
-  cluster: ClientCluster;
-  artwork: ArtworkItem;
-  className?: string;
-}) {
-  const [fallbackSrc, setFallbackSrc] = useState('');
-  const src = artwork.imageSrc ?? fallbackSrc;
-
-  useEffect(() => {
-    if (artwork.imageSrc) return;
-    setFallbackSrc(createArtworkDataUrl(cluster, artwork));
-  }, [cluster, artwork]);
-
-  if (!src) {
-    return <div className={`h-full w-full bg-[#161616] ${className}`} />;
-  }
-
-  return (
-    <img
-      src={src}
-      alt={`${cluster.client} — ${artwork.label}`}
-      loading="lazy"
-      decoding="async"
-      className={`w-full object-cover object-top ${className}`}
-    />
-  );
-}
-
 export default function NothinPage() {
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>('ALL');
   const [selectedClient, setSelectedClient] = useState<ClientCluster | null>(null);
+  const [selectedArtworkId, setSelectedArtworkId] = useState<string | undefined>(undefined);
   const [isDesktop, setIsDesktop] = useState(true);
 
   const rootRef = useRef<HTMLDivElement>(null);
@@ -421,7 +390,10 @@ export default function NothinPage() {
             return (
               <article
                 key={artwork.id}
-                onClick={() => setSelectedClient(cluster)}
+                onClick={() => {
+                  setSelectedClient(cluster);
+                  setSelectedArtworkId(artwork.id);
+                }}
                 style={
                   isDesktop
                     ? {
@@ -512,49 +484,21 @@ export default function NothinPage() {
         </div>
       </section>
 
-      {/* Client Case Study Modal */}
+      {/* Modern Graphic Design Case Study Details Modal */}
       {selectedClient && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          onClick={() => setSelectedClient(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B0B0B]/85 p-4 backdrop-blur-md"
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-xl bg-[#F6EFE2] p-6 text-[#0B0B0B] sm:p-8"
-          >
-            <div className="flex items-center justify-between border-b border-[#0B0B0B]/15 pb-4">
-              <span className="font-mono text-xs tracking-[0.1em]">
-                {selectedClient.index} / {selectedClient.discipline.toUpperCase()}
-              </span>
-              <button
-                type="button"
-                onClick={() => setSelectedClient(null)}
-                className="rounded-full bg-[#0B0B0B] px-4 py-1.5 font-mono text-[10px] text-[#F6EFE2]"
-              >
-                CLOSE
-              </button>
-            </div>
-            <h3 className="mt-5 text-3xl font-medium tracking-tight">{selectedClient.client}</h3>
-            <p className="mt-2 text-sm text-[#0B0B0B]/75">{selectedClient.summary}</p>
-            <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
-              {selectedClient.artworks.map((art) => (
-                <div key={art.id} className="space-y-1.5">
-                  <SpecimenPlate
-                    cluster={selectedClient}
-                    artwork={art}
-                    className="aspect-[3/4] rounded bg-[#0B0B0D] !object-contain"
-                  />
-                  <p className="font-mono text-[10px] text-[#0B0B0B]/70">{art.label}</p>
-                </div>
-              ))}
-            </div>
-            <p className="mt-6 border-t border-[#0B0B0B]/15 pt-4 font-mono text-xs">
-              OUTCOME: {selectedClient.outcome}
-            </p>
-          </div>
-        </div>
+        <WorkDetailsModal
+          cluster={selectedClient}
+          initialArtworkId={selectedArtworkId}
+          allClusters={CLIENT_CLUSTERS}
+          onSelectCluster={(next) => {
+            setSelectedClient(next);
+            setSelectedArtworkId(next.artworks[0]?.id);
+          }}
+          onClose={() => {
+            setSelectedClient(null);
+            setSelectedArtworkId(undefined);
+          }}
+        />
       )}
 
       <ScrollToTop dark={isWorksDark} />
