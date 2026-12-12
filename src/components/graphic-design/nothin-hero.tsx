@@ -30,13 +30,13 @@ function drawNothinWordmark(ctx: CanvasRenderingContext2D, w: number, h: number,
 
   ctx.textAlign = 'center';
   ctx.save();
-  ctx.translate(w / 2 - (isDesktop ? w * 0.04 : 0), h * 0.565 - lineOffsetY);
+  ctx.translate(w / 2 - (isDesktop ? w * 0.04 : 0), h * 0.565 - lineOffsetY - 1.5);
   ctx.scale(1, 1.24);
   ctx.fillText('GRAPHIC', 0, 0);
   ctx.restore();
 
   ctx.save();
-  ctx.translate(w / 2 + tabIndent, h * 0.565 + lineOffsetY);
+  ctx.translate(w / 2 + tabIndent, h * 0.565 + lineOffsetY + 1.5);
   ctx.scale(1, 1.24);
   ctx.fillText('DESIGN', 0, 0);
   ctx.restore();
@@ -468,9 +468,16 @@ export default function NothinHero({ children }: NothinHeroProps = {}) {
     renderer.domElement.className = 'block h-full w-full';
     host.appendChild(renderer.domElement);
 
-    const simResolution = isMobile ? 64 : FLUID_SETTINGS.simResolution;
+    const simResolution = isMobile ? 128 : FLUID_SETTINGS.simResolution;
     const dyeResolution = isMobile ? 256 : FLUID_SETTINGS.dyeResolution;
-    const pressureIterations = isMobile ? 10 : FLUID_SETTINGS.pressureIterations;
+    const pressureIterations = isMobile ? 12 : FLUID_SETTINGS.pressureIterations;
+    const activeSplatRadius = isMobile
+      ? FLUID_SETTINGS.splatRadius * 0.38
+      : FLUID_SETTINGS.splatRadius;
+    const activeSplatForce = isMobile
+      ? FLUID_SETTINGS.splatForce * 0.28
+      : FLUID_SETTINGS.splatForce;
+    const activeRevealSize = isMobile ? 2.6 : FLUID_SETTINGS.revealSize;
     const velocity = createDoubleFBO(simResolution, simResolution, THREE.LinearFilter);
     const pressure = createDoubleFBO(simResolution, simResolution, THREE.NearestFilter);
     const dye = createDoubleFBO(dyeResolution, dyeResolution, THREE.LinearFilter);
@@ -551,7 +558,7 @@ export default function NothinHero({ children }: NothinHeroProps = {}) {
         uRevealTextureB: { value: materialTextures[1] },
         uRevealMix: { value: 0 },
         uDye: { value: null },
-        uRevealSize: { value: FLUID_SETTINGS.revealSize },
+        uRevealSize: { value: activeRevealSize },
         uEdgeSoftness: { value: FLUID_SETTINGS.edgeSoftness },
         uEdgeWidth: { value: FLUID_SETTINGS.edgeWidth },
         uScrollNorm: { value: 0 },
@@ -637,24 +644,26 @@ export default function NothinHero({ children }: NothinHeroProps = {}) {
       const aspect = (host.clientWidth || window.innerWidth) / (host.clientHeight || window.innerHeight);
 
       if (mouseHasMoved) {
-        const dx = mouse.x - prevMouse.x;
-        const dy = mouse.y - prevMouse.y;
-        if (Math.sqrt(dx * dx + dy * dy) > 0) {
+        let dx = mouse.x - prevMouse.x;
+        let dy = mouse.y - prevMouse.y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist > 0) {
+          if (isMobile && dist > 0.04) {
+            const scale = 0.04 / dist;
+            dx *= scale;
+            dy *= scale;
+          }
           splatMat.uniforms.uTarget.value = velocity.read.texture;
           splatMat.uniforms.uAspectRatio.value = aspect;
           splatMat.uniforms.uPoint.value.set(mouse.x, mouse.y);
-          splatMat.uniforms.uColor.value.set(
-            dx * FLUID_SETTINGS.splatForce,
-            dy * FLUID_SETTINGS.splatForce,
-            0
-          );
-          splatMat.uniforms.uRadius.value = FLUID_SETTINGS.splatRadius;
+          splatMat.uniforms.uColor.value.set(dx * activeSplatForce, dy * activeSplatForce, 0);
+          splatMat.uniforms.uRadius.value = activeSplatRadius;
           renderPass(splatMat, velocity.write);
           velocity.swap();
 
           splatMat.uniforms.uTarget.value = dye.read.texture;
           splatMat.uniforms.uColor.value.set(1, 1, 1);
-          splatMat.uniforms.uRadius.value = FLUID_SETTINGS.splatRadius;
+          splatMat.uniforms.uRadius.value = activeSplatRadius;
           renderPass(splatMat, dye.write);
           dye.swap();
         }
@@ -803,7 +812,7 @@ export default function NothinHero({ children }: NothinHeroProps = {}) {
               stagger={0.075}
               delay={0.34}
               onComplete={handleWordmarkComplete}
-              className="mt-0 flex font-display text-[12vw] font-black leading-[0.82] tracking-[-0.04em] text-[#0B0B0B] scale-y-[1.2] lg:translate-x-[10vw] lg:text-[10.8vw]"
+              className="mt-[3px] flex font-display text-[12vw] font-black leading-[0.82] tracking-[-0.04em] text-[#0B0B0B] scale-y-[1.2] lg:translate-x-[10vw] lg:text-[10.8vw]"
             >
               DESIGN
             </RevealText>
@@ -875,26 +884,24 @@ export default function NothinHero({ children }: NothinHeroProps = {}) {
           className="relative z-20 hidden h-1.5 w-7 rounded-full bg-white/35 mix-blend-difference sm:block"
         />
 
-        <div className="pointer-events-auto relative z-20 flex items-center gap-5">
-          <div className="hidden items-center gap-2.5 mix-blend-difference font-mono text-[10px] font-semibold tracking-[0.06em] text-white sm:flex">
-            <a
-              href="https://www.linkedin.com"
-              target="_blank"
-              rel="noreferrer"
-              className="hover:underline"
-            >
-              LINKEDIN
-            </a>
-            <span className="text-white/50">/</span>
-            <a
-              href="https://www.instagram.com"
-              target="_blank"
-              rel="noreferrer"
-              className="hover:underline"
-            >
-              INSTAGRAM
-            </a>
-          </div>
+        <div className="pointer-events-auto relative z-20 hidden items-center gap-2.5 mix-blend-difference font-mono text-[10px] font-semibold tracking-[0.06em] text-white sm:flex">
+          <a
+            href="https://www.linkedin.com"
+            target="_blank"
+            rel="noreferrer"
+            className="hover:underline"
+          >
+            LINKEDIN
+          </a>
+          <span className="text-white/50">/</span>
+          <a
+            href="https://www.instagram.com"
+            target="_blank"
+            rel="noreferrer"
+            className="hover:underline"
+          >
+            INSTAGRAM
+          </a>
         </div>
       </footer>
 

@@ -59,9 +59,6 @@ function useRealAudioEngine() {
     }
     soundOnRef.current = true;
     setSoundOn(true);
-    try {
-      sessionStorage.setItem('reels_sound_pref', 'on');
-    } catch { }
   }, []);
 
   const stopAudio = useCallback(() => {
@@ -69,9 +66,6 @@ function useRealAudioEngine() {
     if (amb) amb.pause();
     soundOnRef.current = false;
     setSoundOn(false);
-    try {
-      sessionStorage.setItem('reels_sound_pref', 'off');
-    } catch { }
   }, []);
 
   useEffect(() => {
@@ -90,29 +84,6 @@ function useRealAudioEngine() {
       map[`smiley${i}`] = el;
     });
     audioMapRef.current = map;
-
-    // Auto-start if user previously enabled sound on /reels
-    try {
-      if (sessionStorage.getItem('reels_sound_pref') === 'on') {
-        soundOnRef.current = true;
-        setSoundOn(true);
-        const amb = map.ambient;
-        if (amb) {
-          amb.muted = false;
-          amb.play().catch(() => {
-            const unlock = () => {
-              if (soundOnRef.current && !document.hidden) {
-                amb.play().catch(() => { });
-              }
-              window.removeEventListener('pointerdown', unlock);
-              window.removeEventListener('keydown', unlock);
-            };
-            window.addEventListener('pointerdown', unlock, { once: true });
-            window.addEventListener('keydown', unlock, { once: true });
-          });
-        }
-      }
-    } catch { }
 
     const pauseAllOnLeave = () => {
       const amb = map.ambient;
@@ -248,16 +219,23 @@ export default function ReelsPage() {
 
       const tl = gsap.timeline();
       // Continuous single-flow physics:
-      // 1. Blue dot shoots UP -> drops DOWN straight INTO the geometric box + "hey !"
-      tl.set('.loader-dot', { y: 0, scaleX: 1, scaleY: 1, opacity: 1 })
+      // 1. Blue dot rises from below with fade+scale -> shoots UP -> drops DOWN INTO box + "hey !"
+      tl.set('.loader-dot', { y: 42, scaleX: 0.2, scaleY: 0.2, opacity: 0 })
         .set('.loader-box', { scaleX: 0.25, scaleY: 0.45, opacity: 0, borderRadius: '14px' })
         .set('.loader-smiley', { scale: 0.35, y: 14, opacity: 0 })
         .set('.loader-text-hey', { yPercent: 100, opacity: 0 })
         .set('.loader-text-brand', { yPercent: 100, opacity: 0 })
         .set('.loader-final-line', { yPercent: -100, opacity: 0 })
-        // Dot shoots up
-        .to('.loader-dot', { y: -92, scaleY: 1.28, scaleX: 0.84, duration: 0.3, ease: 'power3.out' })
-        .to('.loader-text-hey', { yPercent: 0, opacity: 1, duration: 0.26, ease: 'power3.out' }, '<0.04')
+        // Dot rises from below with fade + scale
+        .to('.loader-dot', {
+          y: -92,
+          scaleY: 1.25,
+          scaleX: 0.85,
+          opacity: 1,
+          duration: 0.42,
+          ease: 'power3.out',
+        })
+        .to('.loader-text-hey', { yPercent: 0, opacity: 1, duration: 0.28, ease: 'power3.out' }, '<0.12')
         // Dot falls down straight into the box
         .to('.loader-dot', { y: 0, scaleY: 0.72, scaleX: 1.25, duration: 0.22, ease: 'power2.in' })
         // Impact! Dot gets absorbed inside box while box bursts outward from impact
@@ -648,8 +626,11 @@ export default function ReelsPage() {
     };
   }, [selectedReel, playSound]);
 
+  const projectOpenedAtRef = useRef(0);
+
   const openProjectInfos = useCallback(
     (reel: ReelProject) => {
+      projectOpenedAtRef.current = Date.now();
       playSound('longclick');
       setHoveredSpiralReel(null);
       setSelectedReel(reel);
@@ -715,11 +696,21 @@ export default function ReelsPage() {
         fontFamily:
           "'Indivisible Variable', 'Indivisible', 'Plus Jakarta Sans', 'Helvetica Neue', Arial, sans-serif",
         letterSpacing: '-0.04em',
-        backgroundImage:
-          'linear-gradient(to right, rgba(255,255,255,0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.045) 1px, transparent 1px)',
-        backgroundSize: '44px 44px',
       }}
     >
+      {/* Fixed subtle radial-masked grid matching pacomepertant.com (position: fixed, opacity: 0.4) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-0 opacity-40"
+        style={{
+          backgroundImage:
+            'linear-gradient(to right, rgba(255,255,255,0.055) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.055) 1px, transparent 1px)',
+          backgroundSize: '40px 40px',
+          maskImage: 'radial-gradient(ellipse 78% 78% at 50% 50%, #000 30%, transparent 95%)',
+          WebkitMaskImage:
+            'radial-gradient(ellipse 78% 78% at 50% 50%, #000 30%, transparent 95%)',
+        }}
+      />
       {/* Exact pacomepertant.com LoaderTimeline (blue dot up/down -> box -> smiley, ObsidianSix) */}
       {!entered && (
         <div
@@ -735,8 +726,8 @@ export default function ReelsPage() {
               loaderLeaving ? 'opacity-0' : 'opacity-100'
             }`}
           >
-            {/* Stage 0: Blue dot (shoots up then drops down) */}
-            <div className="loader-dot absolute h-[44px] w-[44px] rounded-full bg-[#0018ff] shadow-[0_0_28px_rgba(0,24,255,0.55)]" />
+            {/* Stage 0: Blue dot (starts hidden; rises from below with fade+scale then drops into box) */}
+            <div className="loader-dot absolute h-[44px] w-[44px] translate-y-8 scale-0 rounded-full bg-[#0018ff] opacity-0 shadow-[0_0_28px_rgba(0,24,255,0.55)]" />
 
             {/* Stage 1: Geometric rounded box (starts hidden with opacity-0 to prevent FOUC) */}
             <div className="loader-box absolute h-[68px] w-[124px] overflow-hidden rounded-[14px] bg-[#0d1042] opacity-0 shadow-2xl">
@@ -1081,6 +1072,7 @@ export default function ReelsPage() {
               }}
               onMouseLeave={() => setPlayTagVisible(false)}
               onClick={() => {
+                if (Date.now() - projectOpenedAtRef.current < 450) return;
                 playSound('longclick');
                 setPlayTagVisible(false);
                 setActiveFullscreenVideo({

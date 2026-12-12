@@ -413,6 +413,7 @@ export default function ReelsSpiralCanvas({
         if (hits.length > 0) {
           const hitItem = items.find((it) => it.mesh === hits[0].object);
           if (hitItem && hitItem.hiddenProgress < 0.01) {
+            e.preventDefault();
             onSelectRef.current(hitItem.reel);
           }
         }
