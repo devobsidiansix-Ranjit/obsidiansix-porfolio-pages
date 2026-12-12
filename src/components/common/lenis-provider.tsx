@@ -7,6 +7,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 export default function LenisProvider({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -15,8 +16,11 @@ export default function LenisProvider({ children }: { children: React.ReactNode 
   useEffect(() => {
     const isMobile =
       window.innerWidth < 1024 || window.matchMedia('(pointer: coarse)').matches;
+    // Use native browser momentum scrolling on mobile/touch devices
+    if (isMobile) return;
+
     const lenis = new Lenis({
-      lerp: isMobile ? 0.2 : 0.085,
+      lerp: 0.085,
       smoothWheel: true,
       syncTouch: false,
       touchMultiplier: 1,

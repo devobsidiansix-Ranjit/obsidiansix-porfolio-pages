@@ -617,18 +617,29 @@ export default function NothinHero({
       mouseHasMoved = true;
     };
 
-    const onResize = () => {
-      const w = host.clientWidth || window.innerWidth;
-      const h = host.clientHeight || window.innerHeight;
-      renderer.setSize(w, h, false);
-      splatMat.uniforms.uAspectRatio.value = w / h;
+    let lastWidth = window.innerWidth;
+    let resizeTimer = 0;
 
-      const nh = Math.max(540, Math.round(1920 * (h / w)));
-      baseTex.dispose();
-      materialTextures.forEach((t) => t.dispose());
-      baseTex = createBaseTextTexture(1920, nh);
-      materialTextures = MATERIAL_STYLES.map((s) => createMaterialTextTexture(1920, nh, s));
-      maskMat.uniforms.uBaseTexture.value = baseTex;
+    const onResize = () => {
+      // Ignore mobile address-bar height changes mid-scroll to prevent texture rebuild freeze
+      if (isMobile && window.innerWidth === lastWidth) return;
+      lastWidth = window.innerWidth;
+
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => {
+        if (disposed) return;
+        const w = host.clientWidth || window.innerWidth;
+        const h = host.clientHeight || window.innerHeight;
+        renderer.setSize(w, h, false);
+        splatMat.uniforms.uAspectRatio.value = w / h;
+
+        const nh = Math.max(540, Math.round(1920 * (h / w)));
+        baseTex.dispose();
+        materialTextures.forEach((t) => t.dispose());
+        baseTex = createBaseTextTexture(1920, nh);
+        materialTextures = MATERIAL_STYLES.map((s) => createMaterialTextTexture(1920, nh, s));
+        maskMat.uniforms.uBaseTexture.value = baseTex;
+      }, 150);
     };
 
     window.addEventListener('mousemove', onMouseMove, { passive: true });
@@ -743,6 +754,7 @@ export default function NothinHero({
     return () => {
       disposed = true;
       cancelAnimationFrame(rafId);
+      window.clearTimeout(resizeTimer);
       window.removeEventListener('mousemove', onMouseMove);
       window.removeEventListener('touchstart', onTouchStart);
       window.removeEventListener('touchmove', onTouchMove);
@@ -781,7 +793,7 @@ export default function NothinHero({
       <section
         ref={heroSectionRef}
         aria-label="ObsidianSix Graphic Design hero"
-        className="relative flex h-[100dvh] w-screen flex-col justify-between overflow-hidden bg-transparent"
+        className="relative flex h-[100svh] w-full touch-pan-y flex-col justify-between overflow-hidden bg-transparent"
       >
         {/* Hero-contained WebGL Fluid Canvas (scrolls natively with heroSectionRef, never sticks) */}
         <div
