@@ -368,17 +368,13 @@ uniform sampler2D uDye;
 uniform float uRevealSize;
 uniform float uEdgeSoftness;
 uniform float uEdgeWidth;
-uniform float uScrollNorm;
 varying vec2 vUv;
 
 void main() {
   float dye = texture2D(uDye, vUv).r;
-  float texY = vUv.y - uScrollNorm;
-  vec2 texUv = vec2(clamp(vUv.x, 0.001, 0.999), clamp(texY, 0.001, 0.999));
+  vec2 texUv = clamp(vUv, 0.001, 0.999);
 
-  vec4 baseColor = (texY >= 0.0 && texY <= 1.0)
-    ? texture2D(uBaseTexture, texUv)
-    : vec4(1.0, 1.0, 1.0, 0.0);
+  vec4 baseColor = texture2D(uBaseTexture, texUv);
   vec4 revA = texture2D(uRevealTextureA, texUv);
   vec4 revB = texture2D(uRevealTextureB, texUv);
   vec4 revealColor = mix(revA, revB, uRevealMix);
@@ -570,7 +566,6 @@ export default function NothinHero({
         uRevealSize: { value: activeRevealSize },
         uEdgeSoftness: { value: FLUID_SETTINGS.edgeSoftness },
         uEdgeWidth: { value: FLUID_SETTINGS.edgeWidth },
-        uScrollNorm: { value: 0 },
       },
     });
 
@@ -645,7 +640,8 @@ export default function NothinHero({
     const clock = new THREE.Clock();
 
     const animate = () => {
-      if (fluidPausedRef.current || window.scrollY > window.innerHeight * 2.5) {
+      const heroRect = heroSectionRef.current?.getBoundingClientRect();
+      if (fluidPausedRef.current || (heroRect && heroRect.bottom <= 0)) {
         rafId = requestAnimationFrame(animate);
         return;
       }
@@ -735,13 +731,6 @@ export default function NothinHero({
       maskMat.uniforms.uRevealTextureB.value = materialTextures[idxB];
       maskMat.uniforms.uRevealMix.value = Math.max(0, Math.min(1, (frac - 0.72) / 0.28));
       maskMat.uniforms.uDye.value = dye.read.texture;
-      const heroEl = heroSectionRef.current;
-      if (heroEl) {
-        const rect = heroEl.getBoundingClientRect();
-        maskMat.uniforms.uScrollNorm.value = -rect.top / Math.max(1, rect.height);
-      } else {
-        maskMat.uniforms.uScrollNorm.value = window.scrollY / Math.max(1, window.innerHeight);
-      }
 
       renderer.setRenderTarget(null);
       renderer.clear();
@@ -789,19 +778,18 @@ export default function NothinHero({
 
   return (
     <div className="relative w-full overflow-x-clip bg-transparent font-sans text-inherit select-none">
-      {/* Sticky WebGL Fluid Canvas (active on white sections, pauses & fades out on dark WORKS section) */}
-      <div
-        ref={canvasHostRef}
-        className={`pointer-events-none sticky top-0 z-0 h-[100dvh] w-screen transition-opacity duration-500 ${
-          fluidReady && !fluidPaused ? 'opacity-100' : 'opacity-0'
-        }`}
-      />
-
       <section
         ref={heroSectionRef}
         aria-label="ObsidianSix Graphic Design hero"
-        className="relative -mt-[100dvh] flex h-[100dvh] w-screen flex-col justify-between overflow-hidden bg-transparent"
+        className="relative flex h-[100dvh] w-screen flex-col justify-between overflow-hidden bg-transparent"
       >
+        {/* Hero-contained WebGL Fluid Canvas (scrolls natively with heroSectionRef, never sticks) */}
+        <div
+          ref={canvasHostRef}
+          className={`pointer-events-none absolute inset-0 z-0 transition-opacity duration-500 ${
+            fluidReady && !fluidPaused ? 'opacity-100' : 'opacity-0'
+          }`}
+        />
         {/* Staggered bottom-up stacked "GRAPHIC / DESIGN" wordmark (tab-indented on laptop, hands off to WebGL) */}
         <div
           aria-hidden="true"

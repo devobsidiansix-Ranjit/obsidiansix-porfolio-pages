@@ -13,9 +13,14 @@ export default function LenisProvider({ children }: { children: React.ReactNode 
   const lenisRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
+    const isMobile =
+      window.innerWidth < 1024 || window.matchMedia('(pointer: coarse)').matches;
     const lenis = new Lenis({
-      lerp: 0.085,
+      lerp: isMobile ? 0.2 : 0.085,
       smoothWheel: true,
+      syncTouch: false,
+      touchMultiplier: 1,
+      autoResize: true,
     });
     lenisRef.current = lenis;
     (window as Window & { __lenis?: Lenis }).__lenis = lenis;
