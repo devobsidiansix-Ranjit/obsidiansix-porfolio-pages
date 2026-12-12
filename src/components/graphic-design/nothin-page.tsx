@@ -280,7 +280,7 @@ export default function NothinPage() {
 
       {/* SECTION 1 & 2: WebGL Fluid Reveal Hero ("GRAPHIC") + Editorial Statement & Showreel */}
       <div id="top">
-        <NothinHero>
+        <NothinHero fluidPaused={isWorksDark}>
           <section
             ref={showreelSectionRef}
             className="section showreel relative bg-transparent px-5 pb-16 pt-16 sm:px-10 sm:pt-24 lg:pb-24"

@@ -378,7 +378,7 @@ void main() {
 
   vec4 baseColor = (texY >= 0.0 && texY <= 1.0)
     ? texture2D(uBaseTexture, texUv)
-    : vec4(0.0);
+    : vec4(1.0, 1.0, 1.0, 0.0);
   vec4 revA = texture2D(uRevealTextureA, texUv);
   vec4 revB = texture2D(uRevealTextureB, texUv);
   vec4 revealColor = mix(revA, revB, uRevealMix);
@@ -432,13 +432,22 @@ function createDoubleFBO(w: number, h: number, filter: THREE.MagnificationTextur
 
 type NothinHeroProps = {
   children?: React.ReactNode;
+  fluidPaused?: boolean;
 };
 
-export default function NothinHero({ children }: NothinHeroProps = {}) {
+export default function NothinHero({
+  children,
+  fluidPaused = false,
+}: NothinHeroProps = {}) {
   const canvasHostRef = useRef<HTMLDivElement>(null);
   const heroSectionRef = useRef<HTMLElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [fluidReady, setFluidReady] = useState(false);
+  const fluidPausedRef = useRef(fluidPaused);
+
+  useEffect(() => {
+    fluidPausedRef.current = fluidPaused;
+  }, [fluidPaused]);
 
   // Hand off from staggered "GRAPHIC" reveal to WebGL fluid canvas on all devices
   const handleWordmarkComplete = useCallback(() => {
@@ -636,7 +645,7 @@ export default function NothinHero({ children }: NothinHeroProps = {}) {
     const clock = new THREE.Clock();
 
     const animate = () => {
-      if (window.scrollY > window.innerHeight * 2.5) {
+      if (fluidPausedRef.current || window.scrollY > window.innerHeight * 2.5) {
         rafId = requestAnimationFrame(animate);
         return;
       }
@@ -726,7 +735,13 @@ export default function NothinHero({ children }: NothinHeroProps = {}) {
       maskMat.uniforms.uRevealTextureB.value = materialTextures[idxB];
       maskMat.uniforms.uRevealMix.value = Math.max(0, Math.min(1, (frac - 0.72) / 0.28));
       maskMat.uniforms.uDye.value = dye.read.texture;
-      maskMat.uniforms.uScrollNorm.value = window.scrollY / Math.max(1, window.innerHeight);
+      const heroEl = heroSectionRef.current;
+      if (heroEl) {
+        const rect = heroEl.getBoundingClientRect();
+        maskMat.uniforms.uScrollNorm.value = -rect.top / Math.max(1, rect.height);
+      } else {
+        maskMat.uniforms.uScrollNorm.value = window.scrollY / Math.max(1, window.innerHeight);
+      }
 
       renderer.setRenderTarget(null);
       renderer.clear();
@@ -774,18 +789,18 @@ export default function NothinHero({ children }: NothinHeroProps = {}) {
 
   return (
     <div className="relative w-full overflow-x-clip bg-transparent font-sans text-inherit select-none">
-      {/* Sticky WebGL Fluid Canvas (smoothly enabled across desktop, tablet & mobile) */}
+      {/* Sticky WebGL Fluid Canvas (active on white sections, pauses & fades out on dark WORKS section) */}
       <div
         ref={canvasHostRef}
-        className={`pointer-events-none sticky top-0 z-0 h-screen w-screen transition-opacity duration-500 ${
-          fluidReady ? 'opacity-100' : 'opacity-0'
+        className={`pointer-events-none sticky top-0 z-0 h-[100dvh] w-screen transition-opacity duration-500 ${
+          fluidReady && !fluidPaused ? 'opacity-100' : 'opacity-0'
         }`}
       />
 
       <section
         ref={heroSectionRef}
         aria-label="ObsidianSix Graphic Design hero"
-        className="relative -mt-[100vh] flex h-screen w-screen flex-col justify-between overflow-hidden bg-transparent"
+        className="relative -mt-[100dvh] flex h-[100dvh] w-screen flex-col justify-between overflow-hidden bg-transparent"
       >
         {/* Staggered bottom-up stacked "GRAPHIC / DESIGN" wordmark (tab-indented on laptop, hands off to WebGL) */}
         <div
