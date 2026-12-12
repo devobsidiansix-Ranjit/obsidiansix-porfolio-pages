@@ -3,9 +3,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { ArrowUpRight } from 'lucide-react';
 import NothinHero from '@/components/graphic-design/nothin-hero';
 import RevealText from '@/components/common/reveal-text';
 import ScrollToTop from '@/components/common/scroll-to-top';
+import LiquidPosterCard from '@/components/graphic-design/liquid-poster-card';
 import {
   CLIENT_CLUSTERS,
   type ArtworkItem,
@@ -18,8 +20,8 @@ gsap.registerPlugin(ScrollTrigger);
 const CATEGORIES = ['ALL', 'identity', 'packaging', 'campaign', 'typography'] as const;
 type CategoryFilter = (typeof CATEGORIES)[number];
 
-// Exact ref-code.txt constants for .section.works (lines 31760-31807)
-const PARALLAX_OFFSETS = [70, -110, -80, -120, 85, -75];
+// Expressive scroll parallax offsets balanced against gap-y-36 so staggered rows never overlap
+const PARALLAX_OFFSETS = [45, -60, -45, 55, -55, 50];
 const CLIP_START = [
   'inset(100% 100% 0% 0%)',
   'inset(100% 0% 0% 100%)',
@@ -31,12 +33,12 @@ const CLIP_START = [
 const CLIP_END = 'inset(0% 0% 0% 0%)';
 
 const DESKTOP_PATTERN = [
-  { col: '1 / 7', rowOffset: 0, alignSelf: 'start', imgH: '34rem' },
-  { col: '9 / 13', rowOffset: 0, alignSelf: 'end', imgH: '23rem' },
-  { col: '3 / 11', rowOffset: 1, alignSelf: 'start', imgH: '33rem' },
-  { col: '1 / 5', rowOffset: 2, alignSelf: 'end', imgH: '23rem' },
-  { col: '7 / 13', rowOffset: 2, alignSelf: 'start', imgH: '34rem' },
-  { col: '3 / 11', rowOffset: 3, alignSelf: 'start', imgH: '33rem' },
+  { col: '1 / 6', rowOffset: 0, alignSelf: 'start' },
+  { col: '8 / 12', rowOffset: 0, alignSelf: 'end' },
+  { col: '3 / 8', rowOffset: 1, alignSelf: 'start' },
+  { col: '1 / 5', rowOffset: 2, alignSelf: 'end' },
+  { col: '7 / 12', rowOffset: 2, alignSelf: 'start' },
+  { col: '4 / 9', rowOffset: 3, alignSelf: 'start' },
 ] as const;
 
 function SpecimenPlate({
@@ -48,10 +50,12 @@ function SpecimenPlate({
   artwork: ArtworkItem;
   className?: string;
 }) {
-  const [src, setSrc] = useState('');
+  const [fallbackSrc, setFallbackSrc] = useState('');
+  const src = artwork.imageSrc ?? fallbackSrc;
 
   useEffect(() => {
-    setSrc(createArtworkDataUrl(cluster, artwork));
+    if (artwork.imageSrc) return;
+    setFallbackSrc(createArtworkDataUrl(cluster, artwork));
   }, [cluster, artwork]);
 
   if (!src) {
@@ -63,7 +67,8 @@ function SpecimenPlate({
       src={src}
       alt={`${cluster.client} — ${artwork.label}`}
       loading="lazy"
-      className={`w-full object-cover ${className}`}
+      decoding="async"
+      className={`w-full object-cover object-top ${className}`}
     />
   );
 }
@@ -110,7 +115,7 @@ export default function NothinPage() {
       videoEl.muted = true;
       videoEl.defaultMuted = true;
       videoEl.playsInline = true;
-      const tryPlay = () => videoEl.play().catch(() => {});
+      const tryPlay = () => videoEl.play().catch(() => { });
       tryPlay();
       videoEl.addEventListener('loadeddata', tryPlay, { once: true });
       videoEl.addEventListener('canplay', tryPlay, { once: true });
@@ -186,7 +191,7 @@ export default function NothinPage() {
         );
       });
 
-      // Exact .section.works clip-path curtain reveal + dual parallax (container + inner image)
+      // .section.works entrance reveal + dual scroll parallax (card + inner poster, zero crop)
       if (worksSectionRef.current) {
         const items = worksSectionRef.current.querySelectorAll<HTMLElement>('.work_item');
         items.forEach((item, i) => {
@@ -199,6 +204,9 @@ export default function NothinPage() {
               clipPath: CLIP_END,
               ease: 'power4.inOut',
               duration: 1.0,
+              onComplete: () => {
+                gsap.set(wrap, { clearProps: 'clipPath' });
+              },
               scrollTrigger: {
                 trigger: item,
                 start: 'top 88%',
@@ -207,37 +215,40 @@ export default function NothinPage() {
             });
           }
 
-          // Card container scroll parallax (kv offsets) on desktop
-          if (window.innerWidth >= 992) {
-            gsap.fromTo(
-              item,
-              { y: 0 },
-              {
-                y: PARALLAX_OFFSETS[i % PARALLAX_OFFSETS.length],
-                ease: 'none',
-                scrollTrigger: {
-                  trigger: item,
-                  start: 'top bottom',
-                  end: 'bottom top',
-                  scrub: 1.5,
-                },
-              }
-            );
-          }
+          // Card container scroll parallax (desktop staggered offsets, gentle on mobile)
+          gsap.fromTo(
+            item,
+            { y: 0 },
+            {
+              y:
+                window.innerWidth >= 992
+                  ? PARALLAX_OFFSETS[i % PARALLAX_OFFSETS.length]
+                  : i % 2 === 0
+                    ? -14
+                    : 14,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: item,
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: 1.4,
+              },
+            }
+          );
 
-          // Inner image scroll parallax ([parallax-img])
+          // Inner poster float parallax (unclipped inside overflow-visible .img-work-w)
           if (img) {
             gsap.fromTo(
               img,
-              { yPercent: 0 },
+              { y: -14 },
               {
-                yPercent: -8,
+                y: 14,
                 ease: 'none',
                 scrollTrigger: {
                   trigger: item,
                   start: 'top bottom',
                   end: 'bottom top',
-                  scrub: 2.2,
+                  scrub: 1.4,
                 },
               }
             );
@@ -262,18 +273,16 @@ export default function NothinPage() {
   return (
     <div
       ref={rootRef}
-      className={`relative w-full font-sans transition-colors duration-700 ease-out ${
-        isWorksDark ? 'bg-[#0B0B0B] text-[#F6EFE2]' : 'bg-white text-[#0B0B0B]'
-      }`}
+      className={`relative w-full font-sans transition-colors duration-700 ease-out ${isWorksDark ? 'bg-[#0B0B0B] text-[#F6EFE2]' : 'bg-white text-[#0B0B0B]'
+        }`}
     >
       {/* Fixed ObsidianSix Mark 06 */}
       <a
         ref={brandMarkRef}
         href="#top"
         aria-label="ObsidianSix Graphic Design"
-        className={`fixed left-6 top-6 z-40 rounded-full px-2.5 py-0.5 font-display text-sm font-black tracking-tighter backdrop-blur-sm transition-colors duration-700 ease-out sm:left-10 sm:top-7 ${
-          isWorksDark ? 'bg-[#0B0B0B]/80 text-[#F6EFE2]' : 'bg-white/80 text-[#0B0B0B]'
-        }`}
+        className={`fixed left-6 top-6 z-40 rounded-full px-2.5 py-0.5 font-display text-sm font-black tracking-tighter backdrop-blur-sm transition-colors duration-700 ease-out sm:left-10 sm:top-7 ${isWorksDark ? 'bg-[#0B0B0B]/80 text-[#F6EFE2]' : 'bg-white/80 text-[#0B0B0B]'
+          }`}
       >
         06
       </a>
@@ -285,61 +294,61 @@ export default function NothinPage() {
             ref={showreelSectionRef}
             className="section showreel relative bg-transparent px-5 pb-16 pt-16 sm:px-10 sm:pt-24 lg:pb-24"
           >
-        <div className="lg:flex lg:min-h-screen lg:flex-col lg:justify-between lg:py-8">
-          <h2 className="relative z-20 mb-10 max-w-3xl mix-blend-difference text-4xl font-medium leading-[1.04] tracking-[-0.03em] text-white sm:text-6xl lg:mb-8 lg:text-[66px]">
-            {copy.headline.map((line, i) => (
-              <RevealText
-                key={line}
-                as="span"
-                mode="words"
-                duration={1.0}
-                stagger={0.05}
-                delay={i * 0.12}
-                className="block"
-              >
-                {line}
-              </RevealText>
-            ))}
-          </h2>
+            <div className="lg:flex lg:min-h-screen lg:flex-col lg:justify-between lg:py-8">
+              <h2 className="relative z-20 mb-10 max-w-3xl mix-blend-difference text-4xl font-medium leading-[1.04] tracking-[-0.03em] text-white sm:text-6xl lg:mb-8 lg:text-[66px]">
+                {copy.headline.map((line, i) => (
+                  <RevealText
+                    key={line}
+                    as="span"
+                    mode="words"
+                    duration={1.0}
+                    stagger={0.05}
+                    delay={i * 0.12}
+                    className="block"
+                  >
+                    {line}
+                  </RevealText>
+                ))}
+              </h2>
 
-          <div className="video-showreel-w relative flex h-auto min-h-0 w-full flex-col items-start justify-start gap-[2.375rem] lg:h-[58rem] lg:max-h-[76vh] lg:min-h-[38rem] lg:flex-row lg:items-end lg:justify-end">
-            <div
-              ref={videoBoxRef}
-              className="video-showreel-full-w relative z-10 flex aspect-video h-full w-full items-end justify-end self-auto overflow-hidden rounded-[0.25rem] bg-[#0B0B0B] lg:aspect-auto lg:self-end"
-            >
-              <video
-                ref={videoRef}
-                src="https://noth-in.b-cdn.net/showreel-nothin_DEF.mp4"
-                autoPlay
-                loop
-                muted
-                playsInline
-                crossOrigin="anonymous"
-                className="showreel-light h-full w-full object-cover"
-              />
+              <div className="video-showreel-w relative flex h-auto min-h-0 w-full flex-col items-start justify-start gap-[2.375rem] lg:h-[58rem] lg:max-h-[76vh] lg:min-h-[38rem] lg:flex-row lg:items-end lg:justify-end">
+                <div
+                  ref={videoBoxRef}
+                  className="video-showreel-full-w relative z-10 flex aspect-video h-full w-full items-end justify-end self-auto overflow-hidden rounded-[0.25rem] bg-[#0B0B0B] lg:aspect-auto lg:self-end"
+                >
+                  <video
+                    ref={videoRef}
+                    src="https://noth-in.b-cdn.net/showreel-nothin_DEF.mp4"
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    crossOrigin="anonymous"
+                    className="showreel-light h-full w-full object-cover"
+                  />
+                </div>
+
+                <div className="video-showreel-flip p-m relative left-auto z-20 flex flex-col gap-6 p-0 mix-blend-difference text-white lg:absolute lg:bottom-0 lg:left-0 lg:max-w-[56%] lg:gap-[6.25rem] lg:pb-2">
+                  <RevealText
+                    mode="block"
+                    duration={0.9}
+                    className="font-mono text-xs tracking-[0.04em] text-white/75 sm:text-sm"
+                  >
+                    {copy.sideStep}
+                  </RevealText>
+
+                  <RevealText
+                    mode="words"
+                    duration={0.95}
+                    stagger={0.035}
+                    delay={0.1}
+                    className="text-block-2 text-xl font-medium leading-[1.25] tracking-[-0.02em] text-white sm:text-3xl lg:text-[32px]"
+                  >
+                    {copy.sideBody}
+                  </RevealText>
+                </div>
+              </div>
             </div>
-
-            <div className="video-showreel-flip p-m relative left-auto z-20 flex flex-col gap-6 p-0 mix-blend-difference text-white lg:absolute lg:bottom-0 lg:left-0 lg:max-w-[56%] lg:gap-[6.25rem] lg:pb-2">
-              <RevealText
-                mode="block"
-                duration={0.9}
-                className="font-mono text-xs tracking-[0.04em] text-white/75 sm:text-sm"
-              >
-                {copy.sideStep}
-              </RevealText>
-
-              <RevealText
-                mode="words"
-                duration={0.95}
-                stagger={0.035}
-                delay={0.1}
-                className="text-block-2 text-xl font-medium leading-[1.25] tracking-[-0.02em] text-white sm:text-3xl lg:text-[32px]"
-              >
-                {copy.sideBody}
-              </RevealText>
-            </div>
-          </div>
-        </div>
           </section>
         </NothinHero>
       </div>
@@ -369,11 +378,10 @@ export default function NothinPage() {
                     key={cat}
                     type="button"
                     onClick={() => setActiveCategory(cat)}
-                    className={`rounded-full border px-3.5 py-1 font-mono text-[10px] tracking-[0.08em] transition ${
-                      activeCategory === cat
-                        ? 'border-[#F6EFE2] bg-[#F6EFE2] text-[#0B0B0B] font-semibold'
-                        : 'border-[#F6EFE2]/25 text-[#F6EFE2]/70 hover:border-[#F6EFE2]'
-                    }`}
+                    className={`rounded-full border px-3.5 py-1 font-mono text-[10px] tracking-[0.08em] transition ${activeCategory === cat
+                      ? 'border-[#F6EFE2] bg-[#F6EFE2] text-[#0B0B0B] font-semibold'
+                      : 'border-[#F6EFE2]/25 text-[#F6EFE2]/70 hover:border-[#F6EFE2]'
+                      }`}
                   >
                     {cat.toUpperCase()}
                   </button>
@@ -402,8 +410,8 @@ export default function NothinPage() {
         <div
           className={
             isDesktop
-              ? 'grid grid-cols-12 items-start gap-x-6 gap-y-24'
-              : 'grid grid-cols-1 gap-12 sm:grid-cols-2'
+              ? 'grid grid-cols-12 items-start gap-x-6 gap-y-36'
+              : 'grid grid-cols-1 gap-14 sm:grid-cols-2'
           }
         >
           {filteredArtworks.map(({ cluster, artwork }, i) => {
@@ -417,51 +425,64 @@ export default function NothinPage() {
                 style={
                   isDesktop
                     ? {
-                        gridColumn: pattern.col,
-                        gridRow: String(row),
-                        alignSelf: pattern.alignSelf,
-                      }
+                      gridColumn: pattern.col,
+                      gridRow: String(row),
+                      alignSelf: pattern.alignSelf,
+                    }
                     : undefined
                 }
                 className="work_item group cursor-pointer"
               >
                 {/* Metadata above artwork matching noth.in/fr */}
                 <div className="mb-3.5 flex items-end justify-between gap-4">
-                  <div>
-                    <RevealText
-                      as="p"
-                      mode="block"
-                      duration={0.85}
-                      className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#F6EFE2]/55"
-                    >
-                      {`${cluster.client} · ${artwork.kind}`}
-                    </RevealText>
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2">
+                      <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#F6EFE2]/45">
+                        {String(i + 1).padStart(2, '0')}
+                      </span>
+                      <span className="h-px w-3 bg-[#F6EFE2]/25" />
+                      <RevealText
+                        as="p"
+                        mode="block"
+                        duration={0.85}
+                        className="truncate font-mono text-[10px] uppercase tracking-[0.14em] text-[#F6EFE2]/60"
+                      >
+                        {`${cluster.client} · ${artwork.kind}`}
+                      </RevealText>
+                    </div>
                     <RevealText
                       as="h3"
                       mode="words"
                       duration={0.9}
                       stagger={0.04}
                       delay={0.06}
-                      className="mt-1 text-lg font-medium tracking-[-0.01em] text-[#F6EFE2] sm:text-[22px]"
+                      className="mt-1.5 text-lg font-medium tracking-[-0.015em] text-[#F6EFE2] sm:text-[22px]"
                     >
                       {artwork.label}
                     </RevealText>
                   </div>
-                  <span className="font-mono text-xs text-[#F6EFE2]/60 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white">
-                    ↗
-                  </span>
+                  <div className="flex shrink-0 items-center gap-2.5">
+                    <div className="hidden items-center gap-1 sm:flex">
+                      {cluster.palette.slice(0, 3).map((hex) => (
+                        <span
+                          key={hex}
+                          className="h-2 w-2 rounded-full ring-1 ring-white/20"
+                          style={{ backgroundColor: hex }}
+                        />
+                      ))}
+                    </div>
+                    <span className="grid h-8 w-8 place-items-center rounded-full border border-white/15 text-[#F6EFE2]/75 transition-all duration-300 group-hover:border-[#F6EFE2] group-hover:bg-[#F6EFE2] group-hover:text-[#0B0B0B]">
+                      <ArrowUpRight
+                        className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        strokeWidth={1.75}
+                      />
+                    </span>
+                  </div>
                 </div>
 
-                {/* Clipped & Parallaxed Artwork Container */}
-                <div
-                  className="img-work-w relative w-full overflow-hidden rounded-[0.25rem] bg-[#141414]"
-                  style={{ height: isDesktop ? pattern.imgH : '18rem' }}
-                >
-                  <SpecimenPlate
-                    cluster={cluster}
-                    artwork={artwork}
-                    className="img-work h-[112%] transition-transform duration-700 group-hover:scale-[1.03]"
-                  />
+                {/* Borderless 3:4 Artwork Stage (overflow-visible so liquid spills outside edges) */}
+                <div className="img-work-w relative aspect-[3/4] w-full overflow-visible">
+                  <LiquidPosterCard cluster={cluster} artwork={artwork} />
                 </div>
               </article>
             );
@@ -523,7 +544,7 @@ export default function NothinPage() {
                   <SpecimenPlate
                     cluster={selectedClient}
                     artwork={art}
-                    className="aspect-[960/680] rounded"
+                    className="aspect-[3/4] rounded bg-[#0B0B0D] !object-contain"
                   />
                   <p className="font-mono text-[10px] text-[#0B0B0B]/70">{art.label}</p>
                 </div>
