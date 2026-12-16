@@ -1,9 +1,9 @@
 import SocialOrganicPage from '@/components/social-organic/social-organic-page';
 
 export const metadata = {
-  title: 'Social Media Organic — Obsidian Six',
+  title: 'Social Media — Obsidian Six',
 };
 
-export default function SocialMediaOrganicRoute() {
+export default function SocialMediaRoute() {
   return <SocialOrganicPage />;
 }
