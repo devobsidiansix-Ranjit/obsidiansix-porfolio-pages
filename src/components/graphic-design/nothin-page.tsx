@@ -3,49 +3,22 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowUpRight } from 'lucide-react';
 import NothinHero from '@/components/graphic-design/nothin-hero';
 import RevealText from '@/components/common/reveal-text';
 import ScrollToTop from '@/components/common/scroll-to-top';
-import LiquidPosterCard from '@/components/graphic-design/liquid-poster-card';
+import WorksGallery3D from '@/components/graphic-design/works-gallery-3d';
 import WorkDetailsModal from '@/components/graphic-design/work-details-modal';
-import {
-  CLIENT_CLUSTERS,
-  type ArtworkItem,
-  type ClientCluster,
-} from '@/lib/graphic-design-projects';
+import { CLIENT_CLUSTERS, type ClientCluster } from '@/lib/graphic-design-projects';
 
 gsap.registerPlugin(ScrollTrigger);
 
 const CATEGORIES = ['ALL', 'identity', 'packaging', 'campaign', 'typography'] as const;
 type CategoryFilter = (typeof CATEGORIES)[number];
 
-// Expressive scroll parallax offsets balanced against gap-y-36 so staggered rows never overlap
-const PARALLAX_OFFSETS = [45, -60, -45, 55, -55, 50];
-const CLIP_START = [
-  'inset(100% 100% 0% 0%)',
-  'inset(100% 0% 0% 100%)',
-  'inset(100% 0% 0% 0%)',
-  'inset(100% 100% 0% 0%)',
-  'inset(100% 0% 0% 100%)',
-  'inset(100% 0% 0% 0%)',
-];
-const CLIP_END = 'inset(0% 0% 0% 0%)';
-
-const DESKTOP_PATTERN = [
-  { col: '1 / 6', rowOffset: 0, alignSelf: 'start' },
-  { col: '8 / 12', rowOffset: 0, alignSelf: 'end' },
-  { col: '3 / 8', rowOffset: 1, alignSelf: 'start' },
-  { col: '1 / 5', rowOffset: 2, alignSelf: 'end' },
-  { col: '7 / 12', rowOffset: 2, alignSelf: 'start' },
-  { col: '4 / 9', rowOffset: 3, alignSelf: 'start' },
-] as const;
-
 export default function NothinPage() {
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>('ALL');
   const [selectedClient, setSelectedClient] = useState<ClientCluster | null>(null);
   const [selectedArtworkId, setSelectedArtworkId] = useState<string | undefined>(undefined);
-  const [isDesktop, setIsDesktop] = useState(true);
 
   const rootRef = useRef<HTMLDivElement>(null);
   const brandMarkRef = useRef<HTMLAnchorElement>(null);
@@ -72,13 +45,6 @@ export default function NothinPage() {
   );
 
   useEffect(() => {
-    const checkDesktop = () => setIsDesktop(window.innerWidth >= 992);
-    checkDesktop();
-    window.addEventListener('resize', checkDesktop);
-    return () => window.removeEventListener('resize', checkDesktop);
-  }, []);
-
-  useEffect(() => {
     const videoEl = videoRef.current;
     if (videoEl) {
       videoEl.muted = true;
@@ -91,10 +57,26 @@ export default function NothinPage() {
     }
 
     const ctx = gsap.context(() => {
-      if (worksSectionRef.current) {
+      if (worksSectionRef.current && rootRef.current) {
+        // Scrubbed light -> dark blend tied to scroll position (no hard switch point)
+        gsap.fromTo(
+          rootRef.current,
+          { backgroundColor: '#FFFFFF', color: '#0B0B0B' },
+          {
+            backgroundColor: '#0B0B0B',
+            color: '#F6EFE2',
+            ease: 'none',
+            scrollTrigger: {
+              trigger: worksSectionRef.current,
+              start: 'top 95%',
+              end: 'top 25%',
+              scrub: true,
+            },
+          }
+        );
         ScrollTrigger.create({
           trigger: worksSectionRef.current,
-          start: 'top 68%',
+          start: 'top 60%',
           onEnter: () => setIsWorksDark(true),
           onLeaveBack: () => setIsWorksDark(false),
         });
@@ -159,77 +141,12 @@ export default function NothinPage() {
           }
         );
       });
-
-      // .section.works entrance reveal + dual scroll parallax (card + inner poster, zero crop)
-      if (worksSectionRef.current) {
-        const items = worksSectionRef.current.querySelectorAll<HTMLElement>('.work_item');
-        items.forEach((item, i) => {
-          const wrap = item.querySelector<HTMLElement>('.img-work-w');
-          const img = item.querySelector<HTMLElement>('.img-work');
-
-          if (wrap) {
-            gsap.set(wrap, { clipPath: CLIP_START[i % CLIP_START.length] });
-            gsap.to(wrap, {
-              clipPath: CLIP_END,
-              ease: 'power4.inOut',
-              duration: 1.0,
-              onComplete: () => {
-                gsap.set(wrap, { clearProps: 'clipPath' });
-              },
-              scrollTrigger: {
-                trigger: item,
-                start: 'top 88%',
-                toggleActions: 'play none none none',
-              },
-            });
-          }
-
-          // Card container scroll parallax (desktop staggered offsets, gentle on mobile)
-          gsap.fromTo(
-            item,
-            { y: 0 },
-            {
-              y:
-                window.innerWidth >= 992
-                  ? PARALLAX_OFFSETS[i % PARALLAX_OFFSETS.length]
-                  : i % 2 === 0
-                    ? -14
-                    : 14,
-              ease: 'none',
-              scrollTrigger: {
-                trigger: item,
-                start: 'top bottom',
-                end: 'bottom top',
-                scrub: 1.4,
-              },
-            }
-          );
-
-          // Inner poster float parallax (unclipped inside overflow-visible .img-work-w)
-          if (img) {
-            gsap.fromTo(
-              img,
-              { y: -14 },
-              {
-                y: 14,
-                ease: 'none',
-                scrollTrigger: {
-                  trigger: item,
-                  start: 'top bottom',
-                  end: 'bottom top',
-                  scrub: 1.4,
-                },
-              }
-            );
-          }
-        });
-      }
     }, rootRef);
 
     return () => {
       ctx.revert();
     };
-  }, [activeCategory, isDesktop]);
+  }, [activeCategory]);
 
   const copy = {
     headline: ['Most brands', 'produce content.', 'We design systems.'],
@@ -242,8 +159,7 @@ export default function NothinPage() {
   return (
     <div
       ref={rootRef}
-      className={`relative w-full font-sans transition-colors duration-700 ease-out ${isWorksDark ? 'bg-[#0B0B0B] text-[#F6EFE2]' : 'bg-white text-[#0B0B0B]'
-        }`}
+      className="relative w-full bg-white font-sans text-[#0B0B0B]"
     >
       {/* Fixed ObsidianSix Mark 06 */}
       <a
@@ -322,7 +238,7 @@ export default function NothinPage() {
         </NothinHero>
       </div>
 
-      {/* SECTION 3: Exact noth.in/fr Dark WORKS Section (12-Col Staggered Grid + Dual Scroll Parallax + Clip-Path Reveal) */}
+      {/* SECTION 3: Exact noth.in/fr Dark WORKS Section (Pinned WebGL Depth Gallery) */}
       <section
         id="work"
         ref={worksSectionRef}
@@ -375,94 +291,20 @@ export default function NothinPage() {
           </div>
         </div>
 
-        {/* 12-Column Asymmetrical Staggered Grid (pp pattern on desktop, 2-col on mobile) */}
-        <div
-          className={
-            isDesktop
-              ? 'grid grid-cols-12 items-start gap-x-6 gap-y-36'
-              : 'grid grid-cols-1 gap-14 sm:grid-cols-2'
-          }
-        >
-          {filteredArtworks.map(({ cluster, artwork }, i) => {
-            const pattern = DESKTOP_PATTERN[i % DESKTOP_PATTERN.length];
-            const row = Math.floor(i / DESKTOP_PATTERN.length) * 4 + pattern.rowOffset + 1;
-
-            return (
-              <article
-                key={artwork.id}
-                onClick={() => {
-                  setSelectedClient(cluster);
-                  setSelectedArtworkId(artwork.id);
-                }}
-                style={
-                  isDesktop
-                    ? {
-                      gridColumn: pattern.col,
-                      gridRow: String(row),
-                      alignSelf: pattern.alignSelf,
-                    }
-                    : undefined
-                }
-                className="work_item group cursor-pointer"
-              >
-                {/* Metadata above artwork matching noth.in/fr */}
-                <div className="mb-3.5 flex items-end justify-between gap-4">
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-2">
-                      <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#F6EFE2]/45">
-                        {String(i + 1).padStart(2, '0')}
-                      </span>
-                      <span className="h-px w-3 bg-[#F6EFE2]/25" />
-                      <RevealText
-                        as="p"
-                        mode="block"
-                        duration={0.85}
-                        className="truncate font-mono text-[10px] uppercase tracking-[0.14em] text-[#F6EFE2]/60"
-                      >
-                        {`${cluster.client} · ${artwork.kind}`}
-                      </RevealText>
-                    </div>
-                    <RevealText
-                      as="h3"
-                      mode="words"
-                      duration={0.9}
-                      stagger={0.04}
-                      delay={0.06}
-                      className="mt-1.5 text-lg font-medium tracking-[-0.015em] text-[#F6EFE2] sm:text-[22px]"
-                    >
-                      {artwork.label}
-                    </RevealText>
-                  </div>
-                  <div className="flex shrink-0 items-center gap-2.5">
-                    <div className="hidden items-center gap-1 sm:flex">
-                      {cluster.palette.slice(0, 3).map((hex) => (
-                        <span
-                          key={hex}
-                          className="h-2 w-2 rounded-full ring-1 ring-white/20"
-                          style={{ backgroundColor: hex }}
-                        />
-                      ))}
-                    </div>
-                    <span className="grid h-8 w-8 place-items-center rounded-full border border-white/15 text-[#F6EFE2]/75 transition-all duration-300 group-hover:border-[#F6EFE2] group-hover:bg-[#F6EFE2] group-hover:text-[#0B0B0B]">
-                      <ArrowUpRight
-                        className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                        strokeWidth={1.75}
-                      />
-                    </span>
-                  </div>
-                </div>
-
-                {/* Borderless 3:4 Artwork Stage (overflow-visible so liquid spills outside edges) */}
-                <div className="img-work-w relative aspect-[3/4] w-full overflow-visible">
-                  <LiquidPosterCard cluster={cluster} artwork={artwork} />
-                </div>
-              </article>
-            );
-          })}
+        {/* Pinned WebGL depth gallery: scroll drives the camera through the posters */}
+        <div className="-mx-5 sm:-mx-10">
+          <WorksGallery3D
+            items={filteredArtworks}
+            paused={!!selectedClient}
+            onSelect={({ cluster, artwork }) => {
+              setSelectedClient(cluster);
+              setSelectedArtworkId(artwork.id);
+            }}
+          />
         </div>
 
         {/* Footer CTA */}
-        <div className="mt-28 flex flex-col items-start justify-between gap-6 border-t border-[#F6EFE2]/15 pt-10 sm:flex-row sm:items-center">
+        <div className="relative z-10 flex flex-col items-start justify-between gap-6 pt-10 sm:flex-row sm:items-center">
           <RevealText
             as="p"
             mode="words"
