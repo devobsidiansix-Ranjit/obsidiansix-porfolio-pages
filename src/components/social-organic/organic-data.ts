@@ -1,0 +1,172 @@
+// Sample content for the Social Media Organic page.
+// Artwork is real client work from /public/images/works; captions, handles and numbers are realistic test data.
+
+export type OrganicPost = {
+  id: string;
+  src: string;
+  client: string;
+  handle: string;
+  caption: string;
+  type: 'Post' | 'Carousel' | 'Reel';
+  likes: number;
+  comments: number;
+  saves: number;
+};
+
+export const POSTS: OrganicPost[] = [
+  {
+    id: 'sp-swizzels',
+    src: '/images/works/star-pacific-swizzels-ramadan.webp',
+    client: 'Star Pacific UK',
+    handle: '@starpacificuk',
+    caption: 'Ramadan Kareem from all of us 🌙 Swizzels favourites, now stocked for iftar tables across the UK.',
+    type: 'Carousel',
+    likes: 4820,
+    comments: 212,
+    saves: 960,
+  },
+  {
+    id: 'ef-study',
+    src: '/images/works/euro-future-study-europe.webp',
+    client: 'Euro Future Consulting',
+    handle: '@eurofuture.consulting',
+    caption: 'Study in Europe without the guesswork. 5 countries, 120+ universities and one free counselling call.',
+    type: 'Post',
+    likes: 3140,
+    comments: 486,
+    saves: 1720,
+  },
+  {
+    id: 'shim-mba',
+    src: '/images/works/shim-management-admission.webp',
+    client: 'SHIM Institute',
+    handle: '@shim.institute',
+    caption: 'Admissions open for MBA 2026–27 🎓 Live projects, industry mentors and full placement support. Link in bio.',
+    type: 'Reel',
+    likes: 6210,
+    comments: 344,
+    saves: 1180,
+  },
+  {
+    id: 'abc-upi',
+    src: '/images/works/ab-capital-upi-uae.webp',
+    client: 'AB Capital UAE',
+    handle: '@abcapital.uae',
+    caption: 'Pay in rupees, spend in dirhams. UPI now works across the UAE 🇦🇪🇮🇳 Save this before your next trip.',
+    type: 'Carousel',
+    likes: 2890,
+    comments: 157,
+    saves: 2040,
+  },
+  {
+    id: 'sp-maoam',
+    src: '/images/works/star-pacific-maoam-prizes.webp',
+    client: 'Star Pacific UK',
+    handle: '@starpacificuk',
+    caption: 'Maoam turns 25 🎉 Tag a friend for a chance to win a year of chews. Entries close Sunday.',
+    type: 'Reel',
+    likes: 9480,
+    comments: 2311,
+    saves: 640,
+  },
+  {
+    id: 'rmt-republic',
+    src: '/images/works/rez-my-tour-republic-day.webp',
+    client: 'Rez My Tour',
+    handle: '@rezmytour',
+    caption: 'Celebrating Republic Day from Dubai 🇮🇳 Jai Hind to every Indian far from home.',
+    type: 'Post',
+    likes: 5370,
+    comments: 268,
+    saves: 410,
+  },
+  {
+    id: 'pio-5factors',
+    src: '/images/works/pioneer-acp-5-factors.webp',
+    client: 'Pioneer Metal Panel',
+    handle: '@pioneermetalpanel',
+    caption: '5 things to check before you choose an ACP panel. Save this for your next site visit 🏗️',
+    type: 'Carousel',
+    likes: 1960,
+    comments: 98,
+    saves: 1390,
+  },
+  {
+    id: 'ef-findway',
+    src: '/images/works/euro-future-find-way-europe.webp',
+    client: 'Euro Future Consulting',
+    handle: '@eurofuture.consulting',
+    caption: 'Germany, France or Ireland? Our quick guide to picking the right intake. Bookmark it 📌',
+    type: 'Carousel',
+    likes: 2760,
+    comments: 392,
+    saves: 1910,
+  },
+  {
+    id: 'shim-cricket',
+    src: '/images/works/shim-women-cricket-editorial.webp',
+    client: 'SHIM Institute',
+    handle: '@shim.institute',
+    caption: 'Every boundary breaks one more barrier 🏏 Celebrating the women who changed the game.',
+    type: 'Post',
+    likes: 7120,
+    comments: 503,
+    saves: 880,
+  },
+  {
+    id: 'sp-pepsi',
+    src: '/images/works/star-pacific-pepsi-tropical.webp',
+    client: 'Star Pacific UK',
+    handle: '@starpacificuk',
+    caption: 'Pepsi Max Tropical has landed 🍍 Zero sugar, full flavour. In stock now at your local cash & carry.',
+    type: 'Reel',
+    likes: 8030,
+    comments: 621,
+    saves: 730,
+  },
+  {
+    id: 'ef-gateway',
+    src: '/images/works/euro-future-tourist-gateway.webp',
+    client: 'Euro Future Consulting',
+    handle: '@eurofuture.consulting',
+    caption: 'Your Schengen tourist visa, handled end to end ✈️ Documents, appointment and follow-up.',
+    type: 'Post',
+    likes: 2240,
+    comments: 274,
+    saves: 1060,
+  },
+  {
+    id: 'sp-petcare',
+    src: '/images/works/star-pacific-pet-care.webp',
+    client: 'Star Pacific UK',
+    handle: '@starpacificuk',
+    caption: 'Everything your pets need, under one roof. Swipe through the new Pet Care Essentials range →',
+    type: 'Carousel',
+    likes: 3580,
+    comments: 189,
+    saves: 1270,
+  },
+];
+
+export const postAt = (i: number) => POSTS[((i % POSTS.length) + POSTS.length) % POSTS.length];
+
+export const CLIENTS = [
+  'Star Pacific UK',
+  'Euro Future Consulting',
+  'SHIM Institute',
+  'AB Capital UAE',
+  'Rez My Tour',
+  'Pioneer Metal Panel',
+];
+
+export const THREADS = [
+  { handle: '@eurofuture.consulting', text: 'Most students pick a country first. Pick the course first, the country follows. 🧵' },
+  { handle: '@abcapital.uae', text: 'UPI in the UAE, explained in 30 seconds. No forex card needed.' },
+  { handle: '@shim.institute', text: 'What our MBA class of 2025 wishes they knew on day one 👇' },
+];
+
+export const formatCount = (n: number) =>
+  n >= 1000 ? `${(n / 1000).toFixed(n >= 10000 ? 0 : 1).replace(/\.0$/, '')}k` : String(Math.round(n));
+
+// Resized copy from Next's image optimizer: small tiles must not decode / downscale the 1080×1440 originals
+export const thumb = (src: string, w: 256 | 384 | 640 = 384) => `/_next/image?url=${encodeURIComponent(src)}&w=${w}&q=72`;
