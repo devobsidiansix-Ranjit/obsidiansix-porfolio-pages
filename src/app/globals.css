@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Unbounded:wght@800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Unbounded:wght@800;900&family=Poppins:wght@400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -165,4 +165,74 @@ body::-webkit-scrollbar {
   .works-scroll-dot {
     animation: none;
   }
+}
+
+/* ---------- Social Media Organic ---------- */
+.so-step.is-active {
+  opacity: 1;
+}
+
+/* Custom cursor: hide the native one only while the custom cursor is active */
+.so-cursor-on,
+.so-cursor-on * {
+  cursor: none !important;
+}
+
+/* Safety net: never show the custom cursor on touch screens */
+@media (hover: none), (pointer: coarse) {
+  .so-cursor {
+    display: none !important;
+  }
+}
+
+.so-heart {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-size: 44px;
+  line-height: 1;
+  color: #fd7b28;
+  text-shadow: 0 10px 30px rgba(253, 123, 40, 0.45);
+  will-change: transform, opacity;
+}
+
+.so-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(5, 45, 105, 0.15);
+  outline: none;
+}
+
+.so-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: #fd7b28;
+  border: 4px solid #fff;
+  box-shadow: 0 6px 16px -4px rgba(253, 123, 40, 0.6);
+  transition: transform 0.2s ease;
+}
+
+.so-range::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+.so-range::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: #fd7b28;
+  border: 4px solid #fff;
+}
+
+.so-platforms-track::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes so-fade-up {
+  from { opacity: 0; transform: translateY(14px); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: none; }
 }

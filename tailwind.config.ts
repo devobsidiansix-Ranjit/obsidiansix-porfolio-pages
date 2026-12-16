@@ -8,6 +8,8 @@ const config: Config = {
         sans: ['"Plus Jakarta Sans"', 'sans-serif'],
         mono: ['"IBM Plex Mono"', 'monospace'],
         display: ['"Unbounded"', 'sans-serif'],
+        poppins: ['"Poppins"', 'sans-serif'],
+        serif: ['"Times New Roman"', 'Times', 'Georgia', 'serif'],
       },
       colors: {
         tealGlow: '#23e4cb',

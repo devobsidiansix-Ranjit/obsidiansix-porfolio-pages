@@ -1420,6 +1420,17 @@ export default function ReelsPage() {
               >
                 LIST INDEX
               </button>
+              <Link
+                href="/social-media-organic"
+                onMouseEnter={() => playSound('menuabout')}
+                onClick={() => {
+                  playSound('switch');
+                  setMenuOpen(false);
+                }}
+                className="hover:text-emerald-300"
+              >
+                SOCIAL ORGANIC
+              </Link>
               <a
                 href="mailto:info@obsidiansix.com"
                 onClick={() => setMenuOpen(false)}
