@@ -104,3 +104,65 @@ body::-webkit-scrollbar {
     transition-duration: 0.01ms !important;
   }
 }
+/* ---------- Works 3D gallery HUD ---------- */
+.works-gallery .hud-line {
+  display: block;
+  overflow: hidden;
+}
+
+.works-gallery .hud-line-inner {
+  display: inline-block;
+  animation: worksHudIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes worksHudIn {
+  from {
+    transform: translateY(110%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.works-ghost-title {
+  animation: worksGhostIn 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes worksGhostIn {
+  from {
+    opacity: 0;
+    letter-spacing: 0.08em;
+    filter: blur(12px);
+  }
+  to {
+    opacity: 1;
+    letter-spacing: -0.04em;
+    filter: blur(0);
+  }
+}
+
+.works-scroll-dot {
+  animation: worksScrollDot 1.6s ease-in-out infinite;
+}
+
+@keyframes worksScrollDot {
+  0%,
+  100% {
+    transform: translateY(-3px);
+    opacity: 0.4;
+  }
+  50% {
+    transform: translateY(3px);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .works-gallery .hud-line-inner,
+  .works-ghost-title,
+  .works-scroll-dot {
+    animation: none;
+  }
+}
