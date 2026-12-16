@@ -1421,7 +1421,7 @@ export default function ReelsPage() {
                 LIST INDEX
               </button>
               <Link
-                href="/social-media-organic"
+                href="/social-media"
                 onMouseEnter={() => playSound('menuabout')}
                 onClick={() => {
                   playSound('switch');
@@ -1429,7 +1429,7 @@ export default function ReelsPage() {
                 }}
                 className="hover:text-emerald-300"
               >
-                SOCIAL ORGANIC
+                SOCIAL MEDIA
               </Link>
               <a
                 href="mailto:info@obsidiansix.com"

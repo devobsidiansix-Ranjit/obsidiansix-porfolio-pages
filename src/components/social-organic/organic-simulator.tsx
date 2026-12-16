@@ -7,7 +7,7 @@ import { POSTS, thumb } from './organic-data';
 
 gsap.registerPlugin(ScrollTrigger);
 
-// "Growth simulator": shows what consistent organic posting compounds into over a year, with ₹0 on ads.
+// "Growth simulator": shows what consistent posting compounds into over a year, with ₹0 on ads.
 // Illustrative model with sample rates, not a promise.
 
 const STARTS = [500, 1000, 5000, 10000];
@@ -121,7 +121,7 @@ export default function OrganicSimulator() {
           </h2>
         </div>
         <p className="max-w-sm text-sm leading-relaxed opacity-75">
-          Organic growth snowballs: every post reaches new people, some of them follow, and they share your next post with even more people. Move the controls
+          Growth snowballs: every post reaches new people, some of them follow, and they share your next post with even more people. Move the controls
           to see what a year of steady posting does, with <b className="text-[#FD7B28]">₹0 on ads</b>.
         </p>
       </div>
@@ -272,7 +272,7 @@ export default function OrganicSimulator() {
               </div>
             </div>
             <p className="mt-4 text-sm font-semibold">@yourbrand</p>
-            <p className="text-xs text-white/55">Organic only · no boosted posts</p>
+            <p className="text-xs text-white/55">No boosted posts · ₹0 ads</p>
             <div className="mt-4 grid grid-cols-4 gap-1">
               {Array.from({ length: GRID }, (_, i) => {
                 const on = i < filled;

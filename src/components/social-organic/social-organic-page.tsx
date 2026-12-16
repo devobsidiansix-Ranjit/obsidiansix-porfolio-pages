@@ -16,7 +16,7 @@ import { CLIENTS, POSTS, THREADS, formatCount, postAt, thumb } from './organic-d
 
 gsap.registerPlugin(ScrollTrigger, Flip);
 
-// Social Media Organic. Artwork is real client work; captions, handles and numbers are realistic sample data.
+// Social Media. Artwork is real client work; captions, handles and numbers are realistic sample data.
 // Colours follow the obsidiansix.com palette.
 
 const C = {
@@ -89,7 +89,7 @@ const PILLARS = [
     title: 'Entertain',
     tone: C.peach,
     fg: C.indigo,
-    body: 'Trend-aware reels and relatable POVs that get sent in DMs, the strongest organic signal there is.',
+    body: 'Trend-aware reels and relatable POVs that get sent in DMs, the strongest growth signal there is.',
     ideas: ['Trends', 'Memes', 'Skits', 'POV reels', 'Challenges', 'Remixes'],
   },
   {
@@ -113,7 +113,7 @@ const PILLARS = [
 const METRICS = [
   { value: 0, prefix: '₹', suffix: '', label: 'Spent on ads or boosts' },
   { value: 214, prefix: '', suffix: '%', label: 'Avg. reach growth in 6 months' },
-  { value: 38, prefix: '', suffix: 'M', label: 'Organic impressions last year' },
+  { value: 38, prefix: '', suffix: 'M', label: 'Unpaid impressions last year' },
   { value: 9, prefix: '', suffix: 'x', label: 'More saves per post' },
 ];
 
@@ -126,7 +126,7 @@ const PROCESS = [
 ];
 
 const MANIFESTO =
-  'Organic means every follower is earned, not bought. No boosted posts, no paid reach, ₹0 on ads. Just content people save, share and come back for.';
+  'Every follower is earned, not bought. No boosted posts, no paid reach, ₹0 on ads. Just content people save, share and come back for.';
 
 // Blob keyframes per section: x, y (-1..1), size, opacity, warm(0)..cool(1)
 const BLOB = {
@@ -470,7 +470,7 @@ export default function SocialOrganicPage() {
     }
   };
 
-  // ---------- Interactive: paid vs organic comparison ----------
+  // ---------- Interactive: paid vs earned comparison ----------
   const setSplit = (v: number) => {
     compareRef.current?.style.setProperty('--split', `${v}%`);
   };
@@ -1012,7 +1012,7 @@ export default function SocialOrganicPage() {
     { label: '+ 2,480 followers', pos: 'left-[36%] top-[13%]', depth: 0.6, mobile: false },
   ];
 
-  const ctaLines = ["Let's grow", 'organically.'];
+  const ctaLines = ["Let's grow", 'together.'];
 
   return (
     <div ref={rootRef} className="relative w-full overflow-x-clip font-poppins">
@@ -1062,7 +1062,7 @@ export default function SocialOrganicPage() {
               media<span className="text-[#FD7B28]">.</span>
             </span>
             <span className="so-hero-line-3 block font-serif text-[18vw] font-normal italic text-[#052D69] sm:text-[15vw] lg:translate-x-[8vw] lg:text-[12.5vw]">
-              Organic
+              Earned
             </span>
           </h1>
         </div>
@@ -1100,7 +1100,7 @@ export default function SocialOrganicPage() {
               <span className="so-hero-next-line block opacity-0">Zero ads.</span>
             </span>
             <span className="block overflow-hidden pb-[0.08em]">
-              <span className="so-hero-next-line block font-serif font-normal italic text-[#FD7B28] opacity-0">100% organic.</span>
+              <span className="so-hero-next-line block font-serif font-normal italic text-[#FD7B28] opacity-0">100% earned.</span>
             </span>
           </p>
           <p className="so-hero-next-meta mt-8 text-[10px] font-medium uppercase tracking-[0.16em] text-white/60 opacity-0">Keep scrolling ↓</p>
@@ -1114,7 +1114,7 @@ export default function SocialOrganicPage() {
 
       {/* 2. MANIFESTO */}
       <section data-theme="navy" data-blob={BLOB.manifesto} className="so-manifesto relative px-5 py-[20vh] sm:px-10">
-        <p className="mb-8 text-[10px] font-medium uppercase tracking-[0.16em] opacity-60">(What organic means)</p>
+        <p className="mb-8 text-[10px] font-medium uppercase tracking-[0.16em] opacity-60">(Our approach)</p>
         <p className="max-w-6xl text-[28px] font-medium leading-[1.15] tracking-[-0.025em] sm:text-5xl lg:text-[60px]">
           {MANIFESTO.split(' ').map((w, i) => (
             <span key={i} className={`so-word inline-block pr-[0.25em] ${w.startsWith('₹0') ? 'text-[#FD7B28]' : ''} ${w === 'earned,' ? 'font-serif font-normal italic' : ''}`}>
@@ -1124,11 +1124,11 @@ export default function SocialOrganicPage() {
         </p>
       </section>
 
-      {/* 3. PAID vs ORGANIC (drag to compare) */}
+      {/* 3. PAID vs EARNED (drag to compare) */}
       <section data-theme="navy" data-blob={BLOB.compare} className="so-compare relative px-5 pb-[18vh] sm:px-10">
         <div className="mb-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <h2 className="max-w-3xl text-3xl font-semibold leading-[1.05] tracking-[-0.04em] sm:text-5xl lg:text-6xl">
-            Paid reach stops when the budget stops. <span className="font-serif font-normal italic text-[#FD7B28]">Organic compounds.</span>
+            Paid reach stops when the budget stops. <span className="font-serif font-normal italic text-[#FD7B28]">Earned reach compounds.</span>
           </h2>
           <p className="max-w-xs text-sm opacity-70">Drag the handle to compare. Illustrative curves only.</p>
         </div>
@@ -1139,14 +1139,14 @@ export default function SocialOrganicPage() {
           className="relative aspect-[4/5] w-full overflow-hidden rounded-[1.75rem] sm:aspect-[16/9] lg:aspect-[16/7]"
           style={{ ['--split' as string]: '88%' }}
         >
-          {/* Organic panel (full) */}
+          {/* Earned panel (full) */}
           <div className="absolute inset-0 bg-[#FD7B28] text-[#19183A]">
             <svg viewBox="0 0 400 200" preserveAspectRatio="none" className="absolute inset-0 h-full w-full">
               <path d="M0,190 C120,186 200,160 260,118 C320,76 360,40 400,8 L400,200 L0,200 Z" fill="#FF914D" opacity="0.6" />
               <path className="so-curve" pathLength={1} strokeDasharray="1" d="M0,190 C120,186 200,160 260,118 C320,76 360,40 400,8" fill="none" stroke="#19183A" strokeWidth="2.5" vectorEffect="non-scaling-stroke" />
             </svg>
             <div className="absolute right-5 top-5 text-right sm:right-8 sm:top-8">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.16em]">Organic · ₹0 ad spend</p>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.16em]">Content-led · ₹0 ad spend</p>
               <p className="mt-2 text-4xl font-semibold tracking-[-0.04em] sm:text-6xl">Keeps growing</p>
             </div>
           </div>
@@ -1173,7 +1173,7 @@ export default function SocialOrganicPage() {
             min={0}
             max={100}
             defaultValue={88}
-            aria-label="Compare paid and organic reach"
+            aria-label="Compare paid and earned reach"
             onInput={(e) => setSplit(Number((e.target as HTMLInputElement).value))}
             className="so-compare-input absolute inset-0 h-full w-full cursor-ew-resize opacity-0"
           />
@@ -1479,7 +1479,7 @@ export default function SocialOrganicPage() {
               data-cursor="Say hi"
               className="so-magnetic inline-flex items-center gap-3 rounded-full bg-[#FD7B28] px-7 py-4 text-sm font-semibold text-white transition-colors hover:bg-[#FF914D]"
             >
-              Start growing organically <ArrowUpRight className="h-4 w-4" />
+              Start growing with us <ArrowUpRight className="h-4 w-4" />
             </a>
             <a
               href="https://obsidiansix.com/ai-business-audit.html"
@@ -1491,7 +1491,7 @@ export default function SocialOrganicPage() {
           </div>
         </div>
         <div className="mt-20 flex flex-col justify-between gap-3 text-[10px] font-medium uppercase tracking-[0.14em] opacity-60 sm:flex-row">
-          <span>Obsidian Six · Social Media Organic</span>
+          <span>Obsidian Six · Social Media</span>
           <span>Mumbai · Bhopal</span>
         </div>
       </section>
