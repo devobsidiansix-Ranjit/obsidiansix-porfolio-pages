@@ -50,7 +50,20 @@ export default function FullscreenVideoPlayer({
       }
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+
+    const lenis = (window as Window & { __lenis?: { stop: () => void; start: () => void } }).__lenis;
+    lenis?.stop();
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    const prevBodyOverflow = document.body.style.overflow;
+    document.documentElement.style.overflow = 'hidden';
+    document.body.style.overflow = 'hidden';
+
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      document.documentElement.style.overflow = prevHtmlOverflow;
+      document.body.style.overflow = prevBodyOverflow;
+      lenis?.start();
+    };
   }, [open, onClose]);
 
   // Smooth 60fps lerped cursor tracking for the floating "close" pill
@@ -78,6 +91,9 @@ export default function FullscreenVideoPlayer({
       role="dialog"
       aria-modal="true"
       aria-label={title}
+      data-lenis-prevent
+      onWheel={(e) => e.stopPropagation()}
+      onTouchMove={(e) => e.stopPropagation()}
       onMouseMove={(e) => {
         if (!targetPosRef.current.initialized) {
           currentPosRef.current.x = e.clientX;
@@ -90,7 +106,7 @@ export default function FullscreenVideoPlayer({
       }}
       onMouseLeave={() => setCloseTagVisible(false)}
       onClick={onClose}
-      className="fixed inset-0 z-50 cursor-pointer bg-[#0a0a0a]"
+      className="fixed inset-0 z-50 cursor-pointer bg-black"
     >
       <video
         ref={videoRef}
@@ -104,7 +120,7 @@ export default function FullscreenVideoPlayer({
           const v = e.currentTarget;
           if (v.duration > 0) setProgress(v.currentTime / v.duration);
         }}
-        className="h-full w-full object-cover"
+        className="h-full w-full object-contain"
       />
 
       {/* Floating #21ffc0 green "close" cursor pill */}

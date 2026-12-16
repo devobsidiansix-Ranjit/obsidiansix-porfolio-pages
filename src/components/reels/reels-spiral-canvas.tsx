@@ -278,30 +278,24 @@ export default function ReelsSpiralCanvas({
       hiddenTarget: number;
     };
 
-    const textures: THREE.CanvasTexture[] = [];
+    const textures: THREE.Texture[] = [];
     const items: PlaneItem[] = [];
+    const textureLoader = new THREE.TextureLoader();
 
     doubledReels.forEach((reel, index) => {
-      const c = document.createElement('canvas');
-      c.width = 960;
-      c.height = 560;
-      const ctx = c.getContext('2d');
-      if (ctx) drawPureArtFrame(ctx, 960, 560, reel, index);
-
-      const tex = new THREE.CanvasTexture(c);
-      tex.colorSpace = THREE.SRGBColorSpace;
-      tex.anisotropy = 4;
-      textures.push(tex);
+      const isPortrait = reel.orientation === 'portrait';
+      const itemScaleX = isPortrait ? 0.78 : baseScaleX;
+      const itemScaleY = isPortrait ? 1.38 : baseScaleY;
 
       const mat = new THREE.ShaderMaterial({
         vertexShader: PACOME_VERTEX_SHADER,
         fragmentShader: PACOME_FRAGMENT_SHADER,
         uniforms: {
-          uTexture: { value: tex },
+          uTexture: { value: null },
           uColorStrength: { value: 0 },
           uZoom: { value: 1 },
-          uPlaneSizes: { value: new THREE.Vector2(baseScaleX, baseScaleY) },
-          uImageSizes: { value: new THREE.Vector2(960, 560) },
+          uPlaneSizes: { value: new THREE.Vector2(itemScaleX, itemScaleY) },
+          uImageSizes: { value: new THREE.Vector2(isPortrait ? 540 : 960, isPortrait ? 960 : 560) },
           uRevealProgress: { value: 0 },
           uScrollSpeed: { value: 0 },
         },
@@ -309,8 +303,33 @@ export default function ReelsSpiralCanvas({
         side: THREE.DoubleSide,
       });
 
+      if (reel.posterSrc) {
+        const tex = textureLoader.load(reel.posterSrc, (loaded) => {
+          const img = loaded.image as HTMLImageElement | undefined;
+          if (img && img.width && img.height) {
+            mat.uniforms.uImageSizes.value.set(img.width, img.height);
+          }
+        });
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.anisotropy = 4;
+        mat.uniforms.uTexture.value = tex;
+        textures.push(tex);
+      } else {
+        const c = document.createElement('canvas');
+        c.width = 960;
+        c.height = 560;
+        const ctx = c.getContext('2d');
+        if (ctx) drawPureArtFrame(ctx, 960, 560, reel, index);
+
+        const tex = new THREE.CanvasTexture(c);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.anisotropy = 4;
+        mat.uniforms.uTexture.value = tex;
+        textures.push(tex);
+      }
+
       const mesh = new THREE.Mesh(planeGeo, mat);
-      mesh.scale.set(baseScaleX, baseScaleY, 1);
+      mesh.scale.set(itemScaleX, itemScaleY, 1);
       mesh.userData = { index, reel };
       scene.add(mesh);
 

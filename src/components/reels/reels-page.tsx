@@ -50,10 +50,11 @@ function useRealAudioEngine() {
   const smileyIdxRef = useRef(0);
   const [soundOn, setSoundOn] = useState(false);
   const soundOnRef = useRef(false);
+  const videoMutedRef = useRef(false);
 
   const startAudio = useCallback(() => {
     const amb = audioMapRef.current.ambient;
-    if (amb) {
+    if (amb && !videoMutedRef.current) {
       amb.muted = false;
       amb.play().catch(() => { });
     }
@@ -66,6 +67,19 @@ function useRealAudioEngine() {
     if (amb) amb.pause();
     soundOnRef.current = false;
     setSoundOn(false);
+  }, []);
+
+  const setAmbientSuppressed = useCallback((suppressed: boolean) => {
+    videoMutedRef.current = suppressed;
+    const amb = audioMapRef.current.ambient;
+    if (!amb) return;
+    if (suppressed) {
+      amb.pause();
+      amb.muted = true;
+    } else if (soundOnRef.current) {
+      amb.muted = false;
+      amb.play().catch(() => { });
+    }
   }, []);
 
   useEffect(() => {
@@ -98,7 +112,7 @@ function useRealAudioEngine() {
       Object.values(map).forEach((el) => {
         el.muted = false;
       });
-      if (soundOnRef.current) {
+      if (soundOnRef.current && !videoMutedRef.current) {
         const amb = map.ambient;
         if (amb) amb.play().catch(() => { });
       }
@@ -162,7 +176,7 @@ function useRealAudioEngine() {
     [soundOn]
   );
 
-  return { soundOn, startAudio, toggleSound, playSound };
+  return { soundOn, startAudio, toggleSound, playSound, setAmbientSuppressed };
 }
 
 export default function ReelsPage() {
@@ -204,7 +218,11 @@ export default function ReelsPage() {
   const [progressBarHeight, setProgressBarHeight] = useState(269);
   const nextTriggerLockRef = useRef(false);
   const previewVideoRef = useRef<HTMLVideoElement>(null);
-  const { soundOn, startAudio, toggleSound, playSound } = useRealAudioEngine();
+  const { soundOn, startAudio, toggleSound, playSound, setAmbientSuppressed } = useRealAudioEngine();
+
+  useEffect(() => {
+    setAmbientSuppressed(Boolean(activeFullscreenVideo));
+  }, [activeFullscreenVideo, setAmbientSuppressed]);
 
   useEffect(() => {
     if (entered || !loaderRef.current) return;
@@ -382,7 +400,7 @@ export default function ReelsPage() {
     if (typeof document === 'undefined') return {} as Record<string, string>;
     const map: Record<string, string> = {};
     REEL_PROJECTS.forEach((r) => {
-      map[r.id] = createReelPosterDataUrl(r);
+      map[r.id] = r.posterSrc ?? createReelPosterDataUrl(r);
     });
     return map;
   }, []);
@@ -715,16 +733,14 @@ export default function ReelsPage() {
       {!entered && (
         <div
           ref={loaderRef}
-          className={`loader fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#0a0a0a] px-[20px] text-center text-[#fafafa] transition-transform duration-500 ${
-            loaderLeaving ? 'translate-y-full' : 'translate-y-0'
-          }`}
+          className={`loader fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#0a0a0a] px-[20px] text-center text-[#fafafa] transition-transform duration-500 ${loaderLeaving ? 'translate-y-full' : 'translate-y-0'
+            }`}
           style={{ transitionTimingFunction: 'cubic-bezier(0.455, 0.03, 0.515, 0.955)' }}
         >
           {/* Morphing Center Emblem Stack */}
           <div
-            className={`relative mb-[24px] flex h-[88px] w-[140px] items-center justify-center transition-opacity duration-300 ${
-              loaderLeaving ? 'opacity-0' : 'opacity-100'
-            }`}
+            className={`relative mb-[24px] flex h-[88px] w-[140px] items-center justify-center transition-opacity duration-300 ${loaderLeaving ? 'opacity-0' : 'opacity-100'
+              }`}
           >
             {/* Stage 0: Blue dot (starts hidden; rises from below with fade+scale then drops into box) */}
             <div className="loader-dot absolute h-[44px] w-[44px] translate-y-8 scale-0 rounded-full bg-[#0018ff] opacity-0 shadow-[0_0_28px_rgba(0,24,255,0.55)]" />
@@ -763,9 +779,8 @@ export default function ReelsPage() {
 
           {/* Masked text stage ("hey !" -> "we're ObsidianSix" -> "motion & sound studio") */}
           <div
-            className={`relative mb-[32px] h-[58px] w-full max-w-[320px] overflow-hidden text-[24px] font-medium leading-[1.2] tracking-[-0.04em] transition-opacity duration-300 ${
-              loaderLeaving ? 'opacity-0' : 'opacity-100'
-            }`}
+            className={`relative mb-[32px] h-[58px] w-full max-w-[320px] overflow-hidden text-[24px] font-medium leading-[1.2] tracking-[-0.04em] transition-opacity duration-300 ${loaderLeaving ? 'opacity-0' : 'opacity-100'
+              }`}
           >
             <p className="loader-text-hey absolute inset-x-0 top-0 m-0 opacity-0">hey !</p>
             <p className="loader-text-brand absolute inset-x-0 top-0 m-0 opacity-0">
@@ -785,11 +800,10 @@ export default function ReelsPage() {
           <button
             type="button"
             onClick={() => enterExperience(true)}
-            className={`group inline-flex items-center whitespace-nowrap rounded-[50px] bg-[#fafafa] px-[18px] py-[14px] text-[18px] font-medium leading-none text-[#0a0a0a] transition-all duration-300 hover:scale-[1.04] ${
-              loaderStage === 2 && !loaderLeaving
-                ? 'pointer-events-auto opacity-100'
-                : 'pointer-events-none opacity-0'
-            }`}
+            className={`group inline-flex items-center whitespace-nowrap rounded-[50px] bg-[#fafafa] px-[18px] py-[14px] text-[18px] font-medium leading-none text-[#0a0a0a] transition-all duration-300 hover:scale-[1.04] ${loaderStage === 2 && !loaderLeaving
+              ? 'pointer-events-auto opacity-100'
+              : 'pointer-events-none opacity-0'
+              }`}
           >
             <span className="inline-flex items-center">
               {'enter with sound'.split('').map((ch, idx) => (
@@ -812,11 +826,10 @@ export default function ReelsPage() {
           <button
             type="button"
             onClick={() => enterExperience(false)}
-            className={`group absolute bottom-[30px] cursor-pointer text-[14px] font-normal tracking-[-0.02em] text-[#fafafa] transition-all duration-300 ${
-              loaderStage === 2 && !loaderLeaving
-                ? 'pointer-events-auto translate-y-0 opacity-70 hover:opacity-100'
-                : 'pointer-events-none translate-y-[20px] opacity-0'
-            }`}
+            className={`group absolute bottom-[30px] cursor-pointer text-[14px] font-normal tracking-[-0.02em] text-[#fafafa] transition-all duration-300 ${loaderStage === 2 && !loaderLeaving
+              ? 'pointer-events-auto translate-y-0 opacity-70 hover:opacity-100'
+              : 'pointer-events-none translate-y-[20px] opacity-0'
+              }`}
           >
             enter without sound
             <span className="block h-[1px] w-full origin-right scale-x-0 bg-[#fafafa] transition-transform duration-150 ease-in-out group-hover:origin-left group-hover:scale-x-100" />
@@ -824,9 +837,8 @@ export default function ReelsPage() {
 
           {/* Bottom-left percentage counter (0 -> 100) */}
           <p
-            className={`percentage pointer-events-none fixed bottom-[30px] left-[30px] m-0 text-[18px] font-medium tabular-nums text-[#fafafa] transition-opacity duration-300 ${
-              loaderStage === 2 || loaderLeaving ? 'opacity-0' : 'opacity-70'
-            }`}
+            className={`percentage pointer-events-none fixed bottom-[30px] left-[30px] m-0 text-[18px] font-medium tabular-nums text-[#fafafa] transition-opacity duration-300 ${loaderStage === 2 || loaderLeaving ? 'opacity-0' : 'opacity-70'
+              }`}
           >
             {loadPct}
           </p>
@@ -986,26 +998,28 @@ export default function ReelsPage() {
                         openProjectInfos(reel);
                       }
                     }}
-                    className={`relative z-10 m-0 origin-top cursor-pointer py-[8px] text-[32px] font-medium capitalize leading-[1.05] tracking-[-0.04em] text-[#fafafa] sm:text-[60px] ${isHovered
+                    className={`relative z-10 m-0 origin-top cursor-pointer py-[8px] text-[32px] font-medium leading-[1.05] tracking-[-0.04em] text-[#fafafa] sm:text-[60px] ${isHovered
                       ? 'opacity-100 transition-none'
                       : isDimmed
                         ? 'opacity-40 transition-opacity duration-300'
                         : 'opacity-100 transition-opacity duration-300'
                       }`}
                   >
-                    {reel.title.toLowerCase()}
+                    {reel.title.charAt(0).toUpperCase() + reel.title.slice(1).toLowerCase()}
                   </p>
                 </div>
               );
             })}
           </div>
 
-          {/* Floating cursor-following stacked 16:9 cards BEHIND project titles (z-[5] < z-20) */}
+          {/* Floating cursor-following stacked cards BEHIND project titles (adapts 9:16 portrait vs 16:9 landscape) */}
           <div
             ref={listCursorElRef}
             aria-hidden="true"
-            className={`cursor-wrapper pointer-events-none fixed left-0 top-0 z-[5] hidden aspect-[16/9] w-[330px] origin-center transition-opacity duration-300 md:block ${hoveredListReel ? 'opacity-100' : 'opacity-0'
-              }`}
+            className={`cursor-wrapper pointer-events-none fixed left-0 top-0 z-[5] hidden origin-center transition-opacity duration-300 md:block ${hoveredListReel?.orientation === 'portrait'
+              ? 'aspect-[9/16] w-[205px]'
+              : 'aspect-[16/9] w-[330px]'
+              } ${hoveredListReel ? 'opacity-100' : 'opacity-0'}`}
             style={{
               transitionTimingFunction: 'cubic-bezier(0.19, 1, 0.22, 1)',
               willChange: 'transform, opacity',
@@ -1017,7 +1031,7 @@ export default function ReelsPage() {
                   key={item.cursorId}
                   src={posters[item.id]}
                   alt={item.title}
-                  className="list-cursor-image absolute left-0 top-0 aspect-[16/9] w-[330px] origin-center rounded-[12px] bg-[#0a0a0a] object-cover object-center shadow-2xl"
+                  className="list-cursor-image absolute left-0 top-0 h-full w-full origin-center rounded-[12px] bg-[#0a0a0a] object-cover object-center shadow-2xl"
                 />
               ) : null
             )}
@@ -1077,7 +1091,7 @@ export default function ReelsPage() {
                 setPlayTagVisible(false);
                 setActiveFullscreenVideo({
                   title: selectedReel.title,
-                  src: 'https://noth-in.b-cdn.net/showreel-nothin_DEF.mp4',
+                  src: selectedReel.videoSrc ?? 'https://noth-in.b-cdn.net/showreel-nothin_DEF.mp4',
                   poster: posters[selectedReel.id],
                 });
               }}
@@ -1086,13 +1100,16 @@ export default function ReelsPage() {
               <video
                 ref={previewVideoRef}
                 key={selectedReel.id}
-                src="https://noth-in.b-cdn.net/showreel-nothin_DEF.mp4"
+                src={selectedReel.videoSrc ?? 'https://noth-in.b-cdn.net/showreel-nothin_DEF.mp4'}
                 poster={posters[selectedReel.id]}
                 autoPlay
                 loop
                 muted
                 playsInline
-                className="preview-video block h-full w-full object-cover object-center"
+                className={`preview-video relative z-10 block h-full w-full ${selectedReel.orientation === 'portrait'
+                  ? 'object-contain object-center'
+                  : 'object-cover object-center'
+                  }`}
               />
 
               {/* Floating #21ffc0 "play !" cursor tag */}
@@ -1144,7 +1161,7 @@ export default function ReelsPage() {
                     playSound('switch');
                     setActiveFullscreenVideo({
                       title: selectedReel.title,
-                      src: 'https://noth-in.b-cdn.net/showreel-nothin_DEF.mp4',
+                      src: selectedReel.videoSrc ?? 'https://noth-in.b-cdn.net/showreel-nothin_DEF.mp4',
                       poster: posters[selectedReel.id],
                     });
                   }}
@@ -1180,7 +1197,11 @@ export default function ReelsPage() {
                   <img
                     src={posters[selectedReel.id]}
                     alt={`${selectedReel.title} styleframe ${frameIdx + 1}`}
-                    className="aspect-video w-full object-cover object-center"
+                    className={
+                      selectedReel.orientation === 'portrait'
+                        ? 'mx-auto aspect-[9/16] w-full max-w-[380px] rounded-xl object-cover object-center'
+                        : 'aspect-video w-full object-cover object-center'
+                    }
                     style={{
                       filter:
                         frameIdx === 1

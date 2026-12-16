@@ -4,6 +4,9 @@ export type ReelProject = {
   client: string;
   title: string;
   format: '9:16 REEL' | '16:9 FILM' | '3D MOTION';
+  orientation?: 'landscape' | 'portrait';
+  posterSrc?: string;
+  videoSrc?: string;
   duration: string;
   year: string;
   bpm: number;
@@ -19,6 +22,9 @@ export const REEL_PROJECTS: ReelProject[] = [
     client: 'Ten On Ten Stays',
     title: 'ARCHITECTURE OF SILENCE',
     format: '9:16 REEL',
+    orientation: 'portrait',
+    posterSrc: '/reels/reel-2.jpg',
+    videoSrc: '/reels/reel-2.mp4',
     duration: '00:28',
     year: '2025',
     bpm: 92,
@@ -31,13 +37,16 @@ export const REEL_PROJECTS: ReelProject[] = [
     index: '02',
     client: 'Pachmarhi Ayurveda',
     title: 'BOTANICAL RITUALS',
-    format: '9:16 REEL',
+    format: '16:9 FILM',
+    orientation: 'landscape',
+    posterSrc: '/reels/reel-1.jpg',
+    videoSrc: '/reels/reel-1.mp4',
     duration: '00:22',
     year: '2025',
     bpm: 105,
     colors: ['#0f2218', '#52b788', '#ecf39e'],
     soundNote: 'Foley mortar-and-pestle percussion layered with forest ambience.',
-    brief: 'High-retention D2C product reel translating herbal craftsmanship into rhythmic macro motion.',
+    brief: 'High-retention D2C product film translating herbal craftsmanship into rhythmic macro motion.',
   },
   {
     id: 'd2c-hook-lab',
