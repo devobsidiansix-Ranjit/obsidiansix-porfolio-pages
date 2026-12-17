@@ -1036,6 +1036,9 @@ export default function SocialOrganicPage() {
           <Link href="/reels" className="hover:underline">
             Reels
           </Link>
+          <Link href="/website-development" className="hover:underline">
+            Website
+          </Link>
           <a href="mailto:info@obsidiansix.com" className="hover:underline">
             Contact
           </a>
