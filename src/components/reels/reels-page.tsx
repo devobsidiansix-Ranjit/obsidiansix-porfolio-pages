@@ -1431,6 +1431,17 @@ export default function ReelsPage() {
               >
                 SOCIAL MEDIA
               </Link>
+              <Link
+                href="/website-development"
+                onMouseEnter={() => playSound('menuabout')}
+                onClick={() => {
+                  playSound('switch');
+                  setMenuOpen(false);
+                }}
+                className="hover:text-emerald-300"
+              >
+                WEBSITE
+              </Link>
               <a
                 href="mailto:info@obsidiansix.com"
                 onClick={() => setMenuOpen(false)}

@@ -30,15 +30,14 @@ export default function LenisProvider({ children }: { children: React.ReactNode 
     (window as Window & { __lenis?: Lenis }).__lenis = lenis;
     lenis.on('scroll', ScrollTrigger.update);
 
-    let rafId = 0;
-    const raf = (time: number) => {
-      lenis.raf(time);
-      rafId = requestAnimationFrame(raf);
-    };
-    rafId = requestAnimationFrame(raf);
+    // Drive Lenis from GSAP's ticker, ahead of GSAP's own update, so scroll position,
+    // ScrollTrigger tweens and anything else on the ticker (WebGL layers) share one frame.
+    const raf = (time: number) => lenis.raf(time * 1000);
+    gsap.ticker.add(raf, false, true);
+    gsap.ticker.lagSmoothing(0);
 
     return () => {
-      cancelAnimationFrame(rafId);
+      gsap.ticker.remove(raf);
       if ((window as Window & { __lenis?: Lenis }).__lenis === lenis) {
         delete (window as Window & { __lenis?: Lenis }).__lenis;
       }

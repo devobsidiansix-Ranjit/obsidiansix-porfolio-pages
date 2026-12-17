@@ -871,6 +871,13 @@ export default function NothinHero({
             SOCIAL MEDIA
           </Link>
 
+          <Link
+            href="/website-development"
+            className="font-mono text-[11px] font-bold tracking-[0.08em] text-white underline-offset-4 transition-opacity hover:underline hover:opacity-70"
+          >
+            WEBSITE
+          </Link>
+
           <button
             type="button"
             onClick={() => setMenuOpen((prev) => !prev)}
@@ -954,6 +961,9 @@ export default function NothinHero({
               </Link>
               <Link href="/social-media" onClick={() => setMenuOpen(false)} className="hover:opacity-70">
                 SOCIAL MEDIA
+              </Link>
+              <Link href="/website-development" onClick={() => setMenuOpen(false)} className="hover:opacity-70">
+                WEBSITE
               </Link>
               <a href="mailto:info@obsidiansix.com" onClick={() => setMenuOpen(false)} className="hover:opacity-70">
                 CONTACT
