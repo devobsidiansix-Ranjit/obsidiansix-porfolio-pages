@@ -128,7 +128,10 @@ export default function WebDevPage() {
   useLayoutEffect(() => {
     const root = rootRef.current!;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const hero = heroMount.current ? createHeroScene(heroMount.current) : null;
+    let capIn: gsap.core.Timeline | null = null; // hero caption, revealed once the screens have flown past
+    const hero = heroMount.current
+      ? createHeroScene(heroMount.current, { onFrame: (p) => capIn?.progress(gsap.utils.clamp(0, 1, (p - 0.8) / 0.1)) })
+      : null;
     const devices = devicesMount.current ? createDevicesScene(devicesMount.current) : null;
     const sections = Array.from(root.querySelectorAll<HTMLElement>('[data-bg]'));
     const bg = bgHost.current && !reduced ? createBgLayer(bgHost.current, sections) : null;
@@ -179,18 +182,28 @@ export default function WebDevPage() {
           }, '<');
 
         // ---------- Hero: pinned, the floating screens assemble into one site ----------
+        // One pin drives the whole 3D story: headline out → screens assemble → they burst past and fade
+        // → only then the caption rises into the clean centre (synced to the scene's own smoothed
+        // progress, so it can never land on top of the screens) → it leaves as the statement arrives.
+        gsap.set(q('.wd-hero-cap-line'), { yPercent: 110 });
+        gsap.set(q('.wd-hero-cap'), { scale: 0.88 });
+        capIn = gsap.timeline({ paused: true })
+          .to(q('.wd-hero-cap-line'), { yPercent: 0, stagger: 0.12, ease: 'power3.out', duration: 0.7 }, 0)
+          .to(q('.wd-hero-cap'), { scale: 1, ease: 'power2.out', duration: 0.9 }, 0);
         gsap.timeline({
           scrollTrigger: {
-            trigger: '.wd-hero', start: 'top top', end: '+=210%', pin: true, scrub: true,
+            trigger: '.wd-hero', start: 'top top', end: '+=220%', pin: true, scrub: true,
             onUpdate: (s) => hero?.setProgress(s.progress),
           },
         })
-          .to(q('.wd-hl'), { xPercent: (i) => (i % 2 ? 22 : -22), opacity: 0, ease: 'none', duration: 0.45 }, 0)
-          .to(q('.wd-hero-fade'), { y: -30, opacity: 0, ease: 'none', duration: 0.3 }, 0)
-          .fromTo(q('.wd-hero-cap-line'), { yPercent: 105 }, { yPercent: 0, stagger: 0.06, ease: 'power2.out', duration: 0.16 }, 0.5)
-          // The screens burst toward the camera and the caption flies past with them
-          .to(q('.wd-hero-cap'), { scale: 2.4, opacity: 0, filter: 'blur(14px)', ease: 'power2.in', duration: 0.2 }, 0.72)
-          .to({}, { duration: 0.02 });
+          .to(q('.wd-hl'), { xPercent: (i) => (i % 2 ? 22 : -22), opacity: 0, ease: 'none', duration: 0.55 }, 0)
+          .to(q('.wd-hero-out'), { y: -30, opacity: 0, ease: 'none', duration: 0.4 }, 0)
+          .to({}, { duration: 1.65 });
+        // Hand-off: the caption drifts up and fades while the statement slides in
+        gsap.fromTo(q('.wd-hero-cap'), { y: 0, opacity: 1 }, {
+          y: () => -innerHeight * 0.12, opacity: 0, ease: 'power1.in', immediateRender: false,
+          scrollTrigger: { trigger: '.wd-statement', start: 'top bottom', end: 'top 45%', scrub: true },
+        });
 
         // ---------- Statement: ink sweeps across each phrase, image pills open ----------
         q('.wd-ink').forEach((line) => {
@@ -291,22 +304,41 @@ export default function WebDevPage() {
         }), setFmt, '.wd-track-bar');
         gsap.to(q('.wd-show-bg'), { xPercent: -30, ease: 'none', scrollTrigger: { trigger: '.wd-showcase', start: 'top bottom', end: '+=480%', scrub: true } });
 
-        // ---------- Performance: rings draw and count to 100 ----------
-        ScrollTrigger.create({
-          trigger: '.wd-perf-rings', start: 'top 78%', once: true,
-          onEnter: () => {
-            gsap.to(q('.wd-ring-arc'), { strokeDashoffset: 0, duration: 2, stagger: 0.12, ease: 'expo.out' });
-            q('.wd-ring-num').forEach((el, i) => {
-              const o = { v: 0 };
-              gsap.to(o, { v: 100, duration: 2, delay: i * 0.12, ease: 'expo.out', onUpdate: () => (el.textContent = String(Math.round(o.v))) });
+        // ---------- Performance: one pinned run, scrubbed with the scroll ----------
+        // Headline rises, a giant outlined 100 grows behind, score cards open one by one while
+        // their rings draw and count, then the vitals open and fill. Reverses on scroll back.
+        {
+          const perfCards = q('.wd-perf-card');
+          const vitalCards = q('.wd-vital-card');
+          const nums = q('.wd-ring-num');
+          if (reduced) {
+            gsap.set(q('.wd-ring-arc'), { strokeDashoffset: 0 });
+            gsap.set(q('.wd-vital-bar'), { scaleX: 1 });
+            nums.forEach((el) => (el.textContent = '100'));
+          } else {
+            const perfWords = new SplitText(q('.wd-perf-big'), { type: 'chars,words', charsClass: 'wd-char', mask: 'words' });
+            const perf = gsap.timeline({
+              defaults: { ease: 'power3.out' },
+              scrollTrigger: { trigger: '.wd-perf', start: 'top top', end: '+=230%', pin: true, scrub: 1 },
             });
-            gsap.to(q('.wd-vital-bar'), { scaleX: 1, duration: 1.4, stagger: 0.1, delay: 0.4, ease: 'expo.out' });
-          },
-        });
-        gsap.fromTo(q('.wd-perf-big'), { yPercent: 35, opacity: 0.2 }, {
-          yPercent: 0, opacity: 1, ease: 'none',
-          scrollTrigger: { trigger: '.wd-perf', start: 'top 90%', end: 'top 30%', scrub: true },
-        });
+            // Cards rise in whole (no wipe), one after another, spread across the run;
+            // each ring draws and counts only once its card has landed.
+            perf
+              .fromTo(q('.wd-perf-100'), { scale: 0.82, opacity: 0 }, { scale: 1.05, opacity: 1, duration: 10, ease: 'none' }, 0)
+              .from(perfWords.chars, { yPercent: 115, rotate: 8, stagger: 0.035, duration: 1 }, 0)
+              .from(q('.wd-perf-copy'), { y: 30, opacity: 0, duration: 1 }, 0.5)
+              .fromTo(perfCards, { y: 60, scale: 0.94, autoAlpha: 0 }, { y: 0, scale: 1, autoAlpha: 1, stagger: 0.55, duration: 1.2 }, 1.2)
+              .to(q('.wd-ring-arc'), { strokeDashoffset: 0, stagger: 0.55, duration: 1.8, ease: 'power2.out' }, 1.9);
+            nums.forEach((el, i) => {
+              const o = { v: 0 };
+              perf.to(o, { v: 100, duration: 1.8, ease: 'power2.out', onUpdate: () => (el.textContent = String(Math.round(o.v))) }, 1.9 + i * 0.55);
+            });
+            perf
+              .fromTo(vitalCards, { y: 40, autoAlpha: 0 }, { y: 0, autoAlpha: 1, stagger: 0.35, duration: 1 }, 5.2)
+              .fromTo(q('.wd-vital-bar'), { scaleX: 0 }, { scaleX: 1, stagger: 0.35, duration: 1.4, ease: 'power2.inOut' }, 5.6)
+              .to(q('.wd-perf-inner'), { yPercent: -4, opacity: 0.9, duration: 1.2, ease: 'power1.in' }, 8.8);
+          }
+        }
 
         // ---------- Responsive: pinned 3D devices ----------
         let lastDevice = -2;
@@ -333,21 +365,16 @@ export default function WebDevPage() {
           back: cardBack(1200, 820), size: [3.6, 2.46], layout: 'depth', dim: '#F6EFE2', shadows: true,
         }), setStep, '.wd-proc-bar');
 
-        // ---------- Performance and vitals cards flip up in 3D, then tilt toward the cursor ----------
-        gsap.from(q('.wd-flip'), {
-          rotateX: -75, y: 70, opacity: 0, transformPerspective: 900, transformOrigin: '50% 100%',
-          stagger: 0.08, duration: 1.3, ease: 'expo.out',
-          scrollTrigger: { trigger: '.wd-perf-rings', start: 'top 82%' },
-        });
+        // ---------- Performance and vitals cards lean toward the cursor ----------
         q('[data-tilt]').forEach((el) => {
-          const rx = gsap.quickTo(el, 'rotationX', { duration: 0.6, ease: 'power3' });
-          const ry = gsap.quickTo(el, 'rotationY', { duration: 0.6, ease: 'power3' });
-          gsap.set(el, { transformPerspective: 800 });
+          const rx = gsap.quickTo(el, 'rotationX', { duration: 0.7, ease: 'power3' });
+          const ry = gsap.quickTo(el, 'rotationY', { duration: 0.7, ease: 'power3' });
+          gsap.set(el, { transformPerspective: 900 });
           el.addEventListener('pointermove', (ev) => {
             const e = ev as PointerEvent;
             const r = el.getBoundingClientRect();
-            ry(((e.clientX - r.left) / r.width - 0.5) * 16);
-            rx(-((e.clientY - r.top) / r.height - 0.5) * 16);
+            ry(((e.clientX - r.left) / r.width - 0.5) * 9);
+            rx(-((e.clientY - r.top) / r.height - 0.5) * 9);
           });
           el.addEventListener('pointerleave', () => {
             rx(0);
@@ -515,15 +542,15 @@ export default function WebDevPage() {
         <section data-bg="#F6EFE2" className="wd-hero relative h-[100svh] overflow-hidden">
           <div ref={heroMount} className="absolute inset-0" aria-hidden />
           <div className="pointer-events-none relative z-10 flex h-full flex-col justify-end px-6 pb-8 md:px-10 md:pb-12">
-            <p className="wd-hero-fade mb-4 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#052D69] md:text-sm">
+            <div className="wd-hero-out"><p className="wd-hero-fade mb-4 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#052D69] md:text-sm">
               <span className="h-2 w-2 rounded-full bg-[#FD7B28]" /> Website design &amp; development
-            </p>
+            </p></div>
             <h1 className="text-[17vw] font-semibold leading-[0.9] tracking-[-0.05em] md:text-[9.2vw]">
               <span className="wd-hl block">Websites</span>
               <span className="wd-hl block">that <span className="font-serif font-normal italic tracking-[-0.03em] text-[#FD7B28]">move</span></span>
               <span className="wd-hl block">people.</span>
             </h1>
-            <div className="mt-8 flex flex-col gap-6 md:mt-10 md:flex-row md:items-end md:justify-between">
+            <div className="wd-hero-out mt-8 flex flex-col gap-6 md:mt-10 md:flex-row md:items-end md:justify-between">
               <p className="wd-hero-fade max-w-md text-base leading-relaxed text-[#19183A]/75 md:text-lg">
                 We design and build fast, accessible websites in Next.js, with motion that makes people stay a little longer.
               </p>
@@ -535,9 +562,9 @@ export default function WebDevPage() {
               </div>
             </div>
           </div>
-          <div className="wd-hero-cap pointer-events-none absolute inset-x-0 bottom-[7vh] z-10 origin-[50%_0%] text-center text-[8.5vw] font-semibold leading-[1.05] tracking-[-0.04em] md:text-[3.6vw]">
-            <span className="block overflow-hidden"><span className="wd-hero-cap-line block translate-y-[105%]">Scattered ideas in.</span></span>
-            <span className="block overflow-hidden"><span className="wd-hero-cap-line block translate-y-[105%] font-serif font-normal italic text-[#FD7B28]">One clear website out.</span></span>
+          <div className="wd-hero-cap pointer-events-none absolute inset-x-0 top-1/2 z-10 -translate-y-1/2 px-6 text-center text-[8.6vw] font-semibold leading-[1.05] tracking-[-0.045em] md:text-[5.6vw]">
+            <span className="block overflow-hidden"><span className="wd-hero-cap-line block">Scattered ideas in.</span></span>
+            <span className="block overflow-hidden"><span className="wd-hero-cap-line block font-serif font-normal italic text-[#FD7B28]">One clear website out.</span></span>
           </div>
         </section>
 
@@ -620,36 +647,43 @@ export default function WebDevPage() {
           <ul className="sr-only">{SHOWCASE.map((f) => <li key={f.title}>{f.title}: {f.body}</li>)}</ul>
         </section>
 
-        {/* 5 — Performance */}
-        <section data-bg="#FFFFFF" data-pattern="3" className="wd-perf relative px-6 py-[20vh] md:px-10">
-          <div className="mx-auto max-w-6xl">
-            <p className={`${label} text-[#052D69]`}>(04) Performance</p>
-            <h2 className="wd-perf-big mb-6 text-[12vw] font-semibold leading-[0.9] tracking-[-0.05em] md:text-[7vw]">
-              Fast is a <span className="font-serif font-normal italic text-[#FD7B28]">feature.</span>
-            </h2>
-            <p className="wd-rise mb-16 max-w-xl text-lg text-[#19183A]/70">
-              Every site we launch is built to these Lighthouse and Core Web Vitals targets, checked on real phones, not just a fast laptop.
-            </p>
-            <div className="wd-perf-rings grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
+        {/* 5 — Performance: pinned, scrubbed with the scroll */}
+        <section data-bg="#FFFFFF" data-pattern="3" className="wd-perf relative flex h-[100svh] items-center overflow-hidden px-5 md:px-10">
+          <div className="pointer-events-none absolute inset-0 flex items-center justify-center" aria-hidden>
+            <span className="wd-perf-100 block select-none text-[62vw] font-semibold leading-none tracking-[-0.08em] text-transparent [-webkit-text-stroke:2px_rgba(12,206,107,0.24)] md:text-[40vw]">100</span>
+          </div>
+          <div className="wd-perf-inner relative mx-auto w-full max-w-6xl">
+            <div className="mb-6 flex flex-col gap-3 md:mb-12 md:flex-row md:items-end md:justify-between md:gap-10">
+              <div>
+                <p className={`${label} text-[#052D69]`}>(04) Performance</p>
+                <h2 className="wd-perf-big text-[12vw] font-semibold leading-[0.95] tracking-[-0.05em] md:text-[6.4vw]">
+                  Fast is a <span className="font-serif font-normal italic text-[#FD7B28]">feature.</span>
+                </h2>
+              </div>
+              <p className="wd-perf-copy max-w-sm text-sm text-[#19183A]/70 md:pb-3 md:text-lg">
+                Every site we launch is built to these Lighthouse and Core Web Vitals targets, checked on real phones, not just a fast laptop.
+              </p>
+            </div>
+            <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-6">
               {SCORES.map((s) => (
-                <div key={s} data-tilt className="wd-flip flex flex-col items-center rounded-[1.75rem] bg-[#F6EFE2] p-5 shadow-[0_20px_40px_-28px_rgba(25,24,58,0.5)] md:p-8">
-                  <div className="relative h-28 w-28 md:h-36 md:w-36">
+                <div key={s} data-tilt className="wd-perf-card flex flex-col items-center rounded-[1.75rem] bg-[#F6EFE2] p-4 shadow-[0_20px_40px_-28px_rgba(25,24,58,0.5)] md:p-8">
+                  <div className="relative h-20 w-20 md:h-36 md:w-36">
                     <svg viewBox="0 0 120 120" className="h-full w-full -rotate-90">
                       <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(12,206,107,0.15)" strokeWidth="8" />
                       <circle className="wd-ring-arc" cx="60" cy="60" r="52" fill="none" stroke="#0cce6b" strokeWidth="8" strokeLinecap="round" strokeDasharray={ringC} strokeDashoffset={ringC} />
                     </svg>
-                    <span className="wd-ring-num absolute inset-0 flex items-center justify-center text-3xl font-semibold text-[#0a8a48] md:text-4xl">0</span>
+                    <span className="wd-ring-num absolute inset-0 flex items-center justify-center text-2xl font-semibold tabular-nums text-[#0a8a48] md:text-4xl">0</span>
                   </div>
-                  <span className="mt-4 text-center text-sm font-semibold md:text-base">{s}</span>
+                  <span className="mt-2 text-center text-xs font-semibold md:mt-4 md:text-base">{s}</span>
                 </div>
               ))}
             </div>
-            <div className="mt-4 grid gap-4 md:mt-6 md:grid-cols-4 md:gap-6">
+            <div className="mt-3 grid grid-cols-2 gap-3 md:mt-6 md:grid-cols-4 md:gap-6">
               {VITALS.map((v) => (
-                <div key={v.k} data-tilt className="wd-flip rounded-[1.5rem] border border-[#19183A]/10 bg-white p-6">
-                  <div className="mb-4 flex items-baseline justify-between">
-                    <span className="text-sm font-semibold text-[#052D69]">{v.k}</span>
-                    <span className="text-2xl font-semibold">{v.v}</span>
+                <div key={v.k} data-tilt className="wd-vital-card rounded-[1.5rem] border border-[#19183A]/10 bg-white p-4 md:p-6">
+                  <div className="mb-3 flex items-baseline justify-between md:mb-4">
+                    <span className="text-xs font-semibold text-[#052D69] md:text-sm">{v.k}</span>
+                    <span className="text-lg font-semibold md:text-2xl">{v.v}</span>
                   </div>
                   <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#19183A]/10">
                     <div className="wd-vital-bar h-full w-full origin-left scale-x-0 rounded-full bg-gradient-to-r from-[#FD7B28] to-[#FFB27F]" />

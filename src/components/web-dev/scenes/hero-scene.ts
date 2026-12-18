@@ -30,7 +30,8 @@ const SCATTER_MOBILE: [V3, V3][] = [
   [[0.6, -0.4, -2.5], [0.1, -0.6, 0]],
 ];
 
-export function createHeroScene(mount: HTMLElement) {
+// opts.onFrame(p) gets the smoothed scroll progress every frame, so DOM overlays can sync to what's on screen.
+export function createHeroScene(mount: HTMLElement, opts: { onFrame?: (p: number) => void } = {}) {
   let intro = 0;
   let progress = 0;
   let p = 0; // smoothed progress
@@ -39,6 +40,7 @@ export function createHeroScene(mount: HTMLElement) {
   const panels: { mesh: THREE.Group; from: V3; fromRot: V3; to: V3; seed: number }[] = [];
   const accents: { mesh: THREE.Mesh; from: V3; to: V3; spin: V3 }[] = [];
   const root = new THREE.Group();
+  const fadeMats: THREE.Material[] = []; // everything fades out as it bursts past, leaving a clean stage
 
   const stage = createStage(mount, {
     fov: 35,
@@ -52,9 +54,11 @@ export function createHeroScene(mount: HTMLElement) {
       stage!.camera.position.set(0, 0, camZ + (1 - intro) * 4);
       stage!.camera.lookAt(0, small ? 1.2 : 0, 0);
 
-      // Acts: 0–0.67 scattered screens assemble · 0.45–0.7 the wall leans back · 0.72–0.95 it bursts toward you
-      const burst = smooth(0.72, 0.95, p);
+      // Acts: 0–0.67 scattered screens assemble · 0.45–0.7 the wall leans back · 0.72–0.87 it bursts toward you
+      const burst = smooth(0.72, 0.87, p);
       const b2 = burst * burst;
+      const fade = 1 - smooth(0.74, 0.86, p);
+      fadeMats.forEach((m) => { m.opacity = fade; m.visible = fade > 0.01; });
       root.rotation.y = stage!.mouse.x * 0.2 * (1 - p * 0.5);
       root.rotation.x = -stage!.mouse.y * 0.12 * (1 - p * 0.5);
       const lean = smooth(0.45, 0.7, p) * (1 - burst);
@@ -98,6 +102,7 @@ export function createHeroScene(mount: HTMLElement) {
         a.mesh.rotation.y += dt * a.spin[1] * (1 + Math.abs(vel) * 6);
         a.mesh.scale.setScalar(inK * (1 + b2 * 0.6));
       });
+      opts.onFrame?.(p);
     },
   });
   if (!stage) return null;
@@ -114,7 +119,8 @@ export function createHeroScene(mount: HTMLElement) {
   const H = 1.5;
   const body = new RoundedBoxGeometry(W + 0.12, H + 0.12, 0.08, 4, 0.06);
   const face = new THREE.PlaneGeometry(W, H);
-  const bodyMat = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.25, clearcoat: 1, clearcoatRoughness: 0.15 });
+  const bodyMat = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.25, clearcoat: 1, clearcoatRoughness: 0.15, transparent: true });
+  fadeMats.push(bodyMat);
   const scatter = small ? SCATTER_MOBILE : SCATTER_DESKTOP;
   const cols = small ? 2 : 3;
   const gap = 0.22;
@@ -122,8 +128,9 @@ export function createHeroScene(mount: HTMLElement) {
     const g = new THREE.Group();
     const frame = new THREE.Mesh(body, bodyMat);
     const tex = mockupTexture(kind);
-    const screen = new THREE.Mesh(face, new THREE.MeshBasicMaterial({ map: tex, toneMapped: false }));
+    const screen = new THREE.Mesh(face, new THREE.MeshBasicMaterial({ map: tex, toneMapped: false, transparent: true }));
     screen.position.z = 0.045;
+    fadeMats.push(screen.material);
     g.add(frame, screen);
     root.add(g);
     const c = i % cols;
@@ -139,10 +146,11 @@ export function createHeroScene(mount: HTMLElement) {
 
   // Accent shapes: glossy, colourful, no glow
   const phys = (color: string, extra: Partial<THREE.MeshPhysicalMaterialParameters> = {}) =>
-    new THREE.MeshPhysicalMaterial({ color, roughness: 0.18, metalness: 0.05, clearcoat: 1, clearcoatRoughness: 0.08, ...extra });
+    new THREE.MeshPhysicalMaterial({ color, roughness: 0.18, metalness: 0.05, clearcoat: 1, clearcoatRoughness: 0.08, transparent: true, ...extra });
   const s = small ? 0.7 : 1;
   const add = (geo: THREE.BufferGeometry, mat: THREE.Material, from: V3, to: V3, spin: V3) => {
     const m = new THREE.Mesh(geo, mat);
+    fadeMats.push(mat);
     root.add(m);
     accents.push({ mesh: m, from, to, spin });
   };
