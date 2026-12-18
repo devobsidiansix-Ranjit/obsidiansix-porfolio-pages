@@ -41,6 +41,7 @@ void main(){
 
 const FRAG = /* glsl */ `
 uniform sampler2D uMap;
+uniform vec4 uCrop;
 uniform float uReady;
 uniform float uHover;
 uniform float uFade;
@@ -57,7 +58,7 @@ void main(){
   if(mask<0.01) discard;
   vec3 col;
   if(gl_FrontFacing){
-    vec3 img=texture2D(uMap,vUv).rgb;
+    vec3 img=texture2D(uMap,vUv*uCrop.xy+uCrop.zw).rgb;
     img=mix(uTint,img,uReady);
     float lit=smoothstep(-0.1,0.9,vFacing);
     col=img*mix(0.28,1.0,lit);
@@ -135,6 +136,11 @@ export default function OrganicHelix({
         depthWrite: false,
         uniforms: {
           uMap: { value: textures[post] },
+          // Taller images (e.g. 9:16 screenshots) are cropped from the top to fill the 3:4 card
+          uCrop: { value: (() => {
+            const h = Math.min(1, (posts[post].aspect ?? CARD_W / CARD_H) / (CARD_W / CARD_H));
+            return new THREE.Vector4(1, h, 0, 0); // keep the bottom: that is where the view count sits
+          })() },
           uReady: { value: 0 },
           uHover: { value: 0 },
           uBend: { value: 0 },

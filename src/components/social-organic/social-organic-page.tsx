@@ -12,7 +12,8 @@ import OrganicScene, { type BlobState } from './organic-scene';
 import OrganicCursor from './organic-cursor';
 import OrganicSimulator from './organic-simulator';
 import OrganicHelix, { type HelixProgress } from './organic-helix';
-import { CLIENTS, POSTS, THREADS, formatCount, postAt, thumb } from './organic-data';
+import ViralSection, { VIRAL, type ViralApi } from './organic-viral';
+import { CLIENTS, HELIX_POSTS, POSTS, THREADS, formatCount, postAt, thumb } from './organic-data';
 
 gsap.registerPlugin(ScrollTrigger, Flip);
 
@@ -114,7 +115,7 @@ const METRICS = [
   { value: 0, prefix: '₹', suffix: '', label: 'Spent on ads or boosts' },
   { value: 214, prefix: '', suffix: '%', label: 'Avg. reach growth in 6 months' },
   { value: 38, prefix: '', suffix: 'M', label: 'Unpaid impressions last year' },
-  { value: 9, prefix: '', suffix: 'x', label: 'More saves per post' },
+  { value: 8.3, prefix: '', suffix: 'M', label: 'Views on one organic reel', dec: 1 },
 ];
 
 const PROCESS = [
@@ -138,6 +139,7 @@ const BLOB = {
   pillars: '-0.78,-0.62,0.95,0.85,0.1',
   calculator: '-0.8,0.55,0.6,0.85,1',
   metrics: '0.72,0.05,1,0.9,1',
+  viral: '0.4,-0.05,0.95,0.5,0.15',
   helix: '0,0,0.35,0,0.6',
   process: '-0.82,0.25,0.75,0.75,0',
   cta: '0.5,0.05,1.35,1,0.2',
@@ -329,7 +331,7 @@ const HelixSection = memo(function HelixSection({ progress }: { progress: Mutabl
   return (
     <section data-theme="indigo" data-blob={BLOB.helix} className="so-helix relative h-[100svh] overflow-hidden">
       <div className="absolute inset-0 [mask-image:linear-gradient(to_bottom,transparent,#000_14%,#000_86%,transparent)]">
-        <OrganicHelix posts={POSTS} count={HELIX_COUNT} progress={progress} onActive={setHelixActive} onLike={onHelixLike} />
+        <OrganicHelix posts={HELIX_POSTS} count={HELIX_COUNT} progress={progress} onActive={setHelixActive} onLike={onHelixLike} />
       </div>
       <div ref={helixHeartsRef} className="pointer-events-none absolute inset-0 z-20" />
 
@@ -347,8 +349,8 @@ const HelixSection = memo(function HelixSection({ progress }: { progress: Mutabl
 
       {/* HUD: details of the post at the front of the spiral */}
       {(() => {
-        const post = postAt(helixActive);
-        const extra = helixLiked[helixActive % POSTS.length] || 0;
+        const post = HELIX_POSTS[helixActive % HELIX_POSTS.length];
+        const extra = helixLiked[helixActive % HELIX_POSTS.length] || 0;
         return (
           <div className="so-helix-hud pointer-events-none absolute inset-x-0 bottom-0 z-10 flex flex-col gap-4 px-5 pb-8 text-white sm:flex-row sm:items-end sm:justify-between sm:px-10 sm:pb-10">
             <div key={helixActive} className="max-w-md animate-[so-fade-up_0.6s_cubic-bezier(0.16,1,0.3,1)_both]">
@@ -358,11 +360,19 @@ const HelixSection = memo(function HelixSection({ progress }: { progress: Mutabl
               <p className="mt-2 text-sm leading-snug text-white/85 sm:text-base">
                 <span className="font-semibold text-white">{post.handle}</span> {post.caption}
               </p>
-              <p className="mt-3 flex gap-4 text-xs font-medium text-white/70">
-                <span className={extra ? 'text-[#FD7B28]' : ''}>♥ {(post.likes + extra).toLocaleString('en-IN')}</span>
-                <span>💬 {post.comments.toLocaleString('en-IN')}</span>
-                <span>🔖 {post.saves.toLocaleString('en-IN')} saves</span>
-              </p>
+              {post.views ? (
+                <p className="mt-3 flex gap-4 text-xs font-medium text-white/70">
+                  <span className="text-white">▶ {post.views} views</span>
+                  <span>From the profile · ₹0 on ads</span>
+                  {extra > 0 && <span className="text-[#FD7B28]">♥ +{extra}</span>}
+                </p>
+              ) : (
+                <p className="mt-3 flex gap-4 text-xs font-medium text-white/70">
+                  <span className={extra ? 'text-[#FD7B28]' : ''}>♥ {(post.likes + extra).toLocaleString('en-IN')}</span>
+                  <span>💬 {post.comments.toLocaleString('en-IN')}</span>
+                  <span>🔖 {post.saves.toLocaleString('en-IN')} saves</span>
+                </p>
+              )}
             </div>
             <div className="flex items-end gap-5">
               <p className="hidden text-[10px] font-medium uppercase tracking-[0.16em] text-white/50 sm:block">(Tap a post to like)</p>
@@ -395,6 +405,18 @@ export default function SocialOrganicPage() {
   // Three.js: shared blob state (tweened on scroll) and helix progress (written by its pin)
   const blobRef = useRef<BlobState>(parseBlob(BLOB.hero));
   const helixProgressRef = useRef<HelixProgress>({ p: 0, enter: 1 });
+  const viralApi = useRef<ViralApi>(null);
+  const viralSTRef = useRef<ScrollTrigger | null>(null);
+
+  // Case study: tap a phone at the side to scroll it to the front
+  const goToReel = useCallback((i: number) => {
+    const st = viralSTRef.current;
+    if (!st) return;
+    const y = st.start + (st.end - st.start) * (0.06 + (i / Math.max(1, VIRAL.length - 1)) * 0.8);
+    const lenis = (window as Window & { __lenis?: { scrollTo: (y: number, o?: object) => void } }).__lenis;
+    if (lenis) lenis.scrollTo(y, { duration: 1.2 });
+    else window.scrollTo({ top: y, behavior: 'smooth' });
+  }, []);
 
   // Shuffle a pillar's post grid with a FLIP animation
   const shufflePillar = (pi: number) => {
@@ -850,13 +872,14 @@ export default function SocialOrganicPage() {
       // 8. METRICS: counters + opposing marquees
       gsap.utils.toArray<HTMLElement>('.so-count').forEach((el) => {
         const target = Number(el.dataset.value || 0);
+        const dec = Number(el.dataset.dec || 0);
         if (!target) return;
         const state = { v: 0 };
         gsap.to(state, {
           v: target,
           ease: 'none',
           onUpdate: () => {
-            el.textContent = String(Math.round(state.v));
+            el.textContent = state.v.toFixed(dec);
           },
           scrollTrigger: { trigger: el, start: 'top 90%', end: 'top 45%', scrub: true },
         });
@@ -864,6 +887,28 @@ export default function SocialOrganicPage() {
       const marqueeST = { trigger: '.so-metrics', start: 'top bottom', end: 'bottom top', scrub: true };
       gsap.fromTo('.so-marquee-a', { xPercent: 0 }, { xPercent: -35, ease: 'none', scrollTrigger: marqueeST });
       gsap.fromTo('.so-marquee-b', { xPercent: -35 }, { xPercent: 0, ease: 'none', scrollTrigger: { ...marqueeST } });
+
+      // 8b. CASE STUDY: pinned coverflow of real reels, views counter climbs
+      const viralSec = root.querySelector<HTMLElement>('.so-viral');
+      if (viralSec) {
+        viralSTRef.current = ScrollTrigger.create({
+          trigger: viralSec,
+          start: 'top top',
+          end: () => `+=${window.innerHeight * 2.6}`,
+          pin: true,
+          invalidateOnRefresh: true,
+          onUpdate: (self) => viralApi.current?.setProgress(self.progress),
+          onToggle: (self) => viralApi.current?.setLive(self.isActive),
+        });
+        ScrollTrigger.create({
+          trigger: viralSec,
+          start: 'top bottom',
+          end: 'top top',
+          onUpdate: (self) => viralApi.current?.setEnter(self.progress),
+          onLeave: () => viralApi.current?.setEnter(1),
+          onLeaveBack: () => viralApi.current?.setEnter(0),
+        });
+      }
 
       // 9. HELIX (Three.js): pinned, scroll walks the camera down the spiral of real posts
       const helixSec = root.querySelector<HTMLElement>('.so-helix');
@@ -1179,6 +1224,8 @@ export default function SocialOrganicPage() {
             aria-label="Compare paid and earned reach"
             onInput={(e) => setSplit(Number((e.target as HTMLInputElement).value))}
             className="so-compare-input absolute inset-0 h-full w-full cursor-ew-resize opacity-0"
+            // Browser extensions (form fillers) tag inputs before hydration, e.g. data-has-listeners
+            suppressHydrationWarning
           />
         </div>
       </section>
@@ -1403,7 +1450,7 @@ export default function SocialOrganicPage() {
             <div key={m.label}>
               <p className="text-6xl font-semibold leading-none tracking-[-0.05em] sm:text-8xl">
                 {m.prefix}
-                <span className="so-count" data-value={m.value}>
+                <span className="so-count" data-value={m.value} data-dec={'dec' in m ? m.dec : 0}>
                   0
                 </span>
                 {m.suffix}
@@ -1429,6 +1476,9 @@ export default function SocialOrganicPage() {
           </div>
         </div>
       </section>
+
+      {/* 8b. CASE STUDY: real reels and their real view counts */}
+      <ViralSection ref={viralApi} blob={BLOB.viral} onPick={goToReel} />
 
       {/* 9. HELIX (Three.js): real posts on a spiral, the camera descends as you scroll */}
       <HelixSection progress={helixProgressRef} />

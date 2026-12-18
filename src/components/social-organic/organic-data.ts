@@ -11,6 +11,10 @@ export type OrganicPost = {
   likes: number;
   comments: number;
   saves: number;
+  /** Real view count (profile screenshots): shown instead of likes / comments / saves */
+  views?: string;
+  /** Image width / height when it is not 3:4; the helix crops it to fill the card */
+  aspect?: number;
 };
 
 export const POSTS: OrganicPost[] = [
@@ -147,6 +151,15 @@ export const POSTS: OrganicPost[] = [
     saves: 1270,
   },
 ];
+
+// Real view counts, screenshotted from Tathya Baan's profile. Mixed into the helix near the front.
+const PROOF = { client: 'Tathya Baan', handle: '@tathyabaanofficial', type: 'Reel' as const, likes: 0, comments: 0, saves: 0, aspect: 403 / 706 };
+export const HELIX_POSTS: OrganicPost[] = (() => {
+  const list = [...POSTS];
+  list.splice(1, 0, { ...PROOF, id: 'tathya-flag-views', src: '/social-media/tathya-flag-views.jpg', views: '8.3M', caption: 'सही समय पर लहराते हुए भारतीय ध्वज 🇮🇳 Organic reel, ₹0 on ads.' });
+  list.splice(4, 0, { ...PROOF, id: 'tathya-vishwaguru-views', src: '/social-media/tathya-vishwaguru-views.jpg', views: '1.2M', caption: 'भारत बन रहा है विश्व गुरु. Organic reel, ₹0 on ads.' });
+  return list;
+})();
 
 export const postAt = (i: number) => POSTS[((i % POSTS.length) + POSTS.length) % POSTS.length];
 

@@ -195,6 +195,31 @@ body::-webkit-scrollbar {
   will-change: transform, opacity;
 }
 
+/* Case study: heading / phones / counter. Stacked on mobile, two columns on desktop */
+.so-viral-grid {
+  display: grid;
+  grid-template-areas: 'head' 'stage' 'info';
+  grid-template-rows: auto 1fr auto;
+  row-gap: 1.25rem;
+}
+@media (min-width: 1024px) {
+  .so-viral-grid {
+    grid-template-areas: 'head stage' 'info stage';
+    grid-template-columns: 34% 1fr;
+    grid-template-rows: 1fr 1fr;
+    column-gap: 2.5rem;
+  }
+}
+.so-viral-swap {
+  animation: so-viral-swap 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes so-viral-swap {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
 .so-range {
   -webkit-appearance: none;
   appearance: none;
