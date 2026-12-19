@@ -1382,7 +1382,7 @@ export default function ReelsPage() {
             >
               CLOSE [ESC]
             </button>
-            <nav className="flex flex-col gap-3 text-4xl font-light tracking-tight sm:text-6xl">
+            <nav className="flex flex-col gap-2 text-3xl font-light tracking-tight sm:text-5xl">
               <Link
                 href="/"
                 onMouseEnter={() => playSound('menuhome')}
@@ -1441,6 +1441,50 @@ export default function ReelsPage() {
                 className="hover:text-emerald-300"
               >
                 WEBSITE
+              </Link>
+              <Link
+                href="/branding"
+                onMouseEnter={() => playSound('menuabout')}
+                onClick={() => {
+                  playSound('switch');
+                  setMenuOpen(false);
+                }}
+                className="hover:text-emerald-300"
+              >
+                BRANDING
+              </Link>
+              <Link
+                href="/meta-ads"
+                onMouseEnter={() => playSound('menuabout')}
+                onClick={() => {
+                  playSound('switch');
+                  setMenuOpen(false);
+                }}
+                className="hover:text-emerald-300"
+              >
+                META ADS
+              </Link>
+              <Link
+                href="/google-ads"
+                onMouseEnter={() => playSound('menuabout')}
+                onClick={() => {
+                  playSound('switch');
+                  setMenuOpen(false);
+                }}
+                className="hover:text-emerald-300"
+              >
+                GOOGLE ADS
+              </Link>
+              <Link
+                href="/personal-branding"
+                onMouseEnter={() => playSound('menuabout')}
+                onClick={() => {
+                  playSound('switch');
+                  setMenuOpen(false);
+                }}
+                className="hover:text-emerald-300"
+              >
+                PERSONAL BRANDING
               </Link>
               <a
                 href="mailto:info@obsidiansix.com"

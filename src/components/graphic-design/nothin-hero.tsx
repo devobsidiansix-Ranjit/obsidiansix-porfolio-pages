@@ -952,7 +952,7 @@ export default function NothinHero({
             >
               CLOSE [ESC]
             </button>
-            <nav className="flex flex-col gap-3 text-4xl font-bold tracking-tight sm:text-6xl">
+            <nav className="flex flex-col gap-2 text-3xl font-bold tracking-tight sm:text-5xl">
               <a href="#work" onClick={() => setMenuOpen(false)} className="hover:opacity-70">
                 WORK
               </a>
@@ -964,6 +964,18 @@ export default function NothinHero({
               </Link>
               <Link href="/website-development" onClick={() => setMenuOpen(false)} className="hover:opacity-70">
                 WEBSITE
+              </Link>
+              <Link href="/branding" onClick={() => setMenuOpen(false)} className="hover:opacity-70">
+                BRANDING
+              </Link>
+              <Link href="/meta-ads" onClick={() => setMenuOpen(false)} className="hover:opacity-70">
+                META ADS
+              </Link>
+              <Link href="/google-ads" onClick={() => setMenuOpen(false)} className="hover:opacity-70">
+                GOOGLE ADS
+              </Link>
+              <Link href="/personal-branding" onClick={() => setMenuOpen(false)} className="hover:opacity-70">
+                PERSONAL BRANDING
               </Link>
               <a href="mailto:info@obsidiansix.com" onClick={() => setMenuOpen(false)} className="hover:opacity-70">
                 CONTACT

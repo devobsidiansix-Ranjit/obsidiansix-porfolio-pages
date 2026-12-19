@@ -21,6 +21,10 @@ const NAV = [
   { href: '/', label: 'Graphic design' },
   { href: '/reels', label: 'Reels' },
   { href: '/social-media', label: 'Social media' },
+  { href: '/branding', label: 'Branding' },
+  { href: '/meta-ads', label: 'Meta ads' },
+  { href: '/google-ads', label: 'Google ads' },
+  { href: '/personal-branding', label: 'Personal branding' },
 ];
 const MAIL = 'mailto:info@obsidiansix.com?subject=New%20website%20project';
 const ORANGE = '#FD7B28';
@@ -508,23 +512,23 @@ export default function WebDevPage() {
         <Link href="/" className="text-lg font-semibold tracking-tight">
           Obsidian<span className="font-serif font-normal italic">Six</span>
         </Link>
-        <nav className="hidden items-center gap-8 text-sm md:flex">
+        <nav className="hidden items-center gap-5 text-[13px] xl:flex xl:gap-7">
           {NAV.map((n) => (
             <Link key={n.href} href={n.href} className="wd-navlink">{n.label}</Link>
           ))}
           <span className="wd-navlink is-active">Website</span>
           <a href={MAIL} className="wd-navlink">Contact</a>
         </nav>
-        <button type="button" className="text-sm font-semibold md:hidden" onClick={() => setMenuOpen(true)}>Menu</button>
+        <button type="button" className="text-sm font-semibold xl:hidden" onClick={() => setMenuOpen(true)}>Menu</button>
       </header>
 
       {/* Mobile menu */}
-      <div className={`fixed inset-0 z-[130] flex flex-col justify-between bg-[#19183A] p-6 text-[#F6EFE2] transition-[clip-path] duration-700 ease-[cubic-bezier(0.7,0,0.2,1)] md:hidden ${menuOpen ? '[clip-path:inset(0_0_0_0)]' : 'pointer-events-none [clip-path:inset(0_0_100%_0)]'}`}>
+      <div className={`fixed inset-0 z-[130] flex flex-col justify-between bg-[#19183A] p-6 text-[#F6EFE2] transition-[clip-path] duration-700 ease-[cubic-bezier(0.7,0,0.2,1)] xl:hidden ${menuOpen ? '[clip-path:inset(0_0_0_0)]' : 'pointer-events-none [clip-path:inset(0_0_100%_0)]'}`}>
         <div className="flex items-center justify-between">
           <span className="text-lg font-semibold">Obsidian<span className="font-serif font-normal italic">Six</span></span>
           <button type="button" className="text-sm font-semibold" onClick={() => setMenuOpen(false)}>Close</button>
         </div>
-        <nav className="flex flex-col gap-3 text-5xl font-semibold tracking-tight">
+        <nav className="flex flex-col gap-2 text-[2.1rem] font-semibold leading-tight tracking-tight md:text-5xl">
           {NAV.map((n) => (
             <Link key={n.href} href={n.href} onClick={() => setMenuOpen(false)}>{n.label}</Link>
           ))}

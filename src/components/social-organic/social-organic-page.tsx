@@ -1084,6 +1084,18 @@ export default function SocialOrganicPage() {
           <Link href="/website-development" className="hover:underline">
             Website
           </Link>
+          <Link href="/branding" className="hidden hover:underline lg:inline">
+            Branding
+          </Link>
+          <Link href="/meta-ads" className="hidden hover:underline lg:inline">
+            Meta ads
+          </Link>
+          <Link href="/google-ads" className="hidden hover:underline lg:inline">
+            Google ads
+          </Link>
+          <Link href="/personal-branding" className="hidden hover:underline xl:inline">
+            Personal branding
+          </Link>
           <a href="mailto:info@obsidiansix.com" className="hover:underline">
             Contact
           </a>

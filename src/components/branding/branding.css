@@ -1,0 +1,139 @@
+/* ---------- Branding page (all classes prefixed br-) ---------- */
+.br-cursor-on,
+.br-cursor-on * {
+  cursor: none !important;
+}
+
+.br-navlink {
+  position: relative;
+}
+.br-navlink::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.5s cubic-bezier(0.7, 0, 0.2, 1);
+}
+.br-navlink:hover::after,
+.br-navlink.is-active::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Labels that re-animate letter by letter when their text changes */
+.br-swap-ch {
+  animation: br-swap-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes br-swap-in {
+  from { transform: translateY(110%) rotate(6deg); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+.br-fade-up {
+  animation: br-fade-up 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes br-fade-up {
+  from { transform: translateY(20px); opacity: 0; filter: blur(6px); }
+  to { transform: none; opacity: 1; filter: none; }
+}
+
+.br-scroll-line {
+  animation: br-scroll-line 1.8s cubic-bezier(0.7, 0, 0.3, 1) infinite;
+  transform-origin: top;
+}
+@keyframes br-scroll-line {
+  0% { transform: scaleY(0); transform-origin: top; }
+  50% { transform: scaleY(1); transform-origin: top; }
+  51% { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+/* Manifesto: each word is an outline with a liquid fill that rises inside it (--f: 0..1) */
+.br-word {
+  position: relative;
+  display: inline-block;
+  --f: 0;
+}
+.br-word-o {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(246, 239, 226, 0.38);
+}
+.br-word-f {
+  position: absolute;
+  inset: 0;
+  color: #f6efe2;
+  clip-path: polygon(0 calc((1 - var(--f)) * 112% + 6%), 100% calc((1 - var(--f)) * 112% - 6%), 100% 100%, 0 100%);
+}
+.br-word-f.is-accent {
+  color: #fd7b28;
+}
+
+/* Colour system: full-screen floods that grow out of each swatch */
+.br-flood {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(50% 50% 50% 50%);
+  will-change: clip-path;
+}
+.br-colour {
+  --br-cink: #19183a;
+}
+.br-colour-ink {
+  color: var(--br-cink);
+  transition: color 0.5s ease;
+}
+
+/* Typography: glyph grid */
+.br-glyph {
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+.br-glyph:hover {
+  background-color: #fd7b28;
+  color: #19183a;
+}
+
+/* Brand anatomy: labels pinned to the 3D layers */
+.br-alabel {
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  will-change: transform, opacity;
+  transition: opacity 0.3s linear;
+}
+
+/* Process: steps light up as the path reaches them */
+.br-step {
+  opacity: 0.32;
+  transition: opacity 0.6s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateY(16px);
+}
+.br-step.is-on {
+  opacity: 1;
+  transform: none;
+}
+.br-node {
+  transform: translate(-50%, -50%);
+  transition: background-color 0.4s ease, transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.br-node.is-on {
+  background-color: #fd7b28;
+  transform: translate(-50%, -50%) scale(1.25);
+}
+
+.br-char {
+  display: inline-block;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .br-swap-ch,
+  .br-fade-up,
+  .br-scroll-line {
+    animation: none;
+  }
+}

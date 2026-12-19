@@ -1,0 +1,136 @@
+/* ---------- Personal Branding page (pb-) ---------- */
+.pb-cursor-on,
+.pb-cursor-on * {
+  cursor: none !important;
+}
+
+.pb-root {
+  --pb-ink: #19183a;
+  --pb-cream: #f6efe2;
+  --pb-orange: #fd7b28;
+}
+
+.pb-navlink {
+  position: relative;
+}
+.pb-navlink::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.5s cubic-bezier(0.7, 0, 0.2, 1);
+}
+.pb-navlink:hover::after,
+.pb-navlink.is-active::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Text that re-animates letter by letter whenever it changes */
+.pb-swap-ch {
+  display: inline-block;
+  animation: pb-swap-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes pb-swap-in {
+  from { transform: translateY(105%) rotate(6deg); opacity: 0; filter: blur(4px); }
+  to { transform: none; opacity: 1; filter: none; }
+}
+.pb-fade-up {
+  animation: pb-fade-up 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes pb-fade-up {
+  from { transform: translateY(18px); opacity: 0; filter: blur(6px); }
+  to { transform: none; opacity: 1; filter: none; }
+}
+
+.pb-char {
+  display: inline-block;
+  will-change: transform, filter, opacity;
+}
+
+/* Spotlight: outline copy of the giant words underneath the lit layer */
+.pb-outline {
+  color: rgba(246, 239, 226, 0.075);
+}
+.pb-spot-lit {
+  clip-path: circle(var(--r, 0px) at var(--x, 50%) var(--y, 50%));
+  will-change: clip-path;
+}
+.pb-spot-ring {
+  width: calc(var(--r, 0px) * 2);
+  height: calc(var(--r, 0px) * 2);
+  left: var(--x, 50%);
+  top: var(--y, 50%);
+  transform: translate(-50%, -50%);
+}
+
+/* Scrambling slot words keep a steady baseline */
+.pb-slot {
+  white-space: pre;
+  display: inline-block;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+/* Platforms: a hand of cards */
+.pb-card {
+  transform-origin: 50% 170%;
+  will-change: transform;
+}
+@media (max-width: 767px) {
+  .pb-card {
+    transform-origin: 50% 230%;
+  }
+}
+
+/* Growth path */
+.pb-node {
+  left: var(--x);
+  top: var(--y);
+}
+@media (max-width: 767px) {
+  .pb-node {
+    left: var(--mx);
+    top: var(--my);
+  }
+}
+.pb-path-line {
+  vector-effect: non-scaling-stroke;
+}
+.pb-outline-ink {
+  color: rgba(25, 24, 58, 0.06);
+}
+
+/* Marquee */
+.pb-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.pb-scroll-dot {
+  animation: pb-scroll-dot 1.8s cubic-bezier(0.7, 0, 0.3, 1) infinite;
+}
+@keyframes pb-scroll-dot {
+  0% { transform: translate(-50%, 0); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: translate(-50%, 16px); opacity: 0; }
+}
+
+.pb-grain {
+  background-image: radial-gradient(rgba(246, 239, 226, 0.06) 1px, transparent 1px);
+  background-size: 3px 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pb-swap-ch,
+  .pb-fade-up,
+  .pb-scroll-dot {
+    animation: none;
+  }
+}
