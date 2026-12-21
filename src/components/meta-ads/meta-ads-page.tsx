@@ -72,20 +72,22 @@ function Cursor() {
   const labelRef = useRef<HTMLSpanElement>(null);
   useEffect(() => {
     if (!window.matchMedia('(pointer: fine)').matches) return;
-    const el = ref.current!;
+    const el = ref.current;
+    if (!el) return;
     document.documentElement.classList.add('ma-cursor-on');
     gsap.set(el, { xPercent: -50, yPercent: -50, opacity: 0 });
     const x = gsap.quickTo(el, 'x', { duration: 0.3, ease: 'power3' });
     const y = gsap.quickTo(el, 'y', { duration: 0.3, ease: 'power3' });
     let label = '';
     const move = (e: PointerEvent) => {
+      if (!ref.current || !labelRef.current) return;
       x(e.clientX);
       y(e.clientY);
       const t = (e.target as HTMLElement).closest?.('[data-cursor], a, button') as HTMLElement | null;
       const next = t ? t.dataset.cursor ?? '·' : '';
       if (next !== label) {
         label = next;
-        labelRef.current!.textContent = next === '·' ? '' : next;
+        labelRef.current.textContent = next === '·' ? '' : next;
         const size = next ? (next === '·' ? 46 : 88) : 18;
         gsap.to(el, {
           width: size, height: size,

@@ -84,7 +84,7 @@ function Cursor() {
       const next = t ? t.dataset.cursor ?? '·' : '';
       if (next !== label) {
         label = next;
-        labelRef.current!.textContent = next === '·' ? '' : next;
+        if (labelRef.current) labelRef.current.textContent = next === '·' ? '' : next;
         const size = next ? (next === '·' ? 44 : 92) : 12;
         gsap.to(el, { width: size, height: size, backgroundColor: next === '·' ? 'rgba(253,123,40,0.3)' : ORANGE, duration: 0.45, ease: 'expo.out' });
       }

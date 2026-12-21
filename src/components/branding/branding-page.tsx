@@ -57,7 +57,7 @@ function Cursor() {
       const next = t ? t.dataset.cursor ?? '·' : '';
       if (next !== label) {
         label = next;
-        labelRef.current!.textContent = next === '·' ? '' : next;
+        if (labelRef.current) labelRef.current.textContent = next === '·' ? '' : next;
         const size = next ? (next === '·' ? 46 : 96) : 18;
         gsap.to(el, {
           width: size, height: size,
