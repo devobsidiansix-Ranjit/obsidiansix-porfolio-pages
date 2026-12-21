@@ -25,17 +25,62 @@ type WorkDetailsModalProps = {
   allClusters: ClientCluster[];
 };
 
+function ModalVideo({ src, poster, className }: { src: string; poster: string; className: string }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(true);
+  const [muted, setMuted] = useState(true);
+
+  const toggle = () => {
+    const v = ref.current;
+    if (!v) return;
+    if (v.paused) void v.play();
+    else v.pause();
+  };
+
+  const btn =
+    'rounded-full bg-[#F6EFE2] px-3 py-1 font-mono text-[10px] font-semibold tracking-[0.08em] text-[#0B0B0B]';
+
+  return (
+    <div className="relative h-full w-full">
+      <video
+        ref={ref}
+        src={src}
+        poster={poster}
+        autoPlay
+        loop
+        muted={muted}
+        playsInline
+        onPlay={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+        onClick={toggle}
+        className={`h-full w-full cursor-pointer object-contain ${className}`}
+      />
+      <div className="absolute bottom-2 right-2 flex gap-2">
+        <button type="button" onClick={toggle} className={btn}>
+          {playing ? 'PAUSE' : 'PLAY'}
+        </button>
+        <button type="button" onClick={() => setMuted((m) => !m)} className={btn}>
+          {muted ? 'UNMUTE' : 'MUTE'}
+        </button>
+      </div>
+    </div>
+  );
+}
+
 function PosterPreview({
   cluster,
   artwork,
   className = '',
+  full = false,
 }: {
   cluster: ClientCluster;
   artwork: ArtworkItem;
   className?: string;
+  full?: boolean;
 }) {
   const [fallbackSrc, setFallbackSrc] = useState('');
-  const src = artwork.imageSrc ?? fallbackSrc;
+  const src = (full ? artwork.fullSrc : undefined) ?? artwork.imageSrc ?? fallbackSrc;
+  const media = full && artwork.mediaSrc ? encodeURI(artwork.mediaSrc) : undefined;
 
   useEffect(() => {
     if (artwork.imageSrc) return;
@@ -46,10 +91,35 @@ function PosterPreview({
     return <div className={`bg-[#141418] ${className}`} />;
   }
 
+  if (media && artwork.mediaType === 'video') {
+    return <ModalVideo key={media} src={media} poster={src} className={className} />;
+  }
+
+  if (media && artwork.mediaType === 'gif') {
+    return <img src={media} alt={artwork.label} className={`h-full w-full object-contain ${className}`} />;
+  }
+
+  if (media && artwork.mediaType === 'pdf') {
+    return (
+      <div className="relative h-full w-full">
+        <img src={src} alt={artwork.label} className={`h-full w-full object-contain ${className}`} />
+        <a
+          href={media}
+          target="_blank"
+          rel="noreferrer"
+          className="absolute bottom-2 right-2 rounded-full bg-[#F6EFE2] px-3 py-1 font-mono text-[10px] font-semibold tracking-[0.08em] text-[#0B0B0B]"
+        >
+          OPEN PDF ↗
+        </a>
+      </div>
+    );
+  }
+
   return (
     <img
       src={src}
       alt={`${cluster.client} — ${artwork.label}`}
+      loading={full ? 'eager' : 'lazy'}
       className={`h-full w-full object-contain ${className}`}
     />
   );
@@ -221,7 +291,7 @@ export default function WorkDetailsModal({
                   }}
                 />
                 <div className="relative mx-auto aspect-[3/4] max-h-[56vh] w-full">
-                  <PosterPreview cluster={cluster} artwork={activeArtwork} />
+                  <PosterPreview cluster={cluster} artwork={activeArtwork} full />
                 </div>
                 <div className="relative mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-3">
                   <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#F6EFE2]/85">
@@ -253,7 +323,7 @@ export default function WorkDetailsModal({
                         <PosterPreview cluster={cluster} artwork={art} />
                       </div>
                       <span className="truncate font-mono text-[9px] uppercase tracking-[0.08em] text-[#F6EFE2]/70">
-                        {art.kind}
+                        {art.label}
                       </span>
                     </button>
                   );

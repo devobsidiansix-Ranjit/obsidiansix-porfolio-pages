@@ -8,11 +8,13 @@ import RevealText from '@/components/common/reveal-text';
 import ScrollToTop from '@/components/common/scroll-to-top';
 import WorksGallery3D from '@/components/graphic-design/works-gallery-3d';
 import WorkDetailsModal from '@/components/graphic-design/work-details-modal';
-import { CLIENT_CLUSTERS, type ClientCluster } from '@/lib/graphic-design-projects';
+import type { ClientCluster } from '@/lib/graphic-design-projects';
+import { WORK_CLUSTERS, WORK_CATEGORIES } from '@/lib/graphic-design-works';
+import CaseStudies from '@/components/common/case-studies';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const CATEGORIES = ['ALL', 'identity', 'packaging', 'campaign', 'typography'] as const;
+const CATEGORIES = ['ALL', ...WORK_CATEGORIES] as const;
 type CategoryFilter = (typeof CATEGORIES)[number];
 
 export default function NothinPage() {
@@ -30,7 +32,7 @@ export default function NothinPage() {
 
   const allArtworks = useMemo(
     () =>
-      CLIENT_CLUSTERS.flatMap((cluster) =>
+      WORK_CLUSTERS.flatMap((cluster) =>
         cluster.artworks.map((artwork) => ({ cluster, artwork }))
       ),
     []
@@ -326,12 +328,14 @@ export default function NothinPage() {
         </div>
       </section>
 
-      {/* Modern Graphic Design Case Study Details Modal */}
+      <CaseStudies current="/" />
+
+        {/* Modern Graphic Design Case Study Details Modal */}
       {selectedClient && (
         <WorkDetailsModal
           cluster={selectedClient}
           initialArtworkId={selectedArtworkId}
-          allClusters={CLIENT_CLUSTERS}
+          allClusters={WORK_CLUSTERS}
           onSelectCluster={(next) => {
             setSelectedClient(next);
             setSelectedArtworkId(next.artworks[0]?.id);

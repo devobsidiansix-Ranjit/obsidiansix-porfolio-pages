@@ -14,32 +14,62 @@ const MATERIAL_STYLES: MaterialStyle[] = [
   'cloud',
 ];
 
-function drawNothinWordmark(ctx: CanvasRenderingContext2D, w: number, h: number, color: string) {
-  ctx.fillStyle = color;
-  ctx.textBaseline = 'middle';
+const WORDMARK_FONT = '"Unbounded", "Arial Black", sans-serif';
+const WORDMARK_SCALE_Y = 1.24;
+
+// One layout for both the WebGL texture and the DOM intro wordmark, so the hand-off
+// between them is invisible (same size, spacing and position).
+function wordmarkLayout(ctx: CanvasRenderingContext2D, w: number, h: number) {
   const refSize = 200;
-  ctx.font = `900 ${refSize}px "Unbounded", "Arial Black", sans-serif`;
+  ctx.font = `900 ${refSize}px ${WORDMARK_FONT}`;
   const measured = ctx.measureText('GRAPHIC').width || refSize * 4.8;
   const isDesktop = typeof window !== 'undefined' ? window.innerWidth >= 1024 : w >= 1024;
   const maxWidth = isDesktop ? w * 0.78 : w * 0.9;
   const fontSize = Math.round((maxWidth / measured) * refSize);
-  ctx.font = `900 ${fontSize}px "Unbounded", "Arial Black", sans-serif`;
-
   const lineOffsetY = fontSize * 0.52;
   const tabIndent = isDesktop ? w * 0.1 : 0;
+  return {
+    fontSize,
+    lines: [
+      { text: 'GRAPHIC', x: w / 2 - (isDesktop ? w * 0.04 : 0), y: h * 0.565 - lineOffsetY - 1.5 },
+      { text: 'DESIGN', x: w / 2 + tabIndent, y: h * 0.565 + lineOffsetY + 1.5 },
+    ],
+  };
+}
 
+function drawNothinWordmark(ctx: CanvasRenderingContext2D, w: number, h: number, color: string) {
+  ctx.fillStyle = color;
+  ctx.textBaseline = 'middle';
   ctx.textAlign = 'center';
-  ctx.save();
-  ctx.translate(w / 2 - (isDesktop ? w * 0.04 : 0), h * 0.565 - lineOffsetY - 1.5);
-  ctx.scale(1, 1.24);
-  ctx.fillText('GRAPHIC', 0, 0);
-  ctx.restore();
+  const { fontSize, lines } = wordmarkLayout(ctx, w, h);
+  ctx.font = `900 ${fontSize}px ${WORDMARK_FONT}`;
+  for (const l of lines) {
+    ctx.save();
+    ctx.translate(l.x, l.y);
+    ctx.scale(1, WORDMARK_SCALE_Y);
+    ctx.fillText(l.text, 0, 0);
+    ctx.restore();
+  }
+}
 
-  ctx.save();
-  ctx.translate(w / 2 + tabIndent, h * 0.565 + lineOffsetY + 1.5);
-  ctx.scale(1, 1.24);
-  ctx.fillText('DESIGN', 0, 0);
-  ctx.restore();
+type DomWordmark = { fontSize: number; lineHeight: number; lines: { text: string; x: number; y: number }[]; mid: number };
+
+// Screen-space layout for the DOM wordmark, measured once the display font is loaded.
+// `mid` is the offset from the text box's top to the canvas "middle" baseline.
+function measureDomWordmark(w: number, h: number): DomWordmark | null {
+  const ctx = document.createElement('canvas').getContext('2d');
+  if (!ctx) return null;
+  const { fontSize, lines } = wordmarkLayout(ctx, w, h);
+  ctx.font = `900 ${fontSize}px ${WORDMARK_FONT}`;
+  ctx.textBaseline = 'alphabetic';
+  const m = ctx.measureText('GRAPHIC');
+  const asc = m.fontBoundingBoxAscent ?? fontSize * 0.9;
+  const desc = m.fontBoundingBoxDescent ?? fontSize * 0.25;
+  ctx.textBaseline = 'middle';
+  const toMiddle = ctx.measureText('GRAPHIC').alphabeticBaseline ?? 0; // alphabetic baseline relative to the middle line
+  // With line-height = asc + desc, the alphabetic baseline sits `asc` below the box top.
+  const mid = asc + toMiddle;
+  return { fontSize, lineHeight: asc + desc, lines, mid: Number.isFinite(mid) ? mid : (asc + desc) / 2 };
 }
 
 function createBaseTextTexture(w: number, h: number): THREE.CanvasTexture {
@@ -439,6 +469,35 @@ export default function NothinHero({
   const heroSectionRef = useRef<HTMLElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [fluidReady, setFluidReady] = useState(false);
+  const [domMark, setDomMark] = useState<DomWordmark | null>(null);
+  const heroBoxRef = useRef<HTMLDivElement>(null);
+
+  // Lay out the intro wordmark exactly like the WebGL texture, after the font has loaded
+  useEffect(() => {
+    let alive = true;
+    const measure = () => {
+      const el = heroBoxRef.current;
+      const w = el?.clientWidth || window.innerWidth;
+      const h = el?.clientHeight || window.innerHeight;
+      const m = measureDomWordmark(w, h);
+      if (alive && m) setDomMark(m);
+    };
+    const fontsReady = document.fonts
+      ? Promise.race([document.fonts.load(`900 200px ${WORDMARK_FONT}`).then(() => document.fonts.ready), new Promise((r) => setTimeout(r, 2500))])
+      : Promise.resolve();
+    fontsReady.then(measure);
+    let lastW = window.innerWidth;
+    const onResize = () => {
+      if (window.innerWidth === lastW) return;
+      lastW = window.innerWidth;
+      measure();
+    };
+    window.addEventListener('resize', onResize);
+    return () => {
+      alive = false;
+      window.removeEventListener('resize', onResize);
+    };
+  }, []);
   const fluidPausedRef = useRef(fluidPaused);
 
   useEffect(() => {
@@ -805,33 +864,38 @@ export default function NothinHero({
         {/* Staggered bottom-up stacked "GRAPHIC / DESIGN" wordmark (tab-indented on laptop, hands off to WebGL) */}
         <div
           aria-hidden="true"
-          className={`pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center px-[4vw] pt-[8vh] transition-opacity duration-500 sm:pt-[9vh] ${
+          ref={heroBoxRef}
+          className={`pointer-events-none absolute inset-0 z-10 transition-opacity duration-500 ${
             fluidReady ? 'opacity-0' : 'opacity-100'
           }`}
         >
-          <div className="flex flex-col items-center">
-            <RevealText
-              mode="chars"
-              scrollTrigger={false}
-              duration={1.08}
-              stagger={0.075}
-              delay={0.12}
-              className="flex font-display text-[12vw] font-black leading-[0.82] tracking-[-0.04em] text-[#0B0B0B] scale-y-[1.2] lg:-translate-x-[4vw] lg:text-[10.8vw]"
-            >
-              GRAPHIC
-            </RevealText>
-            <RevealText
-              mode="chars"
-              scrollTrigger={false}
-              duration={1.08}
-              stagger={0.075}
-              delay={0.34}
-              onComplete={handleWordmarkComplete}
-              className="mt-[3px] flex font-display text-[12vw] font-black leading-[0.82] tracking-[-0.04em] text-[#0B0B0B] scale-y-[1.2] lg:translate-x-[10vw] lg:text-[10.8vw]"
-            >
-              DESIGN
-            </RevealText>
-          </div>
+          {domMark &&
+            domMark.lines.map((l, i) => (
+              <div
+                key={l.text}
+                className="absolute whitespace-nowrap"
+                style={{
+                  left: l.x,
+                  top: l.y - domMark.mid,
+                  fontSize: domMark.fontSize,
+                  lineHeight: `${domMark.lineHeight}px`,
+                  transform: `translateX(-50%) scaleY(${WORDMARK_SCALE_Y})`,
+                  transformOrigin: `50% ${domMark.mid}px`,
+                }}
+              >
+                <RevealText
+                  mode="chars"
+                  scrollTrigger={false}
+                  duration={1.08}
+                  stagger={0.075}
+                  delay={i === 0 ? 0.12 : 0.34}
+                  onComplete={i === 1 ? handleWordmarkComplete : undefined}
+                  className="flex font-display font-black tracking-normal text-[#0B0B0B]"
+                >
+                  {l.text}
+                </RevealText>
+              </div>
+            ))}
         </div>
 
       <header className="pointer-events-none relative flex items-start justify-between px-6 pt-7 sm:px-10 sm:pt-8">

@@ -14,6 +14,7 @@ import { createMediaLayer } from './scenes/media-layer';
 import { createCardScene } from './scenes/card-scene';
 import { cardBack, formatCard, processCard, serviceTile } from './scenes/card-art';
 import { createServicesScene, servicesCardProgress } from './scenes/services-scene';
+import CaseStudies from '@/components/common/case-studies';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -768,6 +769,8 @@ export default function WebDevPage() {
             </div>
           </div>
         </section>
+
+        <CaseStudies current="/website-development" />
 
         {/* 9 — CTA + footer */}
         <section data-bg="#052D69" data-pattern="2" className="wd-cta relative flex min-h-[100svh] flex-col justify-between px-6 pb-8 pt-[18vh] text-white md:px-10">

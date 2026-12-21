@@ -10,6 +10,7 @@ import { ANATOMY, FAMILIES, GLYPHS, MAIL, MANIFESTO, NAV, PROCESS, SWATCHES, TOU
 import { createForgeScene } from './scenes/forge-scene';
 import { createAnatomyScene } from './scenes/anatomy-scene';
 import { createTouchScene } from './scenes/touch-scene';
+import CaseStudies from '@/components/common/case-studies';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -820,6 +821,8 @@ export default function BrandingPage() {
             ))}
           </div>
         </section>
+
+        <CaseStudies current="/branding" />
 
         {/* 8 — CTA + footer */}
         <section data-bg="#FD7B28" className="br-cta relative flex min-h-[100svh] flex-col justify-between overflow-hidden px-5 pb-8 pt-[18vh] md:px-10">

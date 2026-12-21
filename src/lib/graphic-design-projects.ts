@@ -7,8 +7,15 @@ export type Swatch = {
 export type ArtworkItem = {
   id: string;
   label: string;
-  kind: 'identity' | 'packaging' | 'campaign' | 'typography';
+  kind: 'identity' | 'packaging' | 'campaign' | 'typography' | (string & {});
   imageSrc?: string;
+  /** Larger, un-padded image for the details modal */
+  fullSrc?: string;
+  /** Original video / gif / pdf for the details modal */
+  mediaSrc?: string;
+  /** Short muted mp4 used as the animated texture in the 3D gallery */
+  previewSrc?: string;
+  mediaType?: 'image' | 'video' | 'gif' | 'pdf';
   offsetX: number;
   offsetY: number;
   width: number;
@@ -57,7 +64,7 @@ export const CLIENT_CLUSTERS: ClientCluster[] = [
         id: 'sp-swizzels',
         label: 'SWIZZELS RAMADAN CAMPAIGN',
         kind: 'campaign',
-        imageSrc: '/images/works/star-pacific-swizzels-ramadan.webp',
+        imageSrc: '/graphic-design-portfolio/graphic-k/005.webp',
         offsetX: -1.45,
         offsetY: 0.75,
         width: 2.4,
@@ -67,7 +74,7 @@ export const CLIENT_CLUSTERS: ClientCluster[] = [
         id: 'sp-maoam',
         label: 'MAOAM 25TH BIRTHDAY PROMO',
         kind: 'packaging',
-        imageSrc: '/images/works/star-pacific-maoam-prizes.webp',
+        imageSrc: '/graphic-design-portfolio/graphic-k/006.webp',
         offsetX: 1.5,
         offsetY: 0.55,
         width: 2.4,
@@ -77,7 +84,7 @@ export const CLIENT_CLUSTERS: ClientCluster[] = [
         id: 'sp-pepsi',
         label: 'PEPSI MAX TROPICAL LAUNCH',
         kind: 'campaign',
-        imageSrc: '/images/works/star-pacific-pepsi-tropical.webp',
+        imageSrc: '/graphic-design-portfolio/graphic-k/007.webp',
         offsetX: -0.1,
         offsetY: -1.35,
         width: 2.4,
@@ -87,7 +94,7 @@ export const CLIENT_CLUSTERS: ClientCluster[] = [
         id: 'sp-petcare',
         label: 'PET CARE ESSENTIALS RANGE',
         kind: 'packaging',
-        imageSrc: '/images/works/star-pacific-pet-care.webp',
+        imageSrc: '/graphic-design-portfolio/graphic-k/009.webp',
         offsetX: 1.6,
         offsetY: -1.25,
         width: 2.4,
@@ -119,7 +126,7 @@ export const CLIENT_CLUSTERS: ClientCluster[] = [
         id: 'ef-study',
         label: 'STUDY IN EUROPE POSTER',
         kind: 'campaign',
-        imageSrc: '/images/works/euro-future-study-europe.webp',
+        imageSrc: '/graphic-design-portfolio/graphic-k/013.webp',
         offsetX: -1.3,
         offsetY: 0.65,
         width: 2.4,
@@ -129,7 +136,7 @@ export const CLIENT_CLUSTERS: ClientCluster[] = [
         id: 'ef-findway',
         label: 'FIND YOUR WAY TO EUROPE',
         kind: 'typography',
-        imageSrc: '/images/works/euro-future-find-way-europe.webp',
+        imageSrc: '/graphic-design-portfolio/graphic-k/015.webp',
         offsetX: 1.45,
         offsetY: 0.35,
         width: 2.4,
@@ -139,7 +146,7 @@ export const CLIENT_CLUSTERS: ClientCluster[] = [
         id: 'ef-gateway',
         label: 'TOURIST GATEWAY CAMPAIGN',
         kind: 'campaign',
-        imageSrc: '/images/works/euro-future-tourist-gateway.webp',
+        imageSrc: '/graphic-design-portfolio/graphic-k/014.webp',
         offsetX: 0.1,
         offsetY: -1.35,
         width: 2.4,
@@ -171,7 +178,7 @@ export const CLIENT_CLUSTERS: ClientCluster[] = [
         id: 'shim-mba',
         label: 'ADMISSION OPEN 2026–27',
         kind: 'campaign',
-        imageSrc: '/images/works/shim-management-admission.webp',
+        imageSrc: '/graphic-design-portfolio/graphic-k/004.webp',
         offsetX: -1.4,
         offsetY: 0.7,
         width: 2.4,
@@ -181,7 +188,7 @@ export const CLIENT_CLUSTERS: ClientCluster[] = [
         id: 'shim-cricket',
         label: 'WOMEN CRICKETERS EDITORIAL',
         kind: 'typography',
-        imageSrc: '/images/works/shim-women-cricket-editorial.webp',
+        imageSrc: '/graphic-design-portfolio/graphic-k/010.webp',
         offsetX: 1.4,
         offsetY: 0.45,
         width: 2.4,
@@ -213,7 +220,7 @@ export const CLIENT_CLUSTERS: ClientCluster[] = [
         id: 'abc-upi',
         label: 'UPI DIGITAL PAYMENT EXPANSION',
         kind: 'campaign',
-        imageSrc: '/images/works/ab-capital-upi-uae.webp',
+        imageSrc: '/graphic-design-portfolio/graphic-k/008.webp',
         offsetX: 0,
         offsetY: 0,
         width: 2.4,
@@ -245,7 +252,7 @@ export const CLIENT_CLUSTERS: ClientCluster[] = [
         id: 'rmt-republic',
         label: 'REPUBLIC DAY DUBAI VISUAL',
         kind: 'identity',
-        imageSrc: '/images/works/rez-my-tour-republic-day.webp',
+        imageSrc: '/graphic-design-portfolio/graphic-k/011.webp',
         offsetX: 0,
         offsetY: 0,
         width: 2.4,
@@ -277,7 +284,7 @@ export const CLIENT_CLUSTERS: ClientCluster[] = [
         id: 'pio-5factors',
         label: '5 FACTORS ACP SHOWCASE',
         kind: 'identity',
-        imageSrc: '/images/works/pioneer-acp-5-factors.webp',
+        imageSrc: '/graphic-design-portfolio/graphic-k/012.webp',
         offsetX: 0,
         offsetY: 0,
         width: 2.4,

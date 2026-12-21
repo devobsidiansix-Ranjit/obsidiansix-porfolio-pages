@@ -14,6 +14,7 @@ import OrganicSimulator from './organic-simulator';
 import OrganicHelix, { type HelixProgress } from './organic-helix';
 import ViralSection, { VIRAL, type ViralApi } from './organic-viral';
 import { CLIENTS, HELIX_POSTS, POSTS, THREADS, formatCount, postAt, thumb } from './organic-data';
+import CaseStudies from '@/components/common/case-studies';
 
 gsap.registerPlugin(ScrollTrigger, Flip);
 
@@ -1524,7 +1525,9 @@ export default function SocialOrganicPage() {
         </div>
       </section>
 
-      {/* 11. CTA + FOOTER */}
+      <CaseStudies current="/social-media" />
+
+        {/* 11. CTA + FOOTER */}
       <section data-theme="navy" data-blob={BLOB.cta} className="so-cta relative flex min-h-[100svh] flex-col justify-between px-5 pb-8 pt-[18vh] sm:px-10">
         <div>
           <h2 className="font-semibold leading-[0.9] tracking-[-0.055em]">

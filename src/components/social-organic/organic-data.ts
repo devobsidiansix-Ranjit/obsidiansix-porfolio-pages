@@ -1,5 +1,5 @@
 // Sample content for the Social Media Organic page.
-// Artwork is real client work from /public/images/works; captions, handles and numbers are realistic test data.
+// Artwork is real client work from /public/graphic-design-portfolio; captions, handles and numbers are realistic test data.
 
 export type OrganicPost = {
   id: string;
@@ -20,7 +20,7 @@ export type OrganicPost = {
 export const POSTS: OrganicPost[] = [
   {
     id: 'sp-swizzels',
-    src: '/images/works/star-pacific-swizzels-ramadan.webp',
+    src: '/graphic-design-portfolio/graphic-k/005.webp',
     client: 'Star Pacific UK',
     handle: '@starpacificuk',
     caption: 'Ramadan Kareem from all of us 🌙 Swizzels favourites, now stocked for iftar tables across the UK.',
@@ -31,7 +31,7 @@ export const POSTS: OrganicPost[] = [
   },
   {
     id: 'ef-study',
-    src: '/images/works/euro-future-study-europe.webp',
+    src: '/graphic-design-portfolio/graphic-k/013.webp',
     client: 'Euro Future Consulting',
     handle: '@eurofuture.consulting',
     caption: 'Study in Europe without the guesswork. 5 countries, 120+ universities and one free counselling call.',
@@ -42,7 +42,7 @@ export const POSTS: OrganicPost[] = [
   },
   {
     id: 'shim-mba',
-    src: '/images/works/shim-management-admission.webp',
+    src: '/graphic-design-portfolio/graphic-k/004.webp',
     client: 'SHIM Institute',
     handle: '@shim.institute',
     caption: 'Admissions open for MBA 2026–27 🎓 Live projects, industry mentors and full placement support. Link in bio.',
@@ -53,7 +53,7 @@ export const POSTS: OrganicPost[] = [
   },
   {
     id: 'abc-upi',
-    src: '/images/works/ab-capital-upi-uae.webp',
+    src: '/graphic-design-portfolio/graphic-k/008.webp',
     client: 'AB Capital UAE',
     handle: '@abcapital.uae',
     caption: 'Pay in rupees, spend in dirhams. UPI now works across the UAE 🇦🇪🇮🇳 Save this before your next trip.',
@@ -64,7 +64,7 @@ export const POSTS: OrganicPost[] = [
   },
   {
     id: 'sp-maoam',
-    src: '/images/works/star-pacific-maoam-prizes.webp',
+    src: '/graphic-design-portfolio/graphic-k/006.webp',
     client: 'Star Pacific UK',
     handle: '@starpacificuk',
     caption: 'Maoam turns 25 🎉 Tag a friend for a chance to win a year of chews. Entries close Sunday.',
@@ -75,7 +75,7 @@ export const POSTS: OrganicPost[] = [
   },
   {
     id: 'rmt-republic',
-    src: '/images/works/rez-my-tour-republic-day.webp',
+    src: '/graphic-design-portfolio/graphic-k/011.webp',
     client: 'Rez My Tour',
     handle: '@rezmytour',
     caption: 'Celebrating Republic Day from Dubai 🇮🇳 Jai Hind to every Indian far from home.',
@@ -86,7 +86,7 @@ export const POSTS: OrganicPost[] = [
   },
   {
     id: 'pio-5factors',
-    src: '/images/works/pioneer-acp-5-factors.webp',
+    src: '/graphic-design-portfolio/graphic-k/012.webp',
     client: 'Pioneer Metal Panel',
     handle: '@pioneermetalpanel',
     caption: '5 things to check before you choose an ACP panel. Save this for your next site visit 🏗️',
@@ -97,7 +97,7 @@ export const POSTS: OrganicPost[] = [
   },
   {
     id: 'ef-findway',
-    src: '/images/works/euro-future-find-way-europe.webp',
+    src: '/graphic-design-portfolio/graphic-k/015.webp',
     client: 'Euro Future Consulting',
     handle: '@eurofuture.consulting',
     caption: 'Germany, France or Ireland? Our quick guide to picking the right intake. Bookmark it 📌',
@@ -108,7 +108,7 @@ export const POSTS: OrganicPost[] = [
   },
   {
     id: 'shim-cricket',
-    src: '/images/works/shim-women-cricket-editorial.webp',
+    src: '/graphic-design-portfolio/graphic-k/010.webp',
     client: 'SHIM Institute',
     handle: '@shim.institute',
     caption: 'Every boundary breaks one more barrier 🏏 Celebrating the women who changed the game.',
@@ -119,7 +119,7 @@ export const POSTS: OrganicPost[] = [
   },
   {
     id: 'sp-pepsi',
-    src: '/images/works/star-pacific-pepsi-tropical.webp',
+    src: '/graphic-design-portfolio/graphic-k/007.webp',
     client: 'Star Pacific UK',
     handle: '@starpacificuk',
     caption: 'Pepsi Max Tropical has landed 🍍 Zero sugar, full flavour. In stock now at your local cash & carry.',
@@ -130,7 +130,7 @@ export const POSTS: OrganicPost[] = [
   },
   {
     id: 'ef-gateway',
-    src: '/images/works/euro-future-tourist-gateway.webp',
+    src: '/graphic-design-portfolio/graphic-k/014.webp',
     client: 'Euro Future Consulting',
     handle: '@eurofuture.consulting',
     caption: 'Your Schengen tourist visa, handled end to end ✈️ Documents, appointment and follow-up.',
@@ -141,7 +141,7 @@ export const POSTS: OrganicPost[] = [
   },
   {
     id: 'sp-petcare',
-    src: '/images/works/star-pacific-pet-care.webp',
+    src: '/graphic-design-portfolio/graphic-k/009.webp',
     client: 'Star Pacific UK',
     handle: '@starpacificuk',
     caption: 'Everything your pets need, under one roof. Swipe through the new Pet Care Essentials range →',

@@ -12,6 +12,7 @@ import {
 import { createPortraitScene } from './scenes/portrait-scene';
 import { createRingScene } from './scenes/ring-scene';
 import './personal-branding.css';
+import CaseStudies from '@/components/common/case-studies';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -882,6 +883,8 @@ export default function PersonalBrandingPage() {
             })}
           </div>
         </section>
+
+        <CaseStudies current="/personal-branding" />
 
         {/* 8 — CTA + footer */}
         <section data-bg="#FD7B28" className="pb-cta relative flex min-h-[100svh] flex-col justify-between px-6 pb-8 pt-[18vh] text-[#19183A] md:px-10">

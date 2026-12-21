@@ -19,7 +19,10 @@ type WorksGallery3DProps = {
 const GAP = 4.6;
 const CARD_H = 2.4;
 const CARD_W = CARD_H * 0.75;
-const SCROLL_PER_CARD_VH = 78;
+const SCROLL_PER_CARD_VH = 40;
+// Dead zone at each end of the pinned track, capped to a fixed screen fraction so a long
+// gallery never makes you scroll several screens before the first poster moves
+const edgeMargin = (total: number) => Math.min(0.02, (0.1 * window.innerHeight) / total);
 
 const CARD_VERT = /* glsl */ `
 uniform float uVelocity;
@@ -134,6 +137,13 @@ type Card = {
   side: number;
   seed: number;
   hover: number;
+  hasTex: boolean;
+  previewSrc?: string;
+  autoplay: boolean;
+  video?: HTMLVideoElement;
+  videoTex?: THREE.VideoTexture;
+  posterTex?: THREE.Texture;
+  playing: boolean;
 };
 
 type Stage = {
@@ -175,6 +185,7 @@ export default function WorksGallery3D({ items, paused = false, onSelect }: Work
   const cardsRef = useRef<Card[]>([]);
   const texCacheRef = useRef(new Map<string, THREE.Texture>());
   const loadedRef = useRef(new Set<string>());
+  const texApiRef = useRef<{ load: (c: Card) => void; release: (c: Card) => void; play: (c: Card) => void; stop: (c: Card) => void } | null>(null);
   const itemsRef = useRef(items);
   const pausedRef = useRef(paused);
   const onSelectRef = useRef(onSelect);
@@ -342,20 +353,22 @@ export default function WorksGallery3D({ items, paused = false, onSelect }: Work
       const target = clamp(-rect.top / total, 0, 1);
       if (smooth < 0) smooth = target;
       smooth += (target - smooth) * damp(dt, 6.5);
-      const eased = clamp((smooth - 0.02) / 0.96, 0, 1);
+      const mg = edgeMargin(total);
+      const eased = clamp((smooth - mg) / (1 - 2 * mg), 0, 1);
       const pos = eased * span;
 
       // Entry / exit phases outside the pinned range, so the gallery flows in and out of
       // the surrounding content instead of starting and stopping at a hard edge
       const vh = window.innerHeight;
-      const enterT = clamp(1 - rect.top / vh, 0, 1);
+      // Finish the entrance once the gallery is ~40% up the screen, so it is ready by the time it pins
+      const enterT = clamp((1 - rect.top / vh) / 0.6, 0, 1);
       const exitT = clamp((vh - rect.bottom) / vh, 0, 1);
-      enterS += (enterT - enterS) * damp(dt, 6.5);
+      enterS += (enterT - enterS) * damp(dt, 10);
       exitS += (exitT - exitS) * damp(dt, 6.5);
       const enterE = enterS * enterS * (3 - 2 * enterS);
       const exitE = exitS * exitS * (3 - 2 * exitS);
       // Camera starts pulled back in the fog and ends flying past the last poster
-      const camPos = pos - (1 - enterE) * 1.7 + exitE * 2.2;
+      const camPos = pos - (1 - enterE) * 1.0 + exitE * 2.2;
       const hudAlpha = clamp((enterE - 0.7) / 0.3, 0, 1) * (1 - clamp(exitE * 2.2, 0, 1));
       if (overlayRef.current) overlayRef.current.style.opacity = String(hudAlpha);
       if (backdropRef.current) backdropRef.current.style.opacity = String(enterE * (1 - exitE));
@@ -434,9 +447,20 @@ export default function WorksGallery3D({ items, paused = false, onSelect }: Work
         u.uFocus.value = focus;
         u.uVelocity.value = vel;
         u.uTime.value = time;
+        // Stream textures: only cards near the camera hold GPU memory
+        if (t > -9 && t < 3) {
+          if (!c.hasTex) texApiRef.current?.load(c);
+        } else if (c.hasTex && (t < -13 || t > 5)) {
+          texApiRef.current?.release(c);
+        }
         const loaded = loadedRef.current.has(c.src) ? 1 : 0;
         u.uLoaded.value += (loaded - u.uLoaded.value) * damp(dt, 4);
 
+        if (c.previewSrc) {
+          const wantPlay = c.hasTex && (hovered === i || (c.autoplay && focus > 0.5));
+          if (wantPlay) texApiRef.current?.play(c);
+          else texApiRef.current?.stop(c);
+        }
         const hoverTarget = hovered === i ? 1 : 0;
         c.hover += (hoverTarget - c.hover) * damp(dt, 6);
         u.uHover.value = c.hover;
@@ -493,21 +517,80 @@ export default function WorksGallery3D({ items, paused = false, onSelect }: Work
     const loader = new THREE.TextureLoader();
     const maxAniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
 
-    const getTexture = (src: string) => {
-      const cached = texCacheRef.current.get(src);
-      if (cached) return cached;
-      const tex = loader.load(src, () => loadedRef.current.add(src));
-      tex.minFilter = THREE.LinearMipmapLinearFilter;
-      tex.magFilter = THREE.LinearFilter;
-      tex.anisotropy = maxAniso;
-      texCacheRef.current.set(src, tex);
-      return tex;
+    const placeholder = new THREE.DataTexture(new Uint8Array([20, 20, 20, 255]), 1, 1);
+    placeholder.needsUpdate = true;
+    texApiRef.current = {
+      load: (c) => {
+        c.hasTex = true;
+        const cached = texCacheRef.current.get(c.src);
+        if (cached) {
+          c.uniforms.uTex.value = cached;
+          return;
+        }
+        const tex = loader.load(c.src, () => {
+          loadedRef.current.add(c.src);
+        });
+        tex.minFilter = THREE.LinearMipmapLinearFilter;
+        tex.magFilter = THREE.LinearFilter;
+        tex.anisotropy = maxAniso;
+        texCacheRef.current.set(c.src, tex);
+        c.uniforms.uTex.value = tex;
+      },
+      play: (c) => {
+        if (!c.previewSrc || c.playing) return;
+        if (!c.video) {
+          const v = document.createElement('video');
+          v.src = c.previewSrc;
+          v.muted = true;
+          v.loop = true;
+          v.playsInline = true;
+          v.crossOrigin = 'anonymous';
+          c.video = v;
+          const vt = new THREE.VideoTexture(v);
+          vt.colorSpace = THREE.SRGBColorSpace;
+          c.videoTex = vt;
+        }
+        c.playing = true;
+        c.posterTex = c.uniforms.uTex.value;
+        c.video.play().then(() => {
+          if (c.playing && c.videoTex) c.uniforms.uTex.value = c.videoTex;
+        }).catch(() => {
+          c.playing = false;
+        });
+      },
+      stop: (c) => {
+        if (!c.playing) return;
+        c.playing = false;
+        c.video?.pause();
+        if (c.posterTex) c.uniforms.uTex.value = c.posterTex;
+      },
+      release: (c) => {
+        if (c.video) {
+          c.video.pause();
+          c.video.removeAttribute('src');
+          c.video.load();
+          c.videoTex?.dispose();
+          c.video = undefined;
+          c.videoTex = undefined;
+          c.playing = false;
+        }
+        c.hasTex = false;
+        c.uniforms.uTex.value = placeholder;
+        const tex = texCacheRef.current.get(c.src);
+        if (tex) {
+          tex.dispose();
+          texCacheRef.current.delete(c.src);
+        }
+        loadedRef.current.delete(c.src);
+        c.uniforms.uLoaded.value = 0;
+      },
     };
 
     const cards: Card[] = items.map(({ cluster, artwork }, i) => {
+      const previewSrc = artwork.previewSrc;
       const src = artwork.imageSrc ?? createArtworkDataUrl(cluster, artwork);
       const uniforms: CardUniforms = {
-        uTex: { value: getTexture(src) },
+        uTex: { value: placeholder },
         uVelocity: { value: 0 },
         uTime: { value: 0 },
         uHover: { value: 0 },
@@ -515,7 +598,7 @@ export default function WorksGallery3D({ items, paused = false, onSelect }: Work
         uReveal: { value: 0 },
         uFocus: { value: 0 },
         uAlpha: { value: 0 },
-        uLoaded: { value: loadedRef.current.has(src) ? 1 : 0 },
+        uLoaded: { value: 0 },
         uTint: { value: new THREE.Color(cluster.palette[0]) },
       };
       const material = new THREE.ShaderMaterial({
@@ -529,7 +612,7 @@ export default function WorksGallery3D({ items, paused = false, onSelect }: Work
       const mesh = new THREE.Mesh(geometry, material);
       mesh.position.z = -i * GAP;
       group.add(mesh);
-      return { mesh, uniforms, src, side: i % 2 === 0 ? -1 : 1, seed: i * 1.7, hover: 0 };
+      return { mesh, uniforms, src, side: i % 2 === 0 ? -1 : 1, seed: i * 1.7, hover: 0, hasTex: false, previewSrc, autoplay: artwork.mediaType === 'gif', playing: false };
     });
     cardsRef.current = cards;
 
@@ -538,6 +621,10 @@ export default function WorksGallery3D({ items, paused = false, onSelect }: Work
         group.remove(c.mesh);
         c.mesh.material.dispose();
       });
+      texCacheRef.current.forEach((t) => t.dispose());
+      texCacheRef.current.clear();
+      loadedRef.current.clear();
+      placeholder.dispose();
     };
   }, [items]);
 
@@ -553,7 +640,8 @@ export default function WorksGallery3D({ items, paused = false, onSelect }: Work
     const span = Math.max(1, count - 1);
     const total = track.offsetHeight - window.innerHeight;
     const top = track.getBoundingClientRect().top + window.scrollY;
-    const y = top + (0.02 + (i / span) * 0.96) * total;
+    const mg = edgeMargin(Math.max(1, total));
+    const y = top + (mg + (i / span) * (1 - 2 * mg)) * total;
     const lenis = (window as Window & { __lenis?: { scrollTo: (y: number, o?: object) => void } }).__lenis;
     if (lenis) lenis.scrollTo(y, { duration: 1.6 });
     else window.scrollTo({ top: y, behavior: 'smooth' });

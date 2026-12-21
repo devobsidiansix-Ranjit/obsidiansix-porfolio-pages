@@ -13,6 +13,7 @@ import { SPECS, creativeURL } from './scenes/ad-art';
 import { createTunnelScene } from './scenes/tunnel-scene';
 import { createFunnelScene } from './scenes/funnel-scene';
 import { createAudienceScene } from './scenes/audience-scene';
+import CaseStudies from '@/components/common/case-studies';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -929,6 +930,8 @@ export default function MetaAdsPage() {
             ))}
           </ul>
         </section>
+
+        <CaseStudies current="/meta-ads" />
 
         {/* 9 — CTA + footer */}
         <section data-bg="#2F6BFF" className="ma-cta relative min-h-[100svh] overflow-hidden text-[#19183A]">
