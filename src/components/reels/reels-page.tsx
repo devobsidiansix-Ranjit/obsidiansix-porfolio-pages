@@ -7,7 +7,6 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { REEL_PROJECTS, type ReelProject } from '@/lib/reels-projects';
 import ReelsSpiralCanvas, { createReelPosterDataUrl } from '@/components/reels/reels-spiral-canvas';
 import FullscreenVideoPlayer from '@/components/common/fullscreen-video-player';
-import CaseStudies from '@/components/common/case-studies';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -1276,8 +1275,6 @@ export default function ReelsPage() {
           </div>
         </>
       )}
-
-      {!selectedReel && <CaseStudies current="/reels" />}
 
       {/* Bottom-left: Exact pacomepertant.com .showreel-thumbnail with CSS offset-path per-char marquee */}
       {!selectedReel && !activeFullscreenVideo && (
