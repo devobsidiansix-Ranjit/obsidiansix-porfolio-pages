@@ -365,3 +365,96 @@ body::-webkit-scrollbar {
     animation: none;
   }
 }
+
+/* ───── Graphic Design: category showcases ───── */
+.gd-grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0.09;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.45 0 0 0 0 0.4 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.gd-card-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.gd-card-face img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.gd-card-face::before {
+  /* moving sheen from the studio light, driven by --gx / --gy */
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(
+    120% 90% at var(--gx, 30%) var(--gy, 20%),
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(255, 255, 255, 0.04) 38%,
+    rgba(0, 0, 0, 0.1) 100%
+  );
+}
+.gd-no-scrollbar {
+  scrollbar-width: none;
+}
+.gd-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.gd-bubble-in {
+  animation: gd-bubble-in 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+  transform-origin: bottom left;
+}
+@keyframes gd-bubble-in {
+  from { opacity: 0; transform: translateY(14px) scale(0.92); }
+  to { opacity: 1; transform: none; }
+}
+.gd-typing-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.6);
+  animation: gd-typing 1s ease-in-out infinite;
+}
+@keyframes gd-typing {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.45; }
+  30% { transform: translateY(-4px); opacity: 1; }
+}
+/* like / save feedback on the sponsored posts */
+.gd-heart-pop { animation: gd-heart-pop 0.45s cubic-bezier(0.2, 1.6, 0.4, 1); }
+@keyframes gd-heart-pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.35); }
+  100% { transform: scale(1); }
+}
+.gd-heart-burst { animation: gd-heart-burst 0.9s cubic-bezier(0.2, 1.2, 0.4, 1) forwards; }
+@keyframes gd-heart-burst {
+  0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+  25% { transform: translate(-50%, -50%) scale(1.15); opacity: 1; }
+  45% { transform: translate(-50%, -50%) scale(0.95); opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(1.05); opacity: 0; }
+}
+
+/* HUD label swapping to the next ad */
+.gd-swap-in { animation: gd-swap-in 0.55s cubic-bezier(0.2, 0.8, 0.2, 1); }
+@keyframes gd-swap-in {
+  from { opacity: 0; transform: translateY(0.45em); filter: blur(4px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gd-bubble-in, .gd-typing-dot, .gd-heart-pop, .gd-swap-in { animation: none; }
+  .gd-heart-burst { display: none; }
+}
