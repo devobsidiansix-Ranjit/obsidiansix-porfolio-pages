@@ -30,7 +30,7 @@ const STUDIES: Study[] = [
     title: 'Graphic Design',
     kind: 'Posters · Ads · Carousels',
     blurb: 'Posters, carousels and ad creatives, category by category.',
-    accent: '#FD7B28',
+    accent: '#E7F5FD',
     visual: (
       <div className={V}>
         <span className="cs-poster cs-poster-a" />
@@ -44,7 +44,7 @@ const STUDIES: Study[] = [
     title: 'Website Development',
     kind: 'Next.js · WebGL · Motion',
     blurb: 'Fast, accessible sites built in Next.js and brought to life with WebGL.',
-    accent: '#4C8DFF',
+    accent: '#A39CB8',
     visual: (
       <div className={V}>
         <div className="cs-browser">
@@ -66,7 +66,7 @@ const STUDIES: Study[] = [
     title: 'Social Media',
     kind: 'Organic · Content · Community',
     blurb: 'Organic content systems that grow reach, saves and followers.',
-    accent: '#FF5C8A',
+    accent: '#FFFFFF',
     visual: (
       <div className={V}>
         <span className="cs-ripple cs-ripple-1" />
@@ -83,7 +83,7 @@ const STUDIES: Study[] = [
     title: 'Reels',
     kind: 'Short-form · Video',
     blurb: 'Short-form video work, scrolled through a spiral gallery.',
-    accent: '#7CFFB2',
+    accent: '#E7F5FD',
     visual: (
       <div className={V}>
         <div className="cs-phone">
@@ -98,7 +98,7 @@ const STUDIES: Study[] = [
     title: 'Branding',
     kind: 'Identity · Systems',
     blurb: 'Logos, colour, type and guidelines that hold together everywhere.',
-    accent: '#F6EFE2',
+    accent: '#A39CB8',
     visual: (
       <div className={V}>
         <span className="cs-mark" />
@@ -111,7 +111,7 @@ const STUDIES: Study[] = [
     title: 'Meta Ads',
     kind: 'Facebook · Instagram',
     blurb: 'Ads that stop the scroll, tested and reported every week.',
-    accent: '#5B9BFF',
+    accent: '#FFFFFF',
     visual: (
       <div className={V}>
         <span className="cs-orb cs-orb-a" />
@@ -124,7 +124,7 @@ const STUDIES: Study[] = [
     title: 'Google Ads',
     kind: 'Search · Shopping · PMax',
     blurb: 'Campaigns built around buying intent and tracked end to end.',
-    accent: '#FFD23F',
+    accent: '#E7F5FD',
     visual: (
       <div className={V}>
         <div className="cs-bars">
@@ -142,7 +142,7 @@ const STUDIES: Study[] = [
     title: 'Personal Branding',
     kind: 'Founders · Creators',
     blurb: 'Positioning, content and shoot days that build a trusted reputation.',
-    accent: '#C79BFF',
+    accent: '#A39CB8',
     visual: (
       <div className={V}>
         <span className="cs-orbit cs-orbit-1"><i /></span>
@@ -248,7 +248,7 @@ export default function CaseStudies({ current }: { current: CaseStudyRoute }) {
       ref={rootRef}
       id="case-studies"
       aria-label="Case studies"
-      className={`cs-root relative isolate overflow-hidden bg-[#19183A] px-5 py-24 text-[#F6EFE2] sm:px-10 sm:py-32 ${shown ? 'is-in' : ''}`}
+      className={`cs-root relative isolate overflow-hidden bg-[#19183A] px-5 py-24 text-[#FFFFFF] sm:px-10 sm:py-32 ${shown ? 'is-in' : ''}`}
     >
       <style>{CSS}</style>
       <div aria-hidden="true" className="cs-grid pointer-events-none absolute inset-0 -z-10" />
@@ -256,15 +256,15 @@ export default function CaseStudies({ current }: { current: CaseStudyRoute }) {
       <div className="mx-auto w-full max-w-[1500px]">
         <div className="mb-12 flex flex-col justify-between gap-8 sm:mb-16 lg:flex-row lg:items-end">
           <div>
-            <p className="cs-head-fade font-mono text-[11px] uppercase tracking-[0.2em] text-[#FD7B28]">(Explore more)</p>
+            <p className="cs-head-fade font-mono text-[11px] uppercase tracking-[0.2em] text-[#0070B8]">(Explore more)</p>
             <h2 className="mt-4 overflow-hidden font-display text-[14vw] font-black uppercase leading-[0.86] tracking-[-0.045em] sm:text-[9vw] lg:text-[7.2vw]">
               <span className="cs-head-line block">Case</span>
-              <span className="cs-head-line block font-serif font-normal normal-case italic text-[#FD7B28]" style={{ '--d': '0.1s' } as CSSProperties}>
+              <span className="cs-head-line block font-serif font-normal normal-case italic text-[#0070B8]" style={{ '--d': '0.1s' } as CSSProperties}>
                 studies
               </span>
             </h2>
           </div>
-          <p className="cs-head-fade max-w-sm text-base leading-snug text-[#F6EFE2]/70" style={{ '--d': '0.25s' } as CSSProperties}>
+          <p className="cs-head-fade max-w-sm text-base leading-snug text-[#FFFFFF]/70" style={{ '--d': '0.25s' } as CSSProperties}>
             Every discipline we work in, each with its own page. Pick one and step inside.
           </p>
         </div>
@@ -277,16 +277,16 @@ export default function CaseStudies({ current }: { current: CaseStudyRoute }) {
             href="mailto:info@obsidiansix.com"
             data-cursor="Hello"
             className={`cs-card cs-cta group relative block ${shown ? 'is-in' : ''}`}
-            style={{ '--accent': '#FD7B28', '--i': list.length } as CSSProperties}
+            style={{ '--accent': '#0070B8', '--i': list.length } as CSSProperties}
           >
-            <div className="cs-card-inner relative flex h-full min-h-[18rem] flex-col justify-between overflow-hidden rounded-[22px] bg-[#FD7B28] p-5 text-[#19183A] sm:p-6">
+            <div className="cs-card-inner relative flex h-full min-h-[18rem] flex-col justify-between overflow-hidden rounded-[22px] bg-brand-grad p-5 text-white sm:p-6">
               <span className="font-mono text-[10px] uppercase tracking-[0.18em]">(Next up)</span>
               <h3 className="font-display text-[2.2rem] font-black uppercase leading-[0.9] tracking-[-0.035em]">
                 Your project
                 <br />
                 <span className="font-serif font-normal normal-case italic">could be next</span>
               </h3>
-              <span className="cs-cta-pill inline-flex w-fit items-center gap-2 rounded-full bg-[#19183A] px-4 py-2 text-xs font-semibold text-[#F6EFE2]">
+              <span className="cs-cta-pill inline-flex w-fit items-center gap-2 rounded-full bg-brand-dark px-4 py-2 text-xs font-semibold text-[#FFFFFF]">
                 Start a project <span className="cs-arrow-glyph">→</span>
               </span>
             </div>
@@ -298,7 +298,7 @@ export default function CaseStudies({ current }: { current: CaseStudyRoute }) {
 }
 
 const CSS = `
-.cs-grid{background-image:linear-gradient(rgba(246,239,226,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(246,239,226,.04) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 40%,#000 30%,transparent 100%);mask-image:radial-gradient(ellipse 80% 70% at 50% 40%,#000 30%,transparent 100%)}
+.cs-grid{background-image:linear-gradient(rgba(255, 255, 255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255, 255, 255,.04) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 40%,#000 30%,transparent 100%);mask-image:radial-gradient(ellipse 80% 70% at 50% 40%,#000 30%,transparent 100%)}
 .cs-head-line{transform:translateY(110%);transition:transform 1s cubic-bezier(.2,.8,.2,1) var(--d,0s)}
 .cs-root.is-in .cs-head-line{transform:none}
 .cs-head-fade{opacity:0;transform:translateY(14px);transition:opacity .8s ease var(--d,0s),transform .8s ease var(--d,0s)}
@@ -316,13 +316,13 @@ const CSS = `
 .cs-card:hover .cs-title{color:#19183A}
 .cs-card:hover .cs-fg-dim{color:rgba(25,24,58,.75)}
 .cs-card:hover .cs-arrow{border-color:#19183A;color:#19183A}
-.cs-fg-dim{color:rgba(246,239,226,.6)}
+.cs-fg-dim{color:rgba(255, 255, 255,.6)}
 .cs-arrow-glyph{display:inline-block;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
 .cs-card:hover .cs-arrow-glyph{transform:translate(3px,-3px)}
 .cs-cta:hover .cs-arrow-glyph{transform:translateX(4px)}
 .cs-cta .cs-card-inner{transition:transform .35s ease,background-color .35s ease}
-.cs-cta:hover .cs-card-inner{background:#F6EFE2}
-.cs-cta:hover .cs-cta-pill{background:#FD7B28;color:#19183A}
+.cs-cta:hover .cs-card-inner{background:#FFFFFF;color:#19183A}
+.cs-cta:hover .cs-cta-pill{background:#0070B8;color:#FFFFFF}
 .cs-visual{color:var(--accent);transition:color .45s ease}
 .cs-card:hover .cs-visual{color:#19183A}
 

@@ -709,10 +709,10 @@ export default function ReelsPage() {
   return (
     <main
       ref={mainRef}
-      className="relative flex min-h-screen w-full flex-col overflow-x-clip bg-[#0a0a0a] text-[#fafafa]"
+      className="relative flex min-h-screen w-full flex-col overflow-x-clip bg-[#000000] text-[#fafafa]"
       style={{
         fontFamily:
-          "'Indivisible Variable', 'Indivisible', 'Plus Jakarta Sans', 'Helvetica Neue', Arial, sans-serif",
+          "'Indivisible Variable', 'Indivisible', 'Poppins', 'Helvetica Neue', Arial, sans-serif",
         letterSpacing: '-0.04em',
       }}
     >
@@ -733,7 +733,7 @@ export default function ReelsPage() {
       {!entered && (
         <div
           ref={loaderRef}
-          className={`loader fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#0a0a0a] px-[20px] text-center text-[#fafafa] transition-transform duration-500 ${loaderLeaving ? 'translate-y-full' : 'translate-y-0'
+          className={`loader fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#000000] px-[20px] text-center text-[#fafafa] transition-transform duration-500 ${loaderLeaving ? 'translate-y-full' : 'translate-y-0'
             }`}
           style={{ transitionTimingFunction: 'cubic-bezier(0.455, 0.03, 0.515, 0.955)' }}
         >
@@ -749,7 +749,7 @@ export default function ReelsPage() {
             <div className="loader-box absolute h-[68px] w-[124px] overflow-hidden rounded-[14px] bg-[#0d1042] opacity-0 shadow-2xl">
               <div className="absolute -left-2 -top-2 h-12 w-12 rounded-full bg-[#06092e]" />
               <div className="absolute right-0 top-0 h-full w-[58%] bg-[#2234ff]" />
-              <div className="absolute right-6 top-0 h-5 w-8 rounded-b-full bg-[#21ffc0]" />
+              <div className="absolute right-6 top-0 h-5 w-8 rounded-b-full bg-brand-grad" />
               <div
                 className="absolute bottom-0 right-0 h-10 w-14 bg-[#ff4b2b]"
                 style={{ clipPath: 'polygon(100% 0, 0 100%, 100% 100%)' }}
@@ -758,10 +758,10 @@ export default function ReelsPage() {
 
             {/* Stage 2: Glowing 3D green-teal smiley sphere (starts hidden with opacity-0) */}
             <div
-              className="loader-smiley absolute grid h-[80px] w-[80px] place-items-center rounded-full opacity-0 shadow-[0_0_32px_rgba(33,255,192,0.3)]"
+              className="loader-smiley absolute grid h-[80px] w-[80px] place-items-center rounded-full opacity-0 shadow-[0_0_32px_rgba(0, 112, 184,0.3)]"
               style={{
                 background:
-                  'radial-gradient(circle at 35% 28%, #d9f99d 0%, #21ffc0 34%, #065f46 72%, #050505 100%)',
+                  'radial-gradient(circle at 35% 28%, #e7f5fd 0%, #0070b8 34%, #052d69 72%, #050505 100%)',
               }}
             >
               <svg viewBox="0 0 32 32" className="h-12 w-12 text-[#052e2b]" fill="none">
@@ -800,7 +800,7 @@ export default function ReelsPage() {
           <button
             type="button"
             onClick={() => enterExperience(true)}
-            className={`group inline-flex items-center whitespace-nowrap rounded-[50px] bg-[#fafafa] px-[18px] py-[14px] text-[18px] font-medium leading-none text-[#0a0a0a] transition-all duration-300 hover:scale-[1.04] ${loaderStage === 2 && !loaderLeaving
+            className={`group inline-flex items-center whitespace-nowrap rounded-[50px] bg-[#fafafa] px-[18px] py-[14px] text-[18px] font-medium leading-none text-[#1b1b1b] transition-all duration-300 hover:scale-[1.04] ${loaderStage === 2 && !loaderLeaving
               ? 'pointer-events-auto opacity-100'
               : 'pointer-events-none opacity-0'
               }`}
@@ -818,7 +818,7 @@ export default function ReelsPage() {
             </span>
             <span
               aria-hidden="true"
-              className="ml-[8px] inline-block h-[6px] w-[6px] rounded-full bg-[#0a0a0a]"
+              className="ml-[8px] inline-block h-[6px] w-[6px] rounded-full bg-[#000000]"
             />
           </button>
 
@@ -856,7 +856,7 @@ export default function ReelsPage() {
             className="pointer-events-auto relative grid h-11 w-11 place-items-center rounded-full shadow-[0_0_24px_rgba(45,212,191,0.35)] transition-transform hover:scale-105"
             style={{
               background:
-                'radial-gradient(circle at 32% 28%, #d9f99d 0%, #34d399 35%, #065f46 72%, #022c22 100%)',
+                'radial-gradient(circle at 32% 28%, #e7f5fd 0%, #34d399 35%, #052d69 72%, #022c22 100%)',
             }}
           >
             <svg viewBox="0 0 32 32" className="h-7 w-7 text-[#042f2e]" fill="none">
@@ -905,10 +905,10 @@ export default function ReelsPage() {
               setMenuOpen((prev) => !prev);
             }}
             aria-expanded={menuOpen}
-            className="pointer-events-auto flex items-center gap-2 rounded-full bg-[#f4eee4] px-5 py-2.5 text-xs font-medium text-[#0b0b0c] shadow-lg transition-transform hover:scale-[1.03]"
+            className="pointer-events-auto flex items-center gap-2 rounded-full bg-[#f5f5f5] px-5 py-2.5 text-xs font-medium text-[#1b1b1b] shadow-lg transition-transform hover:scale-[1.03]"
           >
             <span>menu</span>
-            <span className="h-1 w-1 rounded-full bg-[#0b0b0c]" aria-hidden="true" />
+            <span className="h-1 w-1 rounded-full bg-[#000000]" aria-hidden="true" />
           </button>
         </header>
       )}
@@ -937,17 +937,17 @@ export default function ReelsPage() {
             <div className="pointer-events-none fixed bottom-[60px] left-0 right-0 z-20 hidden items-center justify-center px-4 md:flex">
               <div
                 key={hoveredSpiralReel.id}
-                className="project-fade-enter flex max-w-[calc(100vw-40px)] items-center justify-between gap-[20px] rounded-[14px] bg-[#fafafa] p-[6px_16px_6px_6px] text-[#0a0a0a] shadow-2xl"
+                className="project-fade-enter flex max-w-[calc(100vw-40px)] items-center justify-between gap-[20px] rounded-[14px] bg-[#fafafa] p-[6px_16px_6px_6px] text-[#1b1b1b] shadow-2xl"
               >
                 <div className="flex items-center gap-[12px] overflow-hidden">
                   {posters[hoveredSpiralReel.id] && (
                     <img
                       src={posters[hoveredSpiralReel.id]}
                       alt={hoveredSpiralReel.title}
-                      className="h-[48px] w-[48px] shrink-0 rounded-[9px] bg-[#0a0a0a] object-cover object-center"
+                      className="h-[48px] w-[48px] shrink-0 rounded-[9px] bg-[#000000] object-cover object-center"
                     />
                   )}
-                  <h4 className="m-0 truncate text-[18px] font-medium capitalize tracking-[-0.04em] text-[#0a0a0a]">
+                  <h4 className="m-0 truncate text-[18px] font-medium capitalize tracking-[-0.04em] text-[#1b1b1b]">
                     {hoveredSpiralReel.title.toLowerCase()}
                   </h4>
                 </div>
@@ -1031,7 +1031,7 @@ export default function ReelsPage() {
                   key={item.cursorId}
                   src={posters[item.id]}
                   alt={item.title}
-                  className="list-cursor-image absolute left-0 top-0 h-full w-full origin-center rounded-[12px] bg-[#0a0a0a] object-cover object-center shadow-2xl"
+                  className="list-cursor-image absolute left-0 top-0 h-full w-full origin-center rounded-[12px] bg-[#000000] object-cover object-center shadow-2xl"
                 />
               ) : null
             )}
@@ -1046,14 +1046,14 @@ export default function ReelsPage() {
           <div
             id="project-infos"
             ref={projectInfosRef}
-            className="wrapper relative z-20 m-[20px] flex w-[calc(100%-40px)] flex-col items-start overflow-hidden rounded-[16px] bg-[#fafafa] text-[#0a0a0a] sm:m-[30px] sm:w-[calc(100%-60px)]"
+            className="wrapper relative z-20 m-[20px] flex w-[calc(100%-40px)] flex-col items-start overflow-hidden rounded-[16px] bg-[#fafafa] text-[#1b1b1b] sm:m-[30px] sm:w-[calc(100%-60px)]"
           >
-            {/* Top-right circular .close X button (48px, #0a0a0a, SVG rotates 90deg on hover) */}
+            {/* Top-right circular .close X button (48px, #000000, SVG rotates 90deg on hover) */}
             <button
               type="button"
               onClick={closeProjectInfos}
               aria-label="Close the panel"
-              className="close group absolute right-[10px] top-[10px] z-50 flex h-[48px] w-[48px] items-center justify-center rounded-full bg-[#0a0a0a] text-[#fafafa]"
+              className="close group absolute right-[10px] top-[10px] z-50 flex h-[48px] w-[48px] items-center justify-center rounded-full bg-[#000000] text-[#fafafa]"
             >
               <svg
                 width="10"
@@ -1069,7 +1069,7 @@ export default function ReelsPage() {
               </svg>
             </button>
 
-            {/* .preview-wrapper with smooth lerped #21ffc0 "play !" cursor tag -> opens FullscreenVideoPlayer */}
+            {/* .preview-wrapper with smooth lerped #0070b8 "play !" cursor tag -> opens FullscreenVideoPlayer */}
             <div
               onMouseMove={(e) => {
                 const rect = e.currentTarget.getBoundingClientRect();
@@ -1112,7 +1112,7 @@ export default function ReelsPage() {
                   }`}
               />
 
-              {/* Floating #21ffc0 "play !" cursor tag */}
+              {/* Floating #0070b8 "play !" cursor tag */}
               <div
                 ref={playTagElRef}
                 aria-hidden="true"
@@ -1120,7 +1120,7 @@ export default function ReelsPage() {
                 style={{ willChange: 'transform' }}
               >
                 <div
-                  className={`cursor-tag whitespace-nowrap rounded-[50px] bg-[#21ffc0] px-[16px] py-[8px] text-[24px] font-medium leading-none text-[#0a0a0a] shadow-xl transition-[transform,opacity] duration-300 ${playTagVisible ? 'scale-100 opacity-100' : 'scale-0 opacity-0'
+                  className={`cursor-tag whitespace-nowrap rounded-[50px] bg-brand-grad px-[16px] py-[8px] text-[24px] font-medium leading-none text-white shadow-xl transition-[transform,opacity] duration-300 ${playTagVisible ? 'scale-100 opacity-100' : 'scale-0 opacity-0'
                     }`}
                   style={{ transitionTimingFunction: 'cubic-bezier(0.34, 1.56, 0.64, 1)' }}
                 >
@@ -1132,7 +1132,7 @@ export default function ReelsPage() {
             {/* .infos: Two-column Title + Description & "see the case" pill */}
             <div className="infos flex w-full flex-col items-start gap-[30px] px-[20px] py-[40px] sm:gap-[16px] sm:px-[8.33%] sm:py-[60px] lg:flex-row">
               <div className="w-full lg:w-[44%]">
-                <h2 className="text-[40px] font-medium leading-[1.02] tracking-[-0.04em] text-[#0a0a0a] sm:text-[56px]">
+                <h2 className="text-[40px] font-medium leading-[1.02] tracking-[-0.04em] text-[#1b1b1b] sm:text-[56px]">
                   {selectedReel.title.split(' ').map((word, idx) => (
                     <span key={`${word}-${idx}`} className="line block overflow-hidden">
                       <span className="line-inner block">{word}</span>
@@ -1142,11 +1142,11 @@ export default function ReelsPage() {
               </div>
 
               <div className="right flex flex-1 flex-col items-start gap-[40px] pt-[8px]">
-                <p className="max-w-[440px] text-[16px] font-medium leading-[1.3] tracking-[-0.04em] text-[#0a0a0a] sm:text-[18px]">
+                <p className="max-w-[440px] text-[16px] font-medium leading-[1.3] tracking-[-0.04em] text-[#1b1b1b] sm:text-[18px]">
                   <span className="line block overflow-hidden">
                     <span className="line-inner block">{selectedReel.brief}</span>
                   </span>
-                  <span className="line mt-3 block overflow-hidden text-[14px] text-[#0a0a0a]/60">
+                  <span className="line mt-3 block overflow-hidden text-[14px] text-[#1b1b1b]/60">
                     <span className="line-inner block">
                       {selectedReel.client} · {selectedReel.format} · {selectedReel.year} ·{' '}
                       {selectedReel.bpm} BPM
@@ -1165,7 +1165,7 @@ export default function ReelsPage() {
                       poster: posters[selectedReel.id],
                     });
                   }}
-                  className="button dark group inline-flex w-fit items-center whitespace-nowrap rounded-[50px] bg-[#0a0a0a] px-[16px] py-[14px] text-[18px] font-medium leading-none text-[#fafafa] transition-transform hover:scale-[1.03]"
+                  className="button dark group inline-flex w-fit items-center whitespace-nowrap rounded-[50px] bg-[#000000] px-[16px] py-[14px] text-[18px] font-medium leading-none text-[#fafafa] transition-transform hover:scale-[1.03]"
                 >
                   <span className="inline-flex items-center">
                     {'see the case'.split('').map((ch, idx) => (
@@ -1191,7 +1191,7 @@ export default function ReelsPage() {
               {[0, 1, 2].map((frameIdx) => (
                 <div
                   key={`${selectedReel.id}-frame-${frameIdx}`}
-                  className={`styleframe relative flex w-full overflow-hidden rounded-[14px] bg-[#0a0a0a] lg:w-[46%] ${frameIdx % 2 === 1 ? 'lg:self-end' : ''
+                  className={`styleframe relative flex w-full overflow-hidden rounded-[14px] bg-[#000000] lg:w-[46%] ${frameIdx % 2 === 1 ? 'lg:self-end' : ''
                     }`}
                 >
                   <img
@@ -1238,9 +1238,9 @@ export default function ReelsPage() {
                 className="next-project-img aspect-[16/9] w-full rounded-[12px] object-cover object-center shadow-2xl"
               />
 
-              {/* Tilted #21ffc0 green "keep scrolling !" tag */}
+              {/* Tilted #0070b8 green "keep scrolling !" tag */}
               <div
-                className="next-tag next-tag-top tag green top-right pointer-events-none absolute -right-[60px] -top-[20px] hidden rounded-[50px] bg-[#21ffc0] px-[16px] py-[8px] text-[24px] font-medium leading-none text-[#0a0a0a] shadow-lg sm:block"
+                className="next-tag next-tag-top tag green top-right pointer-events-none absolute -right-[60px] -top-[20px] hidden rounded-[50px] bg-brand-grad px-[16px] py-[8px] text-[24px] font-medium leading-none text-white shadow-lg sm:block"
                 style={{ transform: 'rotate(-8deg)' }}
               >
                 keep scrolling !
@@ -1248,13 +1248,13 @@ export default function ReelsPage() {
 
               {/* Tilted #fafafa "next up..." tag */}
               <div
-                className="next-tag next-tag-bottom tag bottom-left pointer-events-none absolute -left-[5px] -top-[10px] rounded-[50px] bg-[#21ffc0] px-[16px] py-[8px] text-[18px] font-medium leading-none text-[#0a0a0a] shadow-lg sm:-bottom-[20px] sm:-left-[60px] sm:top-auto sm:bg-[#fafafa] sm:text-[24px]"
+                className="next-tag next-tag-bottom tag bottom-left pointer-events-none absolute -left-[5px] -top-[10px] rounded-[50px] bg-brand-grad px-[16px] py-[8px] text-[18px] font-medium leading-none text-white shadow-lg sm:-bottom-[20px] sm:-left-[60px] sm:top-auto sm:bg-[#fafafa] sm:text-[24px]"
                 style={{ transform: 'rotate(9deg)' }}
               >
                 next up...
               </div>
 
-              <h4 className="absolute -bottom-[45px] left-1/2 w-full -translate-x-1/2 text-center text-[18px] font-medium capitalize text-[#fafafa] transition-colors group-hover:text-[#21ffc0] sm:-bottom-[60px] sm:text-[24px]">
+              <h4 className="absolute -bottom-[45px] left-1/2 w-full -translate-x-1/2 text-center text-[18px] font-medium capitalize text-[#fafafa] transition-colors group-hover:text-[#0070b8] sm:-bottom-[60px] sm:text-[24px]">
                 {nextProject.title.toLowerCase()}
               </h4>
             </div>
@@ -1340,7 +1340,7 @@ export default function ReelsPage() {
         type="button"
         onClick={toggleSound}
         aria-label={soundOn ? 'Mute audio' : 'Unmute audio'}
-        className="fixed bottom-5 right-5 z-30 grid h-11 w-11 place-items-center rounded-full bg-[#f4eee4] text-[#0b0b0c] shadow-lg transition-transform hover:scale-105 sm:bottom-7 sm:right-8"
+        className="fixed bottom-5 right-5 z-30 grid h-11 w-11 place-items-center rounded-full bg-[#f5f5f5] text-[#1b1b1b] shadow-lg transition-transform hover:scale-105 sm:bottom-7 sm:right-8"
       >
         {soundOn ? (
           <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
@@ -1366,7 +1366,7 @@ export default function ReelsPage() {
             playSound('close');
             setMenuOpen(false);
           }}
-          className="fixed inset-0 z-40 flex items-center justify-center bg-[#0b0b0c]/95 p-6 backdrop-blur-md"
+          className="fixed inset-0 z-40 flex items-center justify-center bg-[#000000]/95 p-6 backdrop-blur-md"
         >
           <div
             onClick={(e) => e.stopPropagation()}

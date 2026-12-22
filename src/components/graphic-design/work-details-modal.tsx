@@ -38,7 +38,7 @@ function ModalVideo({ src, poster, className }: { src: string; poster: string; c
   };
 
   const btn =
-    'rounded-full bg-[#F6EFE2] px-3 py-1 font-mono text-[10px] font-semibold tracking-[0.08em] text-[#0B0B0B]';
+    'rounded-full bg-[#FFFFFF] px-3 py-1 font-mono text-[10px] font-semibold tracking-[0.08em] text-[#1B1B1B]';
 
   return (
     <div className="relative h-full w-full">
@@ -107,7 +107,7 @@ function PosterPreview({
           href={media}
           target="_blank"
           rel="noreferrer"
-          className="absolute bottom-2 right-2 rounded-full bg-[#F6EFE2] px-3 py-1 font-mono text-[10px] font-semibold tracking-[0.08em] text-[#0B0B0B]"
+          className="absolute bottom-2 right-2 rounded-full bg-[#FFFFFF] px-3 py-1 font-mono text-[10px] font-semibold tracking-[0.08em] text-[#1B1B1B]"
         >
           OPEN PDF ↗
         </a>
@@ -232,17 +232,17 @@ export default function WorkDetailsModal({
         onClick={(e) => e.stopPropagation()}
         data-lenis-prevent
         style={{ transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)' }}
-        className={`relative flex max-h-[92vh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl border border-white/12 bg-[#0E0E11] text-[#F6EFE2] shadow-[0_32px_100px_rgba(0,0,0,0.75)] transition-all duration-500 ${
+        className={`relative flex max-h-[92vh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl border border-white/12 bg-[#0E0E11] text-[#FFFFFF] shadow-[0_32px_100px_rgba(0,0,0,0.75)] transition-all duration-500 ${
           isVisible ? 'translate-y-0 scale-100 opacity-100' : 'translate-y-16 scale-[0.97] opacity-0'
         }`}
       >
         {/* Top Studio Bar */}
         <header className="flex shrink-0 items-center justify-between gap-4 border-b border-white/10 bg-[#0E0E11]/95 px-5 py-3.5 sm:px-7">
           <div className="flex min-w-0 items-center gap-3">
-            <span className="rounded-full border border-white/15 bg-white/5 px-2.5 py-0.5 font-mono text-[10px] tracking-[0.14em] text-[#F6EFE2]/80">
+            <span className="rounded-full border border-white/15 bg-white/5 px-2.5 py-0.5 font-mono text-[10px] tracking-[0.14em] text-[#FFFFFF]/80">
               {cluster.index}
             </span>
-            <span className="truncate font-mono text-[11px] uppercase tracking-[0.12em] text-[#F6EFE2]/60">
+            <span className="truncate font-mono text-[11px] uppercase tracking-[0.12em] text-[#FFFFFF]/60">
               {cluster.industry} · {cluster.year}
             </span>
           </div>
@@ -252,7 +252,7 @@ export default function WorkDetailsModal({
               type="button"
               onClick={() => onSelectCluster(prevCluster)}
               aria-label="Previous project"
-              className="inline-flex h-8 items-center gap-1.5 rounded-full border border-white/12 px-3 font-mono text-[10px] uppercase tracking-[0.1em] text-[#F6EFE2]/75 transition hover:border-white/30 hover:bg-white/5 hover:text-[#F6EFE2]"
+              className="inline-flex h-8 items-center gap-1.5 rounded-full border border-white/12 px-3 font-mono text-[10px] uppercase tracking-[0.1em] text-[#FFFFFF]/75 transition hover:border-white/30 hover:bg-white/5 hover:text-[#FFFFFF]"
             >
               <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.75} />
               <span className="hidden sm:inline">Prev</span>
@@ -261,7 +261,7 @@ export default function WorkDetailsModal({
               type="button"
               onClick={() => onSelectCluster(nextCluster)}
               aria-label="Next project"
-              className="inline-flex h-8 items-center gap-1.5 rounded-full border border-white/12 px-3 font-mono text-[10px] uppercase tracking-[0.1em] text-[#F6EFE2]/75 transition hover:border-white/30 hover:bg-white/5 hover:text-[#F6EFE2]"
+              className="inline-flex h-8 items-center gap-1.5 rounded-full border border-white/12 px-3 font-mono text-[10px] uppercase tracking-[0.1em] text-[#FFFFFF]/75 transition hover:border-white/30 hover:bg-white/5 hover:text-[#FFFFFF]"
             >
               <span className="hidden sm:inline">Next</span>
               <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
@@ -270,7 +270,7 @@ export default function WorkDetailsModal({
               type="button"
               onClick={handleClose}
               aria-label="Close case study"
-              className="grid h-8 w-8 place-items-center rounded-full bg-[#F6EFE2] text-[#0B0B0B] transition hover:scale-105"
+              className="grid h-8 w-8 place-items-center rounded-full bg-[#FFFFFF] text-[#1B1B1B] transition hover:scale-105"
             >
               <X className="h-4 w-4" strokeWidth={2} />
             </button>
@@ -294,10 +294,10 @@ export default function WorkDetailsModal({
                   <PosterPreview cluster={cluster} artwork={activeArtwork} full />
                 </div>
                 <div className="relative mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-3">
-                  <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#F6EFE2]/85">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#FFFFFF]/85">
                     {activeArtwork.label}
                   </span>
-                  <span className="rounded-full border border-white/15 bg-white/5 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.1em] text-[#F6EFE2]/65">
+                  <span className="rounded-full border border-white/15 bg-white/5 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.1em] text-[#FFFFFF]/65">
                     {activeArtwork.kind}
                   </span>
                 </div>
@@ -315,14 +315,14 @@ export default function WorkDetailsModal({
                       onClick={() => setActiveArtworkId(art.id)}
                       className={`group flex flex-col gap-1.5 rounded-lg border p-2 text-left transition ${
                         isActive
-                          ? 'border-[#F6EFE2] bg-white/10'
+                          ? 'border-[#FFFFFF] bg-white/10'
                           : 'border-white/10 bg-white/[0.02] hover:border-white/30'
                       }`}
                     >
                       <div className="aspect-[3/4] w-full overflow-hidden rounded bg-[#0B0B0D]">
                         <PosterPreview cluster={cluster} artwork={art} />
                       </div>
-                      <span className="truncate font-mono text-[9px] uppercase tracking-[0.08em] text-[#F6EFE2]/70">
+                      <span className="truncate font-mono text-[9px] uppercase tracking-[0.08em] text-[#FFFFFF]/70">
                         {art.label}
                       </span>
                     </button>
@@ -336,14 +336,14 @@ export default function WorkDetailsModal({
           <div className="case-anim flex flex-col justify-between gap-7 lg:col-span-5">
             <div className="space-y-6">
               <div>
-                <div className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-white/5 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-[#F6EFE2]/75">
+                <div className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-white/5 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-[#FFFFFF]/75">
                   <Layers className="h-3 w-3" strokeWidth={1.75} />
                   <span>{cluster.discipline}</span>
                 </div>
-                <h2 className="mt-4 text-3xl font-semibold tracking-[-0.025em] text-[#F6EFE2] sm:text-4xl">
+                <h2 className="mt-4 text-3xl font-semibold tracking-[-0.025em] text-[#FFFFFF] sm:text-4xl">
                   {cluster.client}
                 </h2>
-                <p className="mt-3 text-sm leading-relaxed text-[#F6EFE2]/75 sm:text-[15px]">
+                <p className="mt-3 text-sm leading-relaxed text-[#FFFFFF]/75 sm:text-[15px]">
                   {cluster.summary}
                 </p>
               </div>
@@ -353,18 +353,18 @@ export default function WorkDetailsModal({
                 className="rounded-xl border border-white/10 bg-white/[0.03] p-4"
                 style={{ borderLeftColor: cluster.palette[0], borderLeftWidth: '3px' }}
               >
-                <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-[#F6EFE2]/55">
+                <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-[#FFFFFF]/55">
                   <Sparkles className="h-3 w-3" strokeWidth={1.75} />
                   <span>Impact &amp; Outcome</span>
                 </div>
-                <p className="mt-1.5 text-sm leading-relaxed text-[#F6EFE2]/90">
+                <p className="mt-1.5 text-sm leading-relaxed text-[#FFFFFF]/90">
                   {cluster.outcome}
                 </p>
               </div>
 
               {/* Print & Brand Color Swatches (CMYK + Copyable HEX) */}
               <div>
-                <div className="mb-3 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-[#F6EFE2]/55">
+                <div className="mb-3 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-[#FFFFFF]/55">
                   <Palette className="h-3.5 w-3.5" strokeWidth={1.75} />
                   <span>Color System (Click to Copy HEX)</span>
                 </div>
@@ -384,13 +384,13 @@ export default function WorkDetailsModal({
                             style={{ backgroundColor: sw.hex }}
                           />
                           <div>
-                            <p className="text-xs font-medium text-[#F6EFE2]">{sw.name}</p>
-                            <p className="font-mono text-[10px] text-[#F6EFE2]/50">
+                            <p className="text-xs font-medium text-[#FFFFFF]">{sw.name}</p>
+                            <p className="font-mono text-[10px] text-[#FFFFFF]/50">
                               CMYK {sw.cmyk}
                             </p>
                           </div>
                         </div>
-                        <span className="inline-flex items-center gap-1 font-mono text-[10px] text-[#F6EFE2]/70">
+                        <span className="inline-flex items-center gap-1 font-mono text-[10px] text-[#FFFFFF]/70">
                           {copied ? (
                             <>
                               <Check className="h-3 w-3 text-emerald-400" />
@@ -411,7 +411,7 @@ export default function WorkDetailsModal({
 
               {/* Typography Specimen */}
               <div>
-                <div className="mb-3 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-[#F6EFE2]/55">
+                <div className="mb-3 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-[#FFFFFF]/55">
                   <Type className="h-3.5 w-3.5" strokeWidth={1.75} />
                   <span>Typography System</span>
                 </div>
@@ -421,13 +421,13 @@ export default function WorkDetailsModal({
                       key={tf}
                       className="rounded-lg border border-white/10 bg-white/[0.025] p-3"
                     >
-                      <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-[#F6EFE2]/45">
+                      <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-[#FFFFFF]/45">
                         {idx === 0 ? 'Display' : 'Secondary'}
                       </span>
-                      <p className="mt-1 text-2xl font-semibold tracking-tight text-[#F6EFE2]">
+                      <p className="mt-1 text-2xl font-semibold tracking-tight text-[#FFFFFF]">
                         Aa
                       </p>
-                      <p className="mt-1 truncate text-xs text-[#F6EFE2]/75">{tf}</p>
+                      <p className="mt-1 truncate text-xs text-[#FFFFFF]/75">{tf}</p>
                     </div>
                   ))}
                 </div>
@@ -440,7 +440,7 @@ export default function WorkDetailsModal({
                 href={`mailto:info@obsidiansix.com?subject=${encodeURIComponent(
                   `Project Inquiry — Inspired by ${cluster.client}`
                 )}`}
-                className="inline-flex w-full items-center justify-between rounded-full bg-[#F6EFE2] px-5 py-3.5 font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-[#0B0B0B] transition hover:opacity-90"
+                className="inline-flex w-full items-center justify-between rounded-full bg-[#FFFFFF] px-5 py-3.5 font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-[#1B1B1B] transition hover:opacity-90"
               >
                 <span>Commission Similar Work</span>
                 <ArrowUpRight className="h-4 w-4" strokeWidth={2} />

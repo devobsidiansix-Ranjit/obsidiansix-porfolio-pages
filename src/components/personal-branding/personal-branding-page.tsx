@@ -16,7 +16,7 @@ import CaseStudies from '@/components/common/case-studies';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
-const ORANGE = '#FD7B28';
+const ORANGE = '#0070B8';
 // Spotlight radius as a share of the viewport's short side (shared with the particle disc)
 const discRatio = () => (window.innerWidth < 768 ? 0.2 : 0.13);
 
@@ -123,7 +123,7 @@ function Cursor() {
         label = next;
         if (labelRef.current) labelRef.current.textContent = next === '·' ? '' : next;
         const size = next ? (next === '·' ? 44 : 92) : 12;
-        gsap.to(el, { width: size, height: size, backgroundColor: next === '·' ? 'rgba(253,123,40,0.3)' : ORANGE, duration: 0.45, ease: 'expo.out' });
+        gsap.to(el, { width: size, height: size, backgroundColor: next === '·' ? 'rgba(0, 112, 184,0.3)' : ORANGE, duration: 0.45, ease: 'expo.out' });
       }
       gsap.to(el, { opacity: 1, duration: 0.3 });
     };
@@ -137,7 +137,7 @@ function Cursor() {
     };
   }, []);
   return (
-    <div ref={ref} aria-hidden className="pointer-events-none fixed left-0 top-0 z-[200] hidden h-3 w-3 items-center justify-center rounded-full bg-[#FD7B28] text-[11px] font-semibold uppercase tracking-[0.14em] text-[#19183A] [@media(pointer:fine)]:flex">
+    <div ref={ref} aria-hidden className="pointer-events-none fixed left-0 top-0 z-[200] hidden h-3 w-3 items-center justify-center rounded-full bg-[#0070B8] text-[11px] font-semibold uppercase tracking-[0.14em] text-white [@media(pointer:fine)]:flex">
       <span ref={labelRef} />
     </div>
   );
@@ -148,7 +148,7 @@ function SpotWords({ lit }: { lit: boolean }) {
   return (
     <div className={`pb-spot-words select-none text-center font-display font-black uppercase leading-[0.9] tracking-[-0.03em] text-[17vw] md:text-[11.5vw] ${lit ? 'text-[#19183A]' : 'pb-outline'}`}>
       <span className="block">You <br className="md:hidden" />are</span>
-      <span className={`block font-serif font-normal lowercase italic tracking-[-0.02em] ${lit ? 'text-[#FD7B28]' : ''}`}>the</span>
+      <span className={`block font-serif font-normal lowercase italic tracking-[-0.02em] ${lit ? 'text-[#0070B8]' : ''}`}>the</span>
       <span className="block">brand.</span>
     </div>
   );
@@ -587,7 +587,7 @@ export default function PersonalBrandingPage() {
       <Cursor />
 
       {/* Header */}
-      <div className="pb-progress fixed left-0 top-0 z-[120] h-[3px] w-full origin-left scale-x-0 bg-[#FD7B28]" />
+      <div className="pb-progress fixed left-0 top-0 z-[120] h-[3px] w-full origin-left scale-x-0 bg-brand-grad" />
       <header className="pb-header fixed inset-x-0 top-0 z-[110] flex items-center justify-between px-6 py-5 text-white mix-blend-difference md:px-10">
         <Link href="/" className="text-lg font-semibold tracking-tight">
           Obsidian<span className="font-serif font-normal italic">Six</span>
@@ -603,7 +603,7 @@ export default function PersonalBrandingPage() {
       </header>
 
       {/* Mobile menu */}
-      <div className={`fixed inset-0 z-[130] flex flex-col justify-between bg-[#19183A] p-6 text-[#F6EFE2] transition-[clip-path] duration-700 ease-[cubic-bezier(0.7,0,0.2,1)] lg:hidden ${menuOpen ? '[clip-path:inset(0_0_0_0)]' : 'pointer-events-none [clip-path:inset(0_0_100%_0)]'}`}>
+      <div className={`fixed inset-0 z-[130] flex flex-col justify-between bg-[#19183A] p-6 text-[#FFFFFF] transition-[clip-path] duration-700 ease-[cubic-bezier(0.7,0,0.2,1)] lg:hidden ${menuOpen ? '[clip-path:inset(0_0_0_0)]' : 'pointer-events-none [clip-path:inset(0_0_100%_0)]'}`}>
         <div className="flex items-center justify-between">
           <span className="text-lg font-semibold">Obsidian<span className="font-serif font-normal italic">Six</span></span>
           <button type="button" className="text-sm font-semibold" onClick={() => setMenuOpen(false)}>Close</button>
@@ -612,7 +612,7 @@ export default function PersonalBrandingPage() {
           {NAV.map((n) => (
             <Link key={n.href} href={n.href} onClick={() => setMenuOpen(false)}>{n.label}</Link>
           ))}
-          <span className="font-serif font-normal italic text-[#FD7B28]">Personal brand</span>
+          <span className="font-serif font-normal italic text-[#0070B8]">Personal brand</span>
         </nav>
         <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm opacity-70">
           {[['Positioning', '.pb-pos'], ['Pillars', '.pb-pillars'], ['Platforms', '.pb-plat'], ['Contact', '.pb-cta']].map(([l, s]) => (
@@ -623,7 +623,7 @@ export default function PersonalBrandingPage() {
 
       <main className="relative z-[1]">
         {/* 1+2 — Hero portrait → spotlight on "You are the brand" (one pin) */}
-        <section data-bg="#19183A@0 #19183A@0.9 #F6EFE2@1" className="pb-intro relative h-[100svh] overflow-hidden bg-[#19183A] text-[#F6EFE2]">
+        <section data-bg="#19183A@0 #19183A@0.9 #FFFFFF@1" className="pb-intro relative h-[100svh] overflow-hidden bg-[#19183A] text-[#FFFFFF]">
           <div className="pb-grain pointer-events-none absolute inset-0" aria-hidden />
           <div className="pb-spot absolute inset-0" aria-hidden>
             <div className="pb-spot-base absolute inset-0 flex items-center justify-center opacity-0">
@@ -632,56 +632,56 @@ export default function PersonalBrandingPage() {
           </div>
           <div ref={heroMount} className="absolute inset-0 z-[2]" aria-hidden />
           <div className="pb-spot pointer-events-none absolute inset-0 z-[3]">
-            <div className="pb-spot-lit absolute inset-0 flex items-center justify-center bg-[#F6EFE2] opacity-0">
+            <div className="pb-spot-lit absolute inset-0 flex items-center justify-center bg-[#FFFFFF] opacity-0">
               <SpotWords lit />
               <div className="pb-spot-sub absolute inset-x-0 bottom-0 flex flex-col gap-4 px-6 pb-8 text-[#19183A] md:flex-row md:items-end md:justify-between md:px-10 md:pb-12">
                 <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#052D69] md:text-sm">(00) The idea</p>
                 <p className="max-w-xl text-base leading-relaxed text-[#19183A]/80 md:text-xl">
-                  People don&apos;t follow logos. They follow <span className="font-serif italic text-[#FD7B28]">people</span>. Your voice, your story and your face are already your strongest marketing. We help you use them on purpose.
+                  People don&apos;t follow logos. They follow <span className="font-serif italic text-[#0070B8]">people</span>. Your voice, your story and your face are already your strongest marketing. We help you use them on purpose.
                 </p>
               </div>
             </div>
-            <div className="pb-spot-ring absolute rounded-full border border-[#FD7B28] opacity-0" />
-            <p className="pb-spot-cap absolute left-1/2 top-[14%] -translate-x-1/2 whitespace-nowrap font-mono text-[11px] uppercase tracking-[0.25em] text-[#FD7B28] opacity-0 md:top-[12%] md:text-xs">
+            <div className="pb-spot-ring absolute rounded-full border border-[#0070B8] opacity-0" />
+            <p className="pb-spot-cap absolute left-1/2 top-[14%] -translate-x-1/2 whitespace-nowrap font-mono text-[11px] uppercase tracking-[0.25em] text-[#0070B8] opacity-0 md:top-[12%] md:text-xs">
               Step into the light — scroll
             </p>
           </div>
           {/* Hero copy */}
           <div className="pointer-events-none relative z-10 flex h-full flex-col justify-between px-6 pb-8 pt-24 md:px-10 md:pb-12 md:pt-28">
-            <p className="pb-hero-fade flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#F6EFE2]/80 md:text-sm">
-              <span className="h-2 w-2 rounded-full bg-[#FD7B28]" /> Personal branding
+            <p className="pb-hero-fade flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#FFFFFF]/80 md:text-sm">
+              <span className="h-2 w-2 rounded-full bg-brand-grad" /> Personal branding
             </p>
             <div>
               <h1 className="text-[15.5vw] font-semibold leading-[0.9] tracking-[-0.05em] md:text-[8.4vw]">
                 <span className="pb-hl block">Be known</span>
                 <span className="pb-hl block">for what</span>
-                <span className="pb-hl block">you <span className="font-serif font-normal italic tracking-[-0.02em] text-[#FD7B28]">know.</span></span>
+                <span className="pb-hl block">you <span className="font-serif font-normal italic tracking-[-0.02em] text-[#0070B8]">know.</span></span>
               </h1>
               <div className="mt-6 flex flex-col gap-6 md:mt-10 md:flex-row md:items-end md:justify-between">
-                <p className="pb-hero-fade max-w-md text-sm leading-relaxed text-[#F6EFE2]/70 md:text-lg">
+                <p className="pb-hero-fade max-w-md text-sm leading-relaxed text-[#FFFFFF]/70 md:text-lg">
                   Strategy, content and production for founders, creators and executives who want a reputation people can find, follow and trust.
                 </p>
-                <div className="pb-hero-fade hidden items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#F6EFE2]/70 md:flex">
-                  <span className="relative block h-10 w-6 rounded-full border border-[#F6EFE2]/40">
-                    <span className="pb-scroll-dot absolute left-1/2 top-2 h-2 w-1 -translate-x-1/2 rounded-full bg-[#FD7B28]" />
+                <div className="pb-hero-fade hidden items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#FFFFFF]/70 md:flex">
+                  <span className="relative block h-10 w-6 rounded-full border border-[#FFFFFF]/40">
+                    <span className="pb-scroll-dot absolute left-1/2 top-2 h-2 w-1 -translate-x-1/2 rounded-full bg-brand-grad" />
                   </span>
                   Scroll
                 </div>
               </div>
             </div>
           </div>
-          <p className="pb-hero-fade pointer-events-none absolute right-6 top-1/2 z-10 hidden origin-right -translate-y-1/2 rotate-90 font-mono text-[11px] uppercase tracking-[0.25em] text-[#F6EFE2]/45 md:right-10 md:block">
+          <p className="pb-hero-fade pointer-events-none absolute right-6 top-1/2 z-10 hidden origin-right -translate-y-1/2 rotate-90 font-mono text-[11px] uppercase tracking-[0.25em] text-[#FFFFFF]/45 md:right-10 md:block">
             Fig. 01 — a portrait, in points
           </p>
         </section>
 
         {/* 3 — Positioning */}
-        <section data-bg="#F6EFE2" className="pb-pos relative flex h-[100svh] flex-col justify-center overflow-hidden px-6 md:px-10">
+        <section data-bg="#FCEBE0" className="pb-pos relative flex h-[100svh] flex-col justify-center overflow-hidden px-6 md:px-10">
           <div className="mx-auto w-full max-w-7xl">
             <div className="mb-8 flex items-start justify-between gap-8 md:mb-14">
               <div>
                 <p className={`${label} text-[#052D69]`}>(01) Positioning</p>
-                <div className="h-[2px] w-40 bg-[#19183A]/10"><div className="pb-pos-bar h-full origin-left scale-x-0 bg-[#FD7B28]" /></div>
+                <div className="h-[2px] w-40 bg-[#19183A]/10"><div className="pb-pos-bar h-full origin-left scale-x-0 bg-brand-grad" /></div>
               </div>
               <p className="hidden max-w-xs text-sm text-[#19183A]/65 md:block">
                 Positioning is the sentence people say about you when you are not in the room. We write it first.
@@ -722,20 +722,20 @@ export default function PersonalBrandingPage() {
         <section data-bg="#052D69" className="pb-pillars relative h-[100svh] overflow-hidden text-white">
           <div ref={ringMount} className="absolute inset-0" aria-hidden data-cursor="Scroll" />
           <div className="pointer-events-none relative z-10 px-6 pt-20 md:px-10 md:pt-24">
-            <p className={`${label} text-[#FD7B28]`}>(02) Content pillars</p>
+            <p className={`${label} text-[#0070B8]`}>(02) Content pillars</p>
             <h2 className="pb-pil-title max-w-[18ch] text-[9vw] font-semibold leading-[0.95] tracking-[-0.045em] md:text-[3.6vw]">
               {['Five', 'pillars.'].map((w) => (
                 <span key={w} className="inline-block overflow-hidden pb-[0.08em] align-bottom"><span className="pb-word inline-block">{w}&nbsp;</span></span>
               ))}
-              <span className="inline-block overflow-hidden pb-[0.08em] align-bottom"><span className="pb-word inline-block font-serif font-normal italic text-[#FD7B28]">One voice.</span></span>
+              <span className="inline-block overflow-hidden pb-[0.08em] align-bottom"><span className="pb-word inline-block font-serif font-normal italic text-[#0070B8]">One voice.</span></span>
             </h2>
           </div>
           <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 grid gap-3 px-6 pb-7 md:grid-cols-[1.1fr_1fr_auto] md:items-end md:gap-12 md:px-10 md:pb-10">
             <Swap text={PILLARS[pillar].title} className="text-[7vw] font-semibold leading-none tracking-[-0.03em] md:text-[2.6vw]" />
             <p key={pillar} className="pb-fade-up hidden max-w-md text-base leading-relaxed text-white/70 md:block">{PILLARS[pillar].body}</p>
             <div className="flex items-center gap-4">
-              <span className="text-sm font-semibold tabular-nums text-[#FD7B28]">0{pillar + 1}</span>
-              <div className="h-[2px] w-32 bg-white/15 md:w-40"><div className="pb-pil-bar h-full origin-left scale-x-0 bg-[#FD7B28]" /></div>
+              <span className="text-sm font-semibold tabular-nums text-[#0070B8]">0{pillar + 1}</span>
+              <div className="h-[2px] w-32 bg-white/15 md:w-40"><div className="pb-pil-bar h-full origin-left scale-x-0 bg-brand-grad" /></div>
               <span className="text-sm font-semibold text-white/50">0{PILLARS.length}</span>
             </div>
           </div>
@@ -747,7 +747,7 @@ export default function PersonalBrandingPage() {
           <div className="relative z-10 flex h-full flex-col px-6 pt-20 md:w-[42%] md:justify-center md:px-10 md:pt-0">
             <p className={`${label} text-[#052D69]`}>(03) Platforms</p>
             <h2 className="pb-split mb-5 text-[10vw] font-semibold leading-[0.92] tracking-[-0.045em] md:mb-8 md:text-[4.2vw]">
-              Show up where <span className="font-serif font-normal italic text-[#FD7B28]">your people are.</span>
+              Show up where <span className="font-serif font-normal italic text-[#0070B8]">your people are.</span>
             </h2>
             <div className="min-h-[7.5rem] md:min-h-[13rem]">
               {plat ? (
@@ -776,7 +776,7 @@ export default function PersonalBrandingPage() {
                   style={{ background: p.bg, color: p.ink, zIndex: i }}
                 >
                   <div className="flex items-start justify-between">
-                    <span className="flex h-9 w-9 items-center justify-center rounded-full md:h-12 md:w-12" style={{ background: p.accent, color: p.bg === '#FFFFFF' || p.bg === '#F6EFE2' ? '#FFFFFF' : p.bg }}>
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full md:h-12 md:w-12" style={{ background: p.accent, color: p.bg === '#FFFFFF' || p.bg === '#FFFFFF' ? '#FFFFFF' : p.bg }}>
                       <Icon className="h-4 w-4 md:h-6 md:w-6" strokeWidth={2} />
                     </span>
                     <span className="font-mono text-[10px] opacity-60 md:text-xs">0{i + 1}</span>
@@ -804,7 +804,7 @@ export default function PersonalBrandingPage() {
           <div className="relative z-10 px-6 pt-20 md:px-10 md:pt-24">
             <p className={`${label} text-[#052D69]`}>(04) Growth path</p>
             <h2 className="pb-split max-w-[16ch] text-[10vw] font-semibold leading-[0.92] tracking-[-0.045em] md:text-[4vw]">
-              From unknown to <span className="font-serif font-normal italic text-[#FD7B28]">the go-to name.</span>
+              From unknown to <span className="font-serif font-normal italic text-[#0070B8]">the go-to name.</span>
             </h2>
           </div>
           <div className="pb-path-box absolute inset-x-6 bottom-[5%] top-[34%] z-10 md:inset-x-10 md:bottom-[9%] md:top-[30%]">
@@ -816,7 +816,7 @@ export default function PersonalBrandingPage() {
               <path data-d={PATH_M} d={PATH_M} fill="none" stroke="rgba(25,24,58,0.18)" strokeWidth="1.5" strokeDasharray="3 7" />
               <path data-d={PATH_M} d={PATH_M} pathLength={1} fill="none" stroke="#19183A" strokeWidth="2.5" strokeLinecap="round" strokeDasharray="1 1" strokeDashoffset="1" className="pb-path-draw pb-path-m" />
             </svg>
-            <span className="pb-path-head absolute h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#FD7B28] shadow-[0_0_0_6px_rgba(253,123,40,0.25)]" aria-hidden />
+            <span className="pb-path-head absolute h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-grad shadow-[0_0_0_6px_rgba(0, 112, 184,0.25)]" aria-hidden />
             {GROWTH.map((g, i) => {
               const nd = NODES[i];
               return (
@@ -825,7 +825,7 @@ export default function PersonalBrandingPage() {
                   className="pb-node absolute"
                   style={{ '--x': `${nd.x}%`, '--y': `${nd.y}%`, '--mx': `${nd.mx}%`, '--my': `${nd.my}%` } as React.CSSProperties}
                 >
-                  <span className="pb-node-dot absolute block h-6 w-6 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[#19183A] bg-[#F6EFE2] md:h-7 md:w-7">
+                  <span className="pb-node-dot absolute block h-6 w-6 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[#19183A] bg-[#FFFFFF] md:h-7 md:w-7">
                     <span className="absolute inset-[5px] rounded-full bg-[#19183A]" />
                   </span>
                   <div className={`pb-node-label absolute w-[62vw] max-w-[260px] md:w-[22vw] ${i === 3 ? 'left-7 -top-3 md:left-auto md:right-6 md:top-auto md:bottom-4 md:text-right' : 'left-7 -top-3 md:left-[-12px] md:top-8'}`}>
@@ -840,11 +840,11 @@ export default function PersonalBrandingPage() {
         </section>
 
         {/* 7 — What we do */}
-        <section data-bg="#19183A" className="pb-what relative overflow-hidden py-[16vh] text-[#F6EFE2]">
+        <section data-bg="#19183A" className="pb-what relative overflow-hidden py-[16vh] text-[#FFFFFF]">
           <div className="px-6 md:px-10">
-            <p className={`${label} text-[#FD7B28]`}>(05) What we do</p>
+            <p className={`${label} text-[#0070B8]`}>(05) What we do</p>
             <h2 className="pb-split mb-12 max-w-[18ch] text-[10vw] font-semibold leading-[0.92] tracking-[-0.045em] md:mb-16 md:text-[4.6vw]">
-              Everything a name <span className="font-serif font-normal italic text-[#FD7B28]">needs to travel.</span>
+              Everything a name <span className="font-serif font-normal italic text-[#0070B8]">needs to travel.</span>
             </h2>
           </div>
           <div className="flex flex-col gap-2 md:gap-4" aria-hidden>
@@ -855,8 +855,8 @@ export default function PersonalBrandingPage() {
                     <div key={k} className="flex shrink-0 items-center">
                       {row.items.map((it) => (
                         <span key={it} className="flex items-center font-display text-[12vw] font-extrabold uppercase leading-[1.05] tracking-[-0.03em] md:text-[7vw]">
-                          <span className={row.outline ? 'font-serif font-normal normal-case italic tracking-[-0.02em] text-transparent [-webkit-text-stroke:1.5px_rgba(246,239,226,0.7)]' : ''}>{it}</span>
-                          <span className="mx-[0.35em] font-serif text-[0.7em] font-normal normal-case italic text-[#FD7B28]">/</span>
+                          <span className={row.outline ? 'font-serif font-normal normal-case italic tracking-[-0.02em] text-transparent [-webkit-text-stroke:1.5px_rgba(255, 255, 255,0.7)]' : ''}>{it}</span>
+                          <span className="mx-[0.35em] font-serif text-[0.7em] font-normal normal-case italic text-[#0070B8]">/</span>
                         </span>
                       ))}
                     </div>
@@ -869,10 +869,10 @@ export default function PersonalBrandingPage() {
             {DELIVERABLES.map((d) => {
               const Icon = ICONS[d.icon];
               return (
-                <div key={d.title} className="pb-deliv group relative overflow-hidden border-t border-[#F6EFE2]/15 py-7 md:px-6 md:py-10">
-                  <span className="absolute inset-0 origin-bottom scale-y-0 bg-[#FD7B28] transition-transform duration-500 ease-[cubic-bezier(0.7,0,0.2,1)] group-hover:scale-y-100" aria-hidden />
+                <div key={d.title} className="pb-deliv group relative overflow-hidden border-t border-[#FFFFFF]/15 py-7 md:px-6 md:py-10">
+                  <span className="absolute inset-0 origin-bottom scale-y-0 bg-brand-grad transition-transform duration-500 ease-[cubic-bezier(0.7,0,0.2,1)] group-hover:scale-y-100" aria-hidden />
                   <div className="relative flex items-start gap-5 transition-colors duration-500 group-hover:text-[#19183A]">
-                    <Icon className="mt-1 h-6 w-6 shrink-0 text-[#FD7B28] transition-colors duration-500 group-hover:text-[#19183A]" strokeWidth={1.6} />
+                    <Icon className="mt-1 h-6 w-6 shrink-0 text-[#0070B8] transition-colors duration-500 group-hover:text-[#19183A]" strokeWidth={1.6} />
                     <div>
                       <h3 className="mb-2 text-xl font-semibold tracking-[-0.02em] md:text-2xl">{d.title}</h3>
                       <p className="text-sm leading-relaxed opacity-70 md:text-base">{d.body}</p>
@@ -887,7 +887,7 @@ export default function PersonalBrandingPage() {
         <CaseStudies current="/personal-branding" />
 
         {/* 8 — CTA + footer */}
-        <section data-bg="#FD7B28" className="pb-cta relative flex min-h-[100svh] flex-col justify-between px-6 pb-8 pt-[18vh] text-[#19183A] md:px-10">
+        <section data-bg="#0070B8" className="pb-cta relative flex min-h-[100svh] flex-col justify-between px-6 pb-8 pt-[18vh] text-[#19183A] md:px-10">
           <div>
             <p className={`${label} text-[#19183A]`}>(06) Your turn</p>
             <h2 className="pb-cta-title text-[19vw] font-semibold leading-[0.88] tracking-[-0.06em] md:text-[13vw]">
@@ -897,7 +897,7 @@ export default function PersonalBrandingPage() {
               <p className="max-w-md text-lg text-[#19183A]/80">
                 Tell us who you are and who you want to reach. We will come back within one working day with a first take on your positioning.
               </p>
-              <a href={MAIL} data-magnetic data-cursor="Hello" className="flex h-40 w-40 items-center justify-center rounded-full bg-[#19183A] text-center text-base font-semibold text-[#F6EFE2] transition-colors hover:bg-white hover:text-[#19183A] md:h-48 md:w-48 md:text-lg">
+              <a href={MAIL} data-magnetic data-cursor="Hello" className="flex h-40 w-40 items-center justify-center rounded-full bg-[#19183A] text-center text-base font-semibold text-[#FFFFFF] transition-colors hover:bg-white hover:text-[#19183A] md:h-48 md:w-48 md:text-lg">
                 Start your<br />brand <ArrowUpRight className="ml-1 inline h-5 w-5" />
               </a>
             </div>

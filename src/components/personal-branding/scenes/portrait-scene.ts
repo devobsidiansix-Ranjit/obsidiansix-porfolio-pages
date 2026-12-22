@@ -142,8 +142,8 @@ const frag = /* glsl */ `
     float r = length(c);
     if (r > 0.5) discard;
     float a = smoothstep(0.5, 0.15, r) * vAlpha;
-    vec3 cream = vec3(0.965, 0.937, 0.886);
-    vec3 orange = vec3(0.992, 0.482, 0.157);
+    vec3 cream = vec3(1.0, 1.0, 1.0);
+    vec3 orange = vec3(0.0, 0.439, 0.722);
     gl_FragColor = vec4(mix(cream, orange, vWarm), a);
   }
 `;

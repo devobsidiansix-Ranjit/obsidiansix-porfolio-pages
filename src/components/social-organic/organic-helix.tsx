@@ -123,7 +123,7 @@ export default function OrganicHelix({
       tex.generateMipmaps = true;
       return tex;
     });
-    const tints = ['#FD7B28', '#052D69', '#086DDD', '#FCEBE0'];
+    const tints = ['#0070B8', '#052D69', '#086DDD', '#FCEBE0'];
 
     let radius = 3.2;
     const cards: Card[] = Array.from({ length: count }, (_, i) => {

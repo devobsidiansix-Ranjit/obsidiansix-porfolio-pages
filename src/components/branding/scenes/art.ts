@@ -4,13 +4,13 @@ import * as THREE from 'three';
 // Drawn in the browser after fonts load, so they cost no network requests.
 
 const DISPLAY = '"Unbounded", "Arial Black", sans-serif';
-const SANS = '"Plus Jakarta Sans", system-ui, sans-serif';
+const SANS = '"Poppins", system-ui, sans-serif';
 const MONO = '"IBM Plex Mono", ui-monospace, monospace';
 const SERIF = '"Times New Roman", Times, Georgia, serif';
 export const INK = '#19183A';
 export const NAVY = '#052D69';
-export const ORANGE = '#FD7B28';
-export const CREAM = '#F6EFE2';
+export const ORANGE = '#0070B8';
+export const CREAM = '#FFFFFF';
 export const SKY = '#E7F5FD';
 export const PEACH = '#FCEBE0';
 
@@ -69,7 +69,7 @@ export function anatomyLayer(i: number) {
     frame(ctx, W, H, CREAM);
     label(ctx, '01', 'Mark', INK, W);
     // construction geometry behind the monogram
-    line('rgba(253,123,40,0.8)', 3);
+    line('rgba(0, 112, 184,0.8)', 3);
     ctx.beginPath();
     ctx.arc(W / 2 - 170, H / 2 + 30, 250, 0, Math.PI * 2);
     ctx.stroke();
@@ -88,8 +88,8 @@ export function anatomyLayer(i: number) {
     frame(ctx, W, H, '#FFFFFF');
     label(ctx, '02', 'Colour', INK, W);
     const sw = [
-      [INK, 'Ink', '#19183A', '#fff'], [NAVY, 'Deep blue', '#052D69', '#fff'], [ORANGE, 'Signal', '#FD7B28', INK],
-      [CREAM, 'Cream', '#F6EFE2', INK], [PEACH, 'Peach', '#FCEBE0', INK], [SKY, 'Sky', '#E7F5FD', INK],
+      [INK, 'Ink', '#19183A', '#fff'], [NAVY, 'Deep blue', '#052D69', '#fff'], [ORANGE, 'Bright blue', '#0070B8', '#fff'],
+      [CREAM, 'White', '#FFFFFF', INK], [PEACH, 'Peach', '#FCEBE0', INK], [SKY, 'Sky', '#E7F5FD', INK],
     ];
     const bw = (W - 140 - 5 * 18) / 6;
     sw.forEach(([col, name, hex, txt], k) => {
@@ -118,7 +118,7 @@ export function anatomyLayer(i: number) {
     ctx.fillStyle = ORANGE;
     ctx.font = `italic 400 150px ${SERIF}`;
     ctx.fillText('Gg', 980, 560);
-    ctx.fillStyle = 'rgba(246,239,226,0.75)';
+    ctx.fillStyle = 'rgba(255, 255, 255,0.75)';
     const rows: [string, string][] = [['Display', `900 44px ${DISPLAY}`], ['Heading', `700 40px ${SANS}`], ['Body copy', `400 34px ${SANS}`], ['Caption', `500 28px ${MONO}`]];
     rows.forEach(([t, f], k) => {
       ctx.font = f;
@@ -230,7 +230,7 @@ export function boxFace(kind: 'front' | 'side' | 'top') {
     ctx.textBaseline = 'middle';
     for (let r = 0; r < 7; r++) {
       for (let k = 0; k < 5; k++) {
-        ctx.fillStyle = (r + k) % 3 === 0 ? ORANGE : 'rgba(246,239,226,0.16)';
+        ctx.fillStyle = (r + k) % 3 === 0 ? ORANGE : 'rgba(255, 255, 255,0.16)';
         ctx.fillText('O6', 80 + k * 160 + (r % 2) * 80, 60 + r * 115);
       }
     }
@@ -266,7 +266,7 @@ export function phoneScreen() {
   ctx.font = `700 44px ${SANS}`;
   ctx.textAlign = 'center';
   ctx.fillText('Welcome in.', 270, 680);
-  ctx.fillStyle = 'rgba(246,239,226,0.6)';
+  ctx.fillStyle = 'rgba(255, 255, 255,0.6)';
   ctx.font = `400 26px ${SANS}`;
   ctx.fillText('Same brand, every screen.', 270, 730);
   ctx.fillStyle = ORANGE;

@@ -28,7 +28,7 @@ const NAV = [
   { href: '/personal-branding', label: 'Personal branding' },
 ];
 const MAIL = 'mailto:info@obsidiansix.com?subject=New%20website%20project';
-const ORANGE = '#FD7B28';
+const ORANGE = '#0070B8';
 
 type Lenis = { stop: () => void; start: () => void; scrollTo: (y: number | string | HTMLElement, o?: object) => void; targetScroll: number };
 const getLenis = () => (window as Window & { __lenis?: Lenis }).__lenis;
@@ -62,8 +62,8 @@ function Swap({ text, className = '' }: { text: string; className?: string }) {
   );
 }
 
-const SVC_BG = ['#FFFFFF', '#F6EFE2', '#E7F5FD', '#FCEBE0', '#FFFFFF', '#FD7B28'];
-const PROC_BG = ['#FFFFFF', '#FCEBE0', '#E7F5FD', '#FFFFFF', '#FD7B28'];
+const SVC_BG = ['#FFFFFF', '#FFFFFF', '#E7F5FD', '#FCEBE0', '#FFFFFF', '#0070B8'];
+const PROC_BG = ['#FFFFFF', '#FCEBE0', '#E7F5FD', '#FFFFFF', '#A39CB8'];
 
 // Cursor: a small orange dot that swells into a labelled disc over [data-cursor] elements
 function Cursor() {
@@ -86,7 +86,7 @@ function Cursor() {
         label = next;
         if (labelRef.current) labelRef.current.textContent = next === '·' ? '' : next;
         const size = next ? (next === '·' ? 44 : 92) : 12;
-        gsap.to(el, { width: size, height: size, backgroundColor: next === '·' ? 'rgba(253,123,40,0.3)' : ORANGE, duration: 0.45, ease: 'expo.out' });
+        gsap.to(el, { width: size, height: size, backgroundColor: next === '·' ? 'rgba(0, 112, 184,0.3)' : ORANGE, duration: 0.45, ease: 'expo.out' });
       }
       gsap.to(el, { opacity: 1, duration: 0.3 });
     };
@@ -100,7 +100,7 @@ function Cursor() {
     };
   }, []);
   return (
-    <div ref={ref} aria-hidden className="pointer-events-none fixed left-0 top-0 z-[200] hidden h-3 w-3 items-center justify-center rounded-full bg-[#FD7B28] text-[11px] font-semibold uppercase tracking-[0.14em] text-[#19183A] [@media(pointer:fine)]:flex">
+    <div ref={ref} aria-hidden className="pointer-events-none fixed left-0 top-0 z-[200] hidden h-3 w-3 items-center justify-center rounded-full bg-[#0070B8] text-[11px] font-semibold uppercase tracking-[0.14em] text-white [@media(pointer:fine)]:flex">
       <span ref={labelRef} />
     </div>
   );
@@ -305,7 +305,7 @@ export default function WebDevPage() {
         // Formats: a dealer's fan on a wheel
         cardSection(fmtMount.current, '.wd-showcase', '+=380%', () => createCardScene(fmtMount.current!, {
           textures: SHOWCASE.map((f, i) => formatCard(f, i)),
-          back: cardBack(1200, 920), size: [3.6, 2.76], layout: 'wheel', dim: '#F6EFE2', shadows: true,
+          back: cardBack(1200, 920), size: [3.6, 2.76], layout: 'wheel', dim: '#FFFFFF', shadows: true,
         }), setFmt, '.wd-track-bar');
         gsap.to(q('.wd-show-bg'), { xPercent: -30, ease: 'none', scrollTrigger: { trigger: '.wd-showcase', start: 'top bottom', end: '+=480%', scrub: true } });
 
@@ -367,7 +367,7 @@ export default function WebDevPage() {
         // ---------- Process: a deck of step cards in depth, flown through ----------
         cardSection(procMount.current, '.wd-proc', '+=330%', () => createCardScene(procMount.current!, {
           textures: PROCESS.map((pr, i) => processCard(pr, i, PROCESS.length, PROC_BG[i])),
-          back: cardBack(1200, 820), size: [3.6, 2.46], layout: 'depth', dim: '#F6EFE2', shadows: true,
+          back: cardBack(1200, 820), size: [3.6, 2.46], layout: 'depth', dim: '#FFFFFF', shadows: true,
         }), setStep, '.wd-proc-bar');
 
         // ---------- Performance and vitals cards lean toward the cursor ----------
@@ -483,13 +483,13 @@ export default function WebDevPage() {
   const label = 'mb-6 text-xs font-semibold uppercase tracking-[0.2em] md:text-sm';
 
   return (
-    <div ref={rootRef} className="wd-root relative w-full overflow-x-clip bg-[#F6EFE2] font-poppins text-[#19183A]">
+    <div ref={rootRef} className="wd-root relative w-full overflow-x-clip bg-[#FCEBE0] font-poppins text-[#19183A]">
       <Cursor />
       <div ref={bgHost} aria-hidden className="pointer-events-none fixed inset-0 z-0" />
       <div ref={mediaHost} aria-hidden className="pointer-events-none fixed inset-0 z-[60]" />
 
       {/* Preloader */}
-      <div className="wd-pre fixed inset-0 z-[150] bg-[#19183A] p-6 text-[#F6EFE2] md:p-10" style={{ clipPath: 'inset(0% 0% 0% 0%)' }}>
+      <div className="wd-pre fixed inset-0 z-[150] bg-[#19183A] p-6 text-[#FFFFFF] md:p-10" style={{ clipPath: 'inset(0% 0% 0% 0%)' }}>
         <div className="wd-pre-inner flex h-full flex-col justify-between">
           <div className="flex items-center justify-between text-sm">
             <span className="text-lg font-semibold">Obsidian<span className="font-serif font-normal italic">Six</span></span>
@@ -497,7 +497,7 @@ export default function WebDevPage() {
           </div>
           <div>
             <div className="mb-6 h-px w-full bg-white/15">
-              <div className="wd-pre-bar h-px origin-left scale-x-0 bg-[#FD7B28]" />
+              <div className="wd-pre-bar h-px origin-left scale-x-0 bg-brand-grad" />
             </div>
             <div className="flex items-end justify-between gap-6">
               <p className="max-w-xs text-sm opacity-60">Loading a website that loads fast.</p>
@@ -508,7 +508,7 @@ export default function WebDevPage() {
       </div>
 
       {/* Header */}
-      <div className="wd-progress fixed left-0 top-0 z-[120] h-[3px] w-full origin-left scale-x-0 bg-[#FD7B28]" />
+      <div className="wd-progress fixed left-0 top-0 z-[120] h-[3px] w-full origin-left scale-x-0 bg-brand-grad" />
       <header className="wd-header fixed inset-x-0 top-0 z-[110] flex items-center justify-between px-6 py-5 text-white mix-blend-difference md:px-10">
         <Link href="/" className="text-lg font-semibold tracking-tight">
           Obsidian<span className="font-serif font-normal italic">Six</span>
@@ -524,7 +524,7 @@ export default function WebDevPage() {
       </header>
 
       {/* Mobile menu */}
-      <div className={`fixed inset-0 z-[130] flex flex-col justify-between bg-[#19183A] p-6 text-[#F6EFE2] transition-[clip-path] duration-700 ease-[cubic-bezier(0.7,0,0.2,1)] xl:hidden ${menuOpen ? '[clip-path:inset(0_0_0_0)]' : 'pointer-events-none [clip-path:inset(0_0_100%_0)]'}`}>
+      <div className={`fixed inset-0 z-[130] flex flex-col justify-between bg-[#19183A] p-6 text-[#FFFFFF] transition-[clip-path] duration-700 ease-[cubic-bezier(0.7,0,0.2,1)] xl:hidden ${menuOpen ? '[clip-path:inset(0_0_0_0)]' : 'pointer-events-none [clip-path:inset(0_0_100%_0)]'}`}>
         <div className="flex items-center justify-between">
           <span className="text-lg font-semibold">Obsidian<span className="font-serif font-normal italic">Six</span></span>
           <button type="button" className="text-sm font-semibold" onClick={() => setMenuOpen(false)}>Close</button>
@@ -533,7 +533,7 @@ export default function WebDevPage() {
           {NAV.map((n) => (
             <Link key={n.href} href={n.href} onClick={() => setMenuOpen(false)}>{n.label}</Link>
           ))}
-          <span className="font-serif font-normal italic text-[#FD7B28]">Website</span>
+          <span className="font-serif font-normal italic text-[#0070B8]">Website</span>
         </nav>
         <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm opacity-70">
           {[['Services', '.wd-services'], ['Formats', '.wd-showcase'], ['Process', '.wd-proc'], ['Contact', '.wd-cta']].map(([l, s]) => (
@@ -544,15 +544,15 @@ export default function WebDevPage() {
 
       <main className="relative z-[1]">
         {/* 1 — Hero */}
-        <section data-bg="#F6EFE2" className="wd-hero relative h-[100svh] overflow-hidden">
+        <section data-bg="#FCEBE0" className="wd-hero relative h-[100svh] overflow-hidden">
           <div ref={heroMount} className="absolute inset-0" aria-hidden />
           <div className="pointer-events-none relative z-10 flex h-full flex-col justify-end px-6 pb-8 md:px-10 md:pb-12">
             <div className="wd-hero-out"><p className="wd-hero-fade mb-4 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#052D69] md:text-sm">
-              <span className="h-2 w-2 rounded-full bg-[#FD7B28]" /> Website design &amp; development
+              <span className="h-2 w-2 rounded-full bg-brand-grad" /> Website design &amp; development
             </p></div>
             <h1 className="text-[17vw] font-semibold leading-[0.9] tracking-[-0.05em] md:text-[9.2vw]">
               <span className="wd-hl block">Websites</span>
-              <span className="wd-hl block">that <span className="font-serif font-normal italic tracking-[-0.03em] text-[#FD7B28]">move</span></span>
+              <span className="wd-hl block">that <span className="font-serif font-normal italic tracking-[-0.03em] text-[#0070B8]">move</span></span>
               <span className="wd-hl block">people.</span>
             </h1>
             <div className="wd-hero-out mt-8 flex flex-col gap-6 md:mt-10 md:flex-row md:items-end md:justify-between">
@@ -561,7 +561,7 @@ export default function WebDevPage() {
               </p>
               <div className="wd-hero-fade hidden items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#052D69] md:flex">
                 <span className="relative block h-10 w-6 rounded-full border border-[#052D69]/40">
-                  <span className="wd-scroll-dot absolute left-1/2 top-2 h-2 w-1 -translate-x-1/2 rounded-full bg-[#FD7B28]" />
+                  <span className="wd-scroll-dot absolute left-1/2 top-2 h-2 w-1 -translate-x-1/2 rounded-full bg-brand-grad" />
                 </span>
                 Scroll to build
               </div>
@@ -569,12 +569,12 @@ export default function WebDevPage() {
           </div>
           <div className="wd-hero-cap pointer-events-none absolute inset-x-0 top-1/2 z-10 -translate-y-1/2 px-6 text-center text-[8.6vw] font-semibold leading-[1.05] tracking-[-0.045em] md:text-[5.6vw]">
             <span className="block overflow-hidden"><span className="wd-hero-cap-line block">Scattered ideas in.</span></span>
-            <span className="block overflow-hidden"><span className="wd-hero-cap-line block font-serif font-normal italic text-[#FD7B28]">One clear website out.</span></span>
+            <span className="block overflow-hidden"><span className="wd-hero-cap-line block font-serif font-normal italic text-[#0070B8]">One clear website out.</span></span>
           </div>
         </section>
 
         {/* 2 — Statement */}
-        <section data-bg="#FFFFFF" data-pattern="1" className="wd-statement relative px-6 py-[22vh] md:px-10">
+        <section data-bg="#FCEBE0" data-pattern="1" className="wd-statement relative px-6 py-[22vh] md:px-10">
           <p className={`${label} text-[#052D69]`}>(01) What we do</p>
           <p className="text-[10vw] font-semibold leading-[1.1] tracking-[-0.045em] md:text-[6vw]">
             <span className="wd-ink">We design and build websites</span>{' '}
@@ -582,7 +582,7 @@ export default function WebDevPage() {
             <span className="wd-ink">that load fast, read clearly</span>{' '}
             <span className="wd-pill" data-w="1.9em"><img src={mock.grid} alt="" data-gl /></span>{' '}
             <span className="wd-ink">and feel</span>{' '}
-            <span className="font-serif font-normal italic text-[#FD7B28]">alive</span>{' '}
+            <span className="font-serif font-normal italic text-[#0070B8]">alive</span>{' '}
             <span className="wd-pill" data-w="1.9em"><img src={mock.orb} alt="" data-gl /></span>{' '}
             <span className="wd-ink">in every scroll.</span>
           </p>
@@ -604,31 +604,31 @@ export default function WebDevPage() {
         <section data-bg="#052D69" data-pattern="2" className="wd-services relative h-[100svh] overflow-hidden text-white">
           <div ref={svcMount} className="absolute inset-0" aria-hidden data-cursor="Drag" />
           <div className="wd-svc-head pointer-events-none relative z-10 px-6 pt-20 md:px-10 md:pt-28">
-            <p className={`${label} text-[#FD7B28]`}>(02) Services</p>
+            <p className={`${label} text-[#0070B8]`}>(02) Services</p>
             <h2 className="wd-services-title max-w-[16ch] text-[9vw] font-semibold leading-[0.95] tracking-[-0.045em] md:text-[3.6vw]">
               {['Everything', 'a', 'modern', 'website'].map((w) => (
                 <span key={w} className="inline-block overflow-hidden pb-[0.08em] align-bottom"><span className="wd-word inline-block">{w}&nbsp;</span></span>
               ))}
-              <span className="inline-block overflow-hidden pb-[0.08em] align-bottom"><span className="wd-word inline-block font-serif font-normal italic text-[#FD7B28]">needs.</span></span>
+              <span className="inline-block overflow-hidden pb-[0.08em] align-bottom"><span className="wd-word inline-block font-serif font-normal italic text-[#0070B8]">needs.</span></span>
             </h2>
           </div>
           <div className="wd-svc-foot pointer-events-none absolute inset-x-0 bottom-0 z-10 grid gap-3 px-6 pb-7 md:grid-cols-[1.1fr_1fr_auto] md:items-end md:gap-12 md:px-10 md:pb-10">
             <Swap text={SERVICES[svc].title} className="text-[7vw] font-semibold leading-none tracking-[-0.03em] md:text-[2.8vw]" />
             <p key={svc} className="wd-fade-up hidden max-w-md text-base leading-relaxed text-white/70 md:block">{SERVICES[svc].body}</p>
             <div className="flex items-center gap-4">
-              <span className="text-sm font-semibold tabular-nums text-[#FD7B28]">0{svc + 1}</span>
-              <div className="h-[2px] w-32 bg-white/15 md:w-40"><div className="wd-svc-bar h-full origin-left scale-x-0 bg-[#FD7B28]" /></div>
+              <span className="text-sm font-semibold tabular-nums text-[#0070B8]">0{svc + 1}</span>
+              <div className="h-[2px] w-32 bg-white/15 md:w-40"><div className="wd-svc-bar h-full origin-left scale-x-0 bg-brand-grad" /></div>
               <span className="text-sm font-semibold text-white/50">0{SERVICES.length}</span>
             </div>
           </div>
           <p className="wd-svc-hint pointer-events-none absolute right-10 top-28 z-10 hidden items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-white/55 md:flex">
-            Scroll or drag to travel <span className="block h-px w-10 bg-[#FD7B28]" />
+            Scroll or drag to travel <span className="block h-px w-10 bg-brand-grad" />
           </p>
           <ul className="sr-only">{SERVICES.map((sv) => <li key={sv.title}>{sv.title}: {sv.body}</li>)}</ul>
         </section>
 
         {/* 4 — Formats: a dealer's fan of 3D cards */}
-        <section data-bg="#F6EFE2" data-pattern="4" className="wd-showcase relative h-[100svh] overflow-hidden">
+        <section data-bg="#FCEBE0" data-pattern="4" className="wd-showcase relative h-[100svh] overflow-hidden">
           <div className="wd-show-bg pointer-events-none absolute left-0 top-[58%] -translate-y-1/2 whitespace-nowrap text-[30vw] font-semibold leading-none tracking-[-0.06em] text-transparent [-webkit-text-stroke:1.5px_rgba(25,24,58,0.08)]">
             Every format · Every screen · Every format
           </div>
@@ -637,14 +637,14 @@ export default function WebDevPage() {
             <div>
               <p className={`${label} text-[#052D69]`}>(03) Formats</p>
               <h2 className="wd-split text-[9vw] font-semibold leading-[0.95] tracking-[-0.045em] md:text-[3.8vw]">
-                Built for every kind <span className="font-serif font-normal italic text-[#FD7B28]">of business.</span>
+                Built for every kind <span className="font-serif font-normal italic text-[#0070B8]">of business.</span>
               </h2>
             </div>
             <div className="w-56">
               <Swap text={SHOWCASE[fmt].title} className="text-lg font-semibold" />
               <div className="mt-2 flex items-center gap-3">
                 <span className="text-xs font-semibold tabular-nums">0{fmt + 1}</span>
-                <div className="h-[2px] flex-1 bg-[#19183A]/10"><div className="wd-track-bar h-full origin-left scale-x-0 bg-[#FD7B28]" /></div>
+                <div className="h-[2px] flex-1 bg-[#19183A]/10"><div className="wd-track-bar h-full origin-left scale-x-0 bg-brand-grad" /></div>
                 <span className="text-xs font-semibold text-[#19183A]/50">0{SHOWCASE.length}</span>
               </div>
             </div>
@@ -653,7 +653,7 @@ export default function WebDevPage() {
         </section>
 
         {/* 5 — Performance: pinned, scrubbed with the scroll */}
-        <section data-bg="#FFFFFF" data-pattern="3" className="wd-perf relative flex h-[100svh] items-center overflow-hidden px-5 md:px-10">
+        <section data-bg="#FCEBE0" data-pattern="3" className="wd-perf relative flex h-[100svh] items-center overflow-hidden px-5 md:px-10">
           <div className="pointer-events-none absolute inset-0 flex items-center justify-center" aria-hidden>
             <span className="wd-perf-100 block select-none text-[62vw] font-semibold leading-none tracking-[-0.08em] text-transparent [-webkit-text-stroke:2px_rgba(12,206,107,0.24)] md:text-[40vw]">100</span>
           </div>
@@ -662,7 +662,7 @@ export default function WebDevPage() {
               <div>
                 <p className={`${label} text-[#052D69]`}>(04) Performance</p>
                 <h2 className="wd-perf-big text-[12vw] font-semibold leading-[0.95] tracking-[-0.05em] md:text-[6.4vw]">
-                  Fast is a <span className="font-serif font-normal italic text-[#FD7B28]">feature.</span>
+                  Fast is a <span className="font-serif font-normal italic text-[#0070B8]">feature.</span>
                 </h2>
               </div>
               <p className="wd-perf-copy max-w-sm text-sm text-[#19183A]/70 md:pb-3 md:text-lg">
@@ -671,7 +671,7 @@ export default function WebDevPage() {
             </div>
             <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-6">
               {SCORES.map((s) => (
-                <div key={s} data-tilt className="wd-perf-card flex flex-col items-center rounded-[1.75rem] bg-[#F6EFE2] p-4 shadow-[0_20px_40px_-28px_rgba(25,24,58,0.5)] md:p-8">
+                <div key={s} data-tilt className="wd-perf-card flex flex-col items-center rounded-[1.75rem] bg-[#FFFFFF] p-4 shadow-[0_20px_40px_-28px_rgba(25,24,58,0.5)] md:p-8">
                   <div className="relative h-20 w-20 md:h-36 md:w-36">
                     <svg viewBox="0 0 120 120" className="h-full w-full -rotate-90">
                       <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(12,206,107,0.15)" strokeWidth="8" />
@@ -691,7 +691,7 @@ export default function WebDevPage() {
                     <span className="text-lg font-semibold md:text-2xl">{v.v}</span>
                   </div>
                   <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#19183A]/10">
-                    <div className="wd-vital-bar h-full w-full origin-left scale-x-0 rounded-full bg-gradient-to-r from-[#FD7B28] to-[#FFB27F]" />
+                    <div className="wd-vital-bar h-full w-full origin-left scale-x-0 rounded-full bg-gradient-to-r from-[#0070B8] to-[#A39CB8]" />
                   </div>
                 </div>
               ))}
@@ -704,14 +704,14 @@ export default function WebDevPage() {
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_55%_at_65%_60%,rgba(8,109,221,0.32),transparent_70%)]" />
           <div ref={devicesMount} className="absolute inset-x-0 bottom-0 top-[34%] md:inset-y-0 md:left-[28%] md:right-0" aria-hidden />
           <div className="wd-resp-copy relative z-10 flex h-full max-w-md flex-col justify-start px-6 pt-24 md:justify-center md:px-10 md:pt-0">
-            <p className={`${label} text-[#FD7B28]`}>(05) Responsive</p>
+            <p className={`${label} text-[#0070B8]`}>(05) Responsive</p>
             <h2 className="wd-split mb-5 text-[11vw] font-semibold leading-[0.92] tracking-[-0.045em] md:text-[4.6vw]">
-              One site. <span className="font-serif font-normal italic text-[#FFB27F]">Every screen.</span>
+              One site. <span className="font-serif font-normal italic text-[#A39CB8]">Every screen.</span>
             </h2>
             <p className="mb-8 hidden text-white/70 md:block">Layouts are designed for each breakpoint, not squeezed. Text, images and motion are tuned for the screen in your hand.</p>
             <ul className="flex gap-2 md:flex-col md:gap-3">
               {DEVICES.map((d, i) => (
-                <li key={d.name} className={`flex items-center justify-between gap-6 rounded-full border px-4 py-2 text-sm transition-all duration-500 md:px-5 md:py-3 ${device === i ? 'border-[#FD7B28] bg-[#FD7B28] text-[#19183A]' : 'border-white/20 text-white/75'}`}>
+                <li key={d.name} className={`flex items-center justify-between gap-6 rounded-full border px-4 py-2 text-sm transition-all duration-500 md:px-5 md:py-3 ${device === i ? 'border-[#0070B8] bg-brand-grad text-white' : 'border-white/20 text-white/75'}`}>
                   <span className="font-semibold">{d.name}</span>
                   <span className="hidden opacity-70 md:inline">{d.size}</span>
                 </li>
@@ -721,12 +721,12 @@ export default function WebDevPage() {
         </section>
 
         {/* 7 — Process: a deck of step cards in depth */}
-        <section data-bg="#F6EFE2" data-pattern="1" className="wd-proc relative h-[100svh] overflow-hidden">
+        <section data-bg="#FCEBE0" data-pattern="1" className="wd-proc relative h-[100svh] overflow-hidden">
           <div ref={procMount} className="absolute inset-x-0 bottom-0 top-[36%] md:inset-y-0 md:left-[34%] md:right-0" aria-hidden data-cursor="Step" />
           <div className="pointer-events-none relative z-10 flex h-full flex-col px-6 pt-24 md:w-[38%] md:justify-center md:px-10 md:pt-0">
             <p className={`${label} text-[#052D69]`}>(06) Process</p>
             <h2 className="wd-split mb-6 text-[11vw] font-semibold leading-[0.92] tracking-[-0.045em] md:mb-8 md:text-[4.2vw]">
-              Seven weeks, <span className="font-serif font-normal italic text-[#FD7B28]">zero guesswork.</span>
+              Seven weeks, <span className="font-serif font-normal italic text-[#0070B8]">zero guesswork.</span>
             </h2>
             <div className="flex items-end gap-4">
               <div className="h-[16vw] overflow-hidden text-[16vw] font-semibold leading-none tracking-[-0.06em] md:h-[7vw] md:text-[7vw]">
@@ -739,18 +739,18 @@ export default function WebDevPage() {
                 <Swap text={PROCESS[step].title} className="text-2xl font-semibold md:text-3xl" />
               </div>
             </div>
-            <div className="mt-6 h-[2px] w-48 bg-[#19183A]/10"><div className="wd-proc-bar h-full origin-left scale-x-0 bg-[#FD7B28]" /></div>
+            <div className="mt-6 h-[2px] w-48 bg-[#19183A]/10"><div className="wd-proc-bar h-full origin-left scale-x-0 bg-brand-grad" /></div>
           </div>
           <ol className="sr-only">{PROCESS.map((pr) => <li key={pr.title}>{pr.weeks}, {pr.title}: {pr.body}</li>)}</ol>
         </section>
 
         {/* 8 — Stack: word drum */}
-        <section data-bg="#FD7B28" data-pattern="2" className="wd-stack relative overflow-hidden px-6 py-[16vh] md:px-10">
+        <section data-bg="#E7F5FD" data-pattern="2" className="wd-stack relative bg-brand-light overflow-hidden px-6 py-[16vh] md:px-10">
           <div className="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-2">
             <div className="wd-rise">
               <p className={`${label} text-[#19183A]`}>(07) Stack</p>
               <h2 className="wd-split mb-5 text-[11vw] font-semibold leading-[0.92] tracking-[-0.045em] md:text-[4.6vw]">
-                Modern tools. <span className="font-serif font-normal italic text-white">No lock-in.</span>
+                Modern tools. <span className="bg-brand-grad bg-clip-text font-serif font-normal italic text-transparent">No lock-in.</span>
               </h2>
               <p className="max-w-md text-lg text-[#19183A]/80">You own the code and the content. We pick tools your team can hire for and keep running after launch.</p>
             </div>
@@ -762,7 +762,7 @@ export default function WebDevPage() {
                     className="absolute inset-x-0 top-1/2 -mt-[0.6em] text-center text-[12vw] font-semibold leading-[1.2] tracking-[-0.04em] [backface-visibility:hidden] md:text-[5.4vw]"
                     style={{ transform: `rotateX(${(-360 / STACK.length) * i}deg) translateZ(2.4em)` }}
                   >
-                    <span className={i % 3 === 1 ? 'font-serif font-normal italic text-white' : ''}>{s}</span>
+                    <span className={i % 3 === 1 ? 'bg-brand-grad bg-clip-text font-serif font-normal italic text-transparent' : ''}>{s}</span>
                   </div>
                 ))}
               </div>
@@ -775,11 +775,11 @@ export default function WebDevPage() {
         {/* 9 — CTA + footer */}
         <section data-bg="#052D69" data-pattern="2" className="wd-cta relative flex min-h-[100svh] flex-col justify-between px-6 pb-8 pt-[18vh] text-white md:px-10">
           <div>
-            <p className={`${label} text-[#FD7B28]`}>(08) Have a project in mind?</p>
+            <p className={`${label} text-[#0070B8]`}>(08) Have a project in mind?</p>
             <h2 className="wd-cta-title text-[21vw] font-semibold leading-[0.85] tracking-[-0.06em] md:text-[14vw]">Let&apos;s build.</h2>
             <div className="mt-12 flex flex-col items-start gap-8 md:flex-row md:items-center md:justify-between">
               <p className="max-w-md text-lg text-white/75">Tell us about your project. You will get a reply within one working day with next steps and a rough timeline.</p>
-              <a href={MAIL} data-magnetic data-cursor="Hello" className="flex h-40 w-40 items-center justify-center rounded-full bg-[#FD7B28] text-center text-base font-semibold text-[#19183A] transition-colors hover:bg-white md:h-48 md:w-48 md:text-lg">
+              <a href={MAIL} data-magnetic data-cursor="Hello" className="flex h-40 w-40 items-center justify-center rounded-full bg-brand-grad text-center text-base font-semibold text-white transition-colors hover:bg-white hover:bg-none hover:text-[#19183A] md:h-48 md:w-48 md:text-lg">
                 Start a<br />project →
               </a>
             </div>

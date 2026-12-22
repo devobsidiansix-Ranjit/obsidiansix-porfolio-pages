@@ -33,7 +33,7 @@
   height: 1.1em;
   margin-left: 2px;
   vertical-align: -0.18em;
-  background: #fd7b28;
+  background: #0070b8;
   animation: ga-blink 1s steps(2, end) infinite;
 }
 @keyframes ga-blink {
@@ -68,7 +68,7 @@
 
 /* Intent: the heat that rises as buying intent does */
 .ga-heat {
-  background: radial-gradient(closest-side, rgba(253, 123, 40, 0.95), rgba(253, 123, 40, 0.45) 55%, rgba(253, 123, 40, 0) 100%);
+  background: radial-gradient(closest-side, rgba(0, 112, 184, 0.95), rgba(0, 112, 184, 0.45) 55%, rgba(0, 112, 184, 0) 100%);
 }
 
 /* Campaign objects */
@@ -121,11 +121,11 @@
 .ga-node.is-on .ga-node-card {
   transform: scale(1);
   opacity: 1;
-  border-color: #fd7b28;
+  border-color: #0070b8;
   box-shadow: 0 24px 50px -30px rgba(25, 24, 58, 0.6);
 }
 .ga-node.is-on .ga-node-dot {
-  background: #fd7b28;
+  background: linear-gradient(135deg, #052d69 0%, #0070b8 100%);
 }
 
 @media (prefers-reduced-motion: reduce) {

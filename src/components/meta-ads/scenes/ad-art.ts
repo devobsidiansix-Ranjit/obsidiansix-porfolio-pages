@@ -7,22 +7,22 @@ import * as THREE from 'three';
 export type Kind = 'feed' | 'story' | 'reel' | 'carousel' | 'offer' | 'lead';
 export type Spec = { kind: Kind; bg: string; bg2: string; fg: string; accent: string; head: string; cta: string; shape: number };
 
-const SANS = '"Plus Jakarta Sans", system-ui, sans-serif';
-const DISPLAY = '"Unbounded", "Plus Jakarta Sans", sans-serif';
+const SANS = '"Poppins", system-ui, sans-serif';
+const DISPLAY = '"Unbounded", "Poppins", sans-serif';
 
 export const SPECS: Spec[] = [
-  { kind: 'feed', bg: '#F6EFE2', bg2: '#FCEBE0', fg: '#19183A', accent: '#FD7B28', head: 'Made for mornings', cta: 'Shop now', shape: 0 },
-  { kind: 'reel', bg: '#FD7B28', bg2: '#FFB27F', fg: '#19183A', accent: '#FFFFFF', head: 'Watch it in 15s', cta: 'Learn more', shape: 1 },
-  { kind: 'story', bg: '#052D69', bg2: '#2F6BFF', fg: '#FFFFFF', accent: '#FD7B28', head: 'New season drop', cta: 'Shop now', shape: 2 },
-  { kind: 'carousel', bg: '#E7F5FD', bg2: '#FFFFFF', fg: '#19183A', accent: '#2F6BFF', head: 'Pick your colour', cta: 'See all', shape: 3 },
-  { kind: 'offer', bg: '#FCEBE0', bg2: '#F6EFE2', fg: '#19183A', accent: '#FD7B28', head: 'Free delivery this week', cta: 'Order now', shape: 0 },
-  { kind: 'lead', bg: '#FFFFFF', bg2: '#E7F5FD', fg: '#19183A', accent: '#2F6BFF', head: 'Get a free quote', cta: 'Sign up', shape: 2 },
-  { kind: 'reel', bg: '#19183A', bg2: '#2F6BFF', fg: '#FFFFFF', accent: '#FD7B28', head: '3 ways to use it', cta: 'Watch more', shape: 3 },
-  { kind: 'feed', bg: '#2F6BFF', bg2: '#7FA4FF', fg: '#FFFFFF', accent: '#FD7B28', head: 'Built to last', cta: 'Learn more', shape: 1 },
-  { kind: 'story', bg: '#FFB27F', bg2: '#FD7B28', fg: '#19183A', accent: '#19183A', head: 'Last chance', cta: 'Book now', shape: 0 },
-  { kind: 'carousel', bg: '#19183A', bg2: '#052D69', fg: '#FFFFFF', accent: '#FD7B28', head: 'Before & after', cta: 'Swipe', shape: 2 },
-  { kind: 'offer', bg: '#052D69', bg2: '#19183A', fg: '#FFFFFF', accent: '#FFB27F', head: 'Try it for 14 days', cta: 'Start now', shape: 1 },
-  { kind: 'lead', bg: '#F6EFE2', bg2: '#FFFFFF', fg: '#19183A', accent: '#FD7B28', head: 'Book a call', cta: 'Get in touch', shape: 3 },
+  { kind: 'feed', bg: '#FFFFFF', bg2: '#FCEBE0', fg: '#19183A', accent: '#0070B8', head: 'Made for mornings', cta: 'Shop now', shape: 0 },
+  { kind: 'reel', bg: '#0070B8', bg2: '#A39CB8', fg: '#FFFFFF', accent: '#19183A', head: 'Watch it in 15s', cta: 'Learn more', shape: 1 },
+  { kind: 'story', bg: '#052D69', bg2: '#0070B8', fg: '#FFFFFF', accent: '#0070B8', head: 'New season drop', cta: 'Shop now', shape: 2 },
+  { kind: 'carousel', bg: '#E7F5FD', bg2: '#FFFFFF', fg: '#19183A', accent: '#0070B8', head: 'Pick your colour', cta: 'See all', shape: 3 },
+  { kind: 'offer', bg: '#FCEBE0', bg2: '#FFFFFF', fg: '#19183A', accent: '#0070B8', head: 'Free delivery this week', cta: 'Order now', shape: 0 },
+  { kind: 'lead', bg: '#FFFFFF', bg2: '#E7F5FD', fg: '#19183A', accent: '#0070B8', head: 'Get a free quote', cta: 'Sign up', shape: 2 },
+  { kind: 'reel', bg: '#19183A', bg2: '#0070B8', fg: '#FFFFFF', accent: '#0070B8', head: '3 ways to use it', cta: 'Watch more', shape: 3 },
+  { kind: 'feed', bg: '#0070B8', bg2: '#7FA4FF', fg: '#FFFFFF', accent: '#0070B8', head: 'Built to last', cta: 'Learn more', shape: 1 },
+  { kind: 'story', bg: '#A39CB8', bg2: '#0070B8', fg: '#19183A', accent: '#19183A', head: 'Last chance', cta: 'Book now', shape: 0 },
+  { kind: 'carousel', bg: '#19183A', bg2: '#052D69', fg: '#FFFFFF', accent: '#0070B8', head: 'Before & after', cta: 'Swipe', shape: 2 },
+  { kind: 'offer', bg: '#052D69', bg2: '#19183A', fg: '#FFFFFF', accent: '#A39CB8', head: 'Try it for 14 days', cta: 'Start now', shape: 1 },
+  { kind: 'lead', bg: '#FFFFFF', bg2: '#FFFFFF', fg: '#19183A', accent: '#0070B8', head: 'Book a call', cta: 'Get in touch', shape: 3 },
 ];
 
 function rr(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
@@ -267,7 +267,7 @@ export function drawCreative(spec: Spec, w: number, h: number, round = false) {
     ctx.beginPath();
     ctx.arc(0, 0, u * 11, 0, Math.PI * 2);
     ctx.fill();
-    ctx.fillStyle = spec.accent === '#FFB27F' ? '#19183A' : '#FFFFFF';
+    ctx.fillStyle = spec.accent === '#A39CB8' ? '#19183A' : '#FFFFFF';
     ctx.font = `800 ${u * 4.2}px ${DISPLAY}`;
     ctx.textAlign = 'center';
     ctx.fillText('NEW', 0, u * 1.5);

@@ -51,7 +51,7 @@ void main() {
   col += smoothstep(0.16, 0.0, abs(band)) * 0.16 + smoothstep(0.03, 0.0, abs(band - 0.06)) * 0.1;
   // Orange rim on the active card
   float rim = smoothstep(-0.03, -0.012, d) * (uActive * 0.9 + uHover * 0.6);
-  col = mix(col, vec3(0.992, 0.482, 0.157), rim);
+  col = mix(col, vec3(0.0, 0.439, 0.722), rim);
   col = mix(col, uDimCol, uDim);
   gl_FragColor = vec4(col, mask * uOpacity);
 }`;

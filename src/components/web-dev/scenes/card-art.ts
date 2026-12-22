@@ -4,11 +4,11 @@ import { mockupTexture } from './textures';
 // Canvas artwork for the 3D cards: service cards, format cards, process cards and a shared back.
 // Drawn after fonts load, at high resolution so the text stays sharp in 3D.
 
-const SANS = '"Poppins", "Plus Jakarta Sans", system-ui, sans-serif';
+const SANS = '"Poppins", system-ui, sans-serif';
 const SERIF = '"Times New Roman", Times, Georgia, serif';
 const INK = '#19183A';
 const NAVY = '#052D69';
-const ORANGE = '#FD7B28';
+const ORANGE = '#0070B8';
 
 function make(w: number, h: number) {
   const c = document.createElement('canvas');
@@ -101,7 +101,7 @@ export function formatCard(f: { title: string; body: string; art: string; tone: 
   ctx.font = `400 28px ${SANS}`;
   ctx.fillStyle = dark ? 'rgba(255,255,255,0.7)' : 'rgba(25,24,58,0.68)';
   ctx.fillText(f.body, 56, 868);
-  pill(ctx, `0${i + 1}`, W - 140, 776, 26, dark ? ORANGE : INK, dark ? INK : '#fff');
+  pill(ctx, `0${i + 1}`, W - 140, 776, 26, dark ? ORANGE : INK, '#fff');
   return tex(c);
 }
 
@@ -144,7 +144,7 @@ export function cardBack(w: number, h: number) {
   for (let y = 30; y < h; y += 44) {
     for (let x = 30; x < w; x += 44) {
       const d = Math.hypot(x - w / 2, y - h / 2) / Math.hypot(w / 2, h / 2);
-      ctx.fillStyle = `rgba(253,123,40,${0.08 + (1 - d) * 0.35})`;
+      ctx.fillStyle = `rgba(0, 112, 184,${0.08 + (1 - d) * 0.35})`;
       ctx.beginPath();
       ctx.arc(x, y, 3 + (1 - d) * 3, 0, Math.PI * 2);
       ctx.fill();

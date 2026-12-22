@@ -117,12 +117,12 @@ export default function OrganicSimulator() {
         <div>
           <p className="text-[10px] font-medium uppercase tracking-[0.16em] opacity-60">(Growth simulator)</p>
           <h2 className="mt-3 max-w-3xl text-4xl font-semibold leading-[1] tracking-[-0.045em] sm:text-6xl">
-            What consistency <span className="font-serif font-normal italic text-[#FD7B28]">compounds</span> into
+            What consistency <span className="font-serif font-normal italic text-[#0070B8]">compounds</span> into
           </h2>
         </div>
         <p className="max-w-sm text-sm leading-relaxed opacity-75">
           Growth snowballs: every post reaches new people, some of them follow, and they share your next post with even more people. Move the controls
-          to see what a year of steady posting does, with <b className="text-[#FD7B28]">₹0 on ads</b>.
+          to see what a year of steady posting does, with <b className="text-[#0070B8]">₹0 on ads</b>.
         </p>
       </div>
 
@@ -153,7 +153,7 @@ export default function OrganicSimulator() {
                 <Count value={followers[shown]} format={(n) => Math.round(n).toLocaleString('en-IN')} />
               </p>
             </div>
-            <span className="rounded-full bg-[#FD7B28]/10 px-3 py-1.5 text-xs font-semibold text-[#FD7B28]">
+            <span className="rounded-full bg-[#0070B8]/10 px-3 py-1.5 text-xs font-semibold text-[#0070B8]">
               +<Count value={(followers[shown] / start - 1) * 100} format={(n) => `${Math.round(n)}%`} /> vs today
             </span>
           </div>
@@ -173,8 +173,8 @@ export default function OrganicSimulator() {
           >
             <defs>
               <linearGradient id="so-sim-fill" x1="0" x2="0" y1="0" y2="1">
-                <stop offset="0%" stopColor="#FD7B28" stopOpacity="0.35" />
-                <stop offset="100%" stopColor="#FD7B28" stopOpacity="0" />
+                <stop offset="0%" stopColor="#0070B8" stopOpacity="0.35" />
+                <stop offset="100%" stopColor="#0070B8" stopOpacity="0" />
               </linearGradient>
             </defs>
             {/* grid */}
@@ -184,8 +184,8 @@ export default function OrganicSimulator() {
             {/* selected range */}
             <path d={area} fill="url(#so-sim-fill)" className="transition-[d] duration-500" />
             {/* full-year projection (dashed) + selected part (solid) */}
-            <path d={line(followers)} fill="none" stroke="#FD7B28" strokeOpacity="0.35" strokeWidth="2" strokeDasharray="4 6" vectorEffect="non-scaling-stroke" />
-            <path className="so-sim-draw transition-[d] duration-500" pathLength={1} strokeDasharray="1" d={line(followers, months)} fill="none" stroke="#FD7B28" strokeWidth="3" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+            <path d={line(followers)} fill="none" stroke="#0070B8" strokeOpacity="0.35" strokeWidth="2" strokeDasharray="4 6" vectorEffect="non-scaling-stroke" />
+            <path className="so-sim-draw transition-[d] duration-500" pathLength={1} strokeDasharray="1" d={line(followers, months)} fill="none" stroke="#0070B8" strokeWidth="3" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
             {/* no posting */}
             <path className="so-sim-draw" pathLength={1} strokeDasharray="1" d={line(idle)} fill="none" stroke="#052D69" strokeOpacity="0.45" strokeWidth="2" vectorEffect="non-scaling-stroke" />
             {/* milestones */}
@@ -199,7 +199,7 @@ export default function OrganicSimulator() {
             ))}
             {/* cursor */}
             <line x1={x(shown)} x2={x(shown)} y1={PAD.t} y2={H - PAD.b} stroke="#19183A" strokeOpacity="0.25" strokeDasharray="3 4" />
-            <circle cx={x(shown)} cy={y(followers[shown])} r="7" fill="#FD7B28" stroke="#fff" strokeWidth="3" />
+            <circle cx={x(shown)} cy={y(followers[shown])} r="7" fill="#0070B8" stroke="#fff" strokeWidth="3" />
             {/* month axis */}
             {Array.from({ length: 13 }, (_, m) => (
               <text key={m} x={x(m)} y={H - 6} textAnchor="middle" fontSize="11" fill="#19183A" opacity={m === shown ? 1 : 0.4} fontWeight={m === shown ? 700 : 400}>
@@ -209,7 +209,7 @@ export default function OrganicSimulator() {
           </svg>
           <div className="mt-2 flex flex-wrap gap-4 text-[11px] font-medium">
             <span className="flex items-center gap-2">
-              <span className="h-[3px] w-5 rounded bg-[#FD7B28]" /> With us, ₹0 ads
+              <span className="h-[3px] w-5 rounded bg-brand-grad" /> With us, ₹0 ads
             </span>
             <span className="flex items-center gap-2">
               <span className="h-[2px] w-5 rounded bg-[#052D69]/45" /> If you stop posting
@@ -237,14 +237,14 @@ export default function OrganicSimulator() {
             <label className="block">
               <span className="flex justify-between text-sm font-medium">
                 <span>Posts per week</span>
-                <span className="text-[#FD7B28]">{perWeek}</span>
+                <span className="text-[#0070B8]">{perWeek}</span>
               </span>
               <input type="range" min={1} max={14} value={perWeek} onChange={(e) => setPerWeek(Number(e.target.value))} data-cursor="Drag" className="so-range mt-4 w-full" />
             </label>
             <label className="block sm:col-span-2">
               <span className="flex justify-between text-sm font-medium">
                 <span>Months</span>
-                <span className="text-[#FD7B28]">{months}</span>
+                <span className="text-[#0070B8]">{months}</span>
               </span>
               <input type="range" min={1} max={12} value={months} onChange={(e) => setMonths(Number(e.target.value))} data-cursor="Drag" className="so-range mt-4 w-full" />
             </label>
@@ -255,7 +255,7 @@ export default function OrganicSimulator() {
         <div className="flex flex-col gap-5">
           <div className="so-sim-reveal rounded-[1.75rem] bg-[#19183A] p-5 text-white shadow-[0_30px_80px_-40px_rgba(25,24,58,0.6)] sm:p-7">
             <div className="flex items-center gap-4">
-              <span className="h-16 w-16 shrink-0 rounded-full p-[3px]" style={{ background: 'linear-gradient(135deg,#FD7B28,#086DDD)' }}>
+              <span className="h-16 w-16 shrink-0 rounded-full p-[3px]" style={{ background: 'linear-gradient(135deg,#0070B8,#086DDD)' }}>
                 <span className="block h-full w-full rounded-full border-[3px] border-[#19183A] bg-[#052D69]" />
               </span>
               <div className="grid flex-1 grid-cols-3 text-center">
@@ -296,7 +296,7 @@ export default function OrganicSimulator() {
             </p>
           </div>
 
-          <div className="so-sim-reveal rounded-[1.75rem] bg-[#FD7B28] p-5 text-[#19183A] sm:p-7">
+          <div className="so-sim-reveal rounded-[1.75rem] bg-brand-grad p-5 text-white sm:p-7">
             <p className="text-[10px] font-semibold uppercase tracking-[0.16em] opacity-70">Buying this reach with ads would cost about</p>
             <p className="mt-2 text-4xl font-semibold tracking-[-0.04em] sm:text-5xl">
               <Count value={adCost} format={inr} />

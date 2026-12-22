@@ -85,7 +85,7 @@ void main() {
   col += (light ? -1.0 : 1.0) * b * 0.016;
   // Soft light that follows the cursor
   float glow = exp(-md * md / (2.0 * 280.0 * 280.0));
-  col += (light ? vec3(0.99, 0.48, 0.16) * 0.035 : vec3(0.55, 0.7, 1.0) * 0.05) * glow;
+  col += (light ? vec3(0.0, 0.44, 0.72) * 0.035 : vec3(0.55, 0.7, 1.0) * 0.05) * glow;
   col = mix(col, ink, a);
   col += (hash12(gl_FragCoord.xy + fract(uTime * 7.0) * 100.0) - 0.5) * 0.022;
   gl_FragColor = vec4(col, 1.0);

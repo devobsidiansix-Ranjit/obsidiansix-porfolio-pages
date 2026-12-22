@@ -13,7 +13,7 @@ export function rng(seed: number) {
 
 // Canvas-drawn website mockups, used as Three.js textures and as <img> sources.
 
-const FONT = '"Poppins", "Plus Jakarta Sans", system-ui, sans-serif';
+const FONT = '"Poppins", system-ui, sans-serif';
 
 function canvas(w: number, h: number) {
   const c = document.createElement('canvas');
@@ -40,8 +40,8 @@ function toTexture(c: HTMLCanvasElement, srgb = true) {
 const C = {
   navy: '#052D69',
   indigo: '#19183A',
-  orange: '#FD7B28',
-  orangeSoft: '#FF914D',
+  orange: '#0070B8',
+  orangeSoft: '#A39CB8',
   peach: '#FCEBE0',
   sky: '#E7F5FD',
   blue: '#086DDD',
@@ -137,7 +137,7 @@ export function mockupTexture(kind: string) {
     title(ctx, 'default.', 570, 250, 54, C.orange, 400);
     rr(ctx, 570, 290, 150, 44, 22, C.indigo);
     title(ctx, 'Get started', 595, 318, 17, '#fff', 600);
-    for (let i = 0; i < 3; i++) rr(ctx, 570 + i * 140, 390, 124, 190, 16, [C.peach, C.sky, '#FFE3CF'][i]);
+    for (let i = 0; i < 3; i++) rr(ctx, 570 + i * 140, 390, 124, 190, 16, [C.peach, C.sky, '#E7F5FD'][i]);
   } else if (kind === 'cart') {
     // E-commerce: product grid with prices and a cart badge
     title(ctx, 'Shop', 50, 120, 42, C.indigo);
@@ -163,7 +163,7 @@ export function mockupTexture(kind: string) {
     // CMS: block editor (dark)
     rr(ctx, 0, 54, 250, H - 54, 0, '#0f0e24');
     ['Pages', 'Home', 'About', 'Journal', 'Products', 'Settings'].forEach((t, i) => {
-      if (i === 1) rr(ctx, 16, 92 + i * 44, 218, 36, 10, 'rgba(253,123,40,0.18)');
+      if (i === 1) rr(ctx, 16, 92 + i * 44, 218, 36, 10, 'rgba(0, 112, 184,0.18)');
       title(ctx, t, 34, 116 + i * 44, 17, i === 0 ? 'rgba(255,255,255,0.4)' : i === 1 ? C.orange : '#ffffffcc', i === 0 ? 500 : 600);
     });
     const blocks = ['Hero', 'Logos', 'Features', 'Testimonials', 'Call to action'];
@@ -185,7 +185,7 @@ export function mockupTexture(kind: string) {
   } else if (kind === 'orb') {
     // WebGL: glowing orb scene (dark)
     const g = ctx.createRadialGradient(W / 2, H / 2 + 30, 20, W / 2, H / 2 + 30, 300);
-    g.addColorStop(0, '#ffd2b0');
+    g.addColorStop(0, '#e7f5fd');
     g.addColorStop(0.25, C.orange);
     g.addColorStop(0.55, '#3b2a8a');
     g.addColorStop(1, 'rgba(25,24,58,0)');
@@ -261,16 +261,16 @@ export function screenTexture(kind: 'desktop' | 'tablet' | 'phone') {
     g.addColorStop(1, C.indigo);
     rr(ctx, x, y, w, h, 22, g);
     const rg = ctx.createRadialGradient(x + w / 2, y + h / 2, 4, x + w / 2, y + h / 2, Math.min(w, h) * 0.32);
-    rg.addColorStop(0, '#ffd2b0');
+    rg.addColorStop(0, '#e7f5fd');
     rg.addColorStop(0.5, C.orange);
-    rg.addColorStop(1, 'rgba(253,123,40,0)');
+    rg.addColorStop(1, 'rgba(0, 112, 184,0)');
     ctx.fillStyle = rg;
     ctx.fillRect(x, y, w, h);
   };
   if (kind === 'desktop') {
     heroText(pad, 170, 62);
     orb(W * 0.55, 110, W * 0.39, 340);
-    [C.peach, C.sky, '#FFE3CF'].forEach((col, i) => rr(ctx, pad + i * ((W - pad * 2 + 24) / 3), 480, (W - pad * 2 - 48) / 3, 120, 18, col));
+    [C.peach, C.sky, '#E7F5FD'].forEach((col, i) => rr(ctx, pad + i * ((W - pad * 2 + 24) / 3), 480, (W - pad * 2 - 48) / 3, 120, 18, col));
   } else if (kind === 'tablet') {
     heroText(pad, 160, 54);
     orb(pad, 430, W - pad * 2, 200);

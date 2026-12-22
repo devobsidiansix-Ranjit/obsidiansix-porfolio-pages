@@ -1,50 +1,31 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import NothinHero from '@/components/graphic-design/nothin-hero';
 import RevealText from '@/components/common/reveal-text';
 import ScrollToTop from '@/components/common/scroll-to-top';
-import WorksGallery3D from '@/components/graphic-design/works-gallery-3d';
 import WorkDetailsModal from '@/components/graphic-design/work-details-modal';
 import type { ClientCluster } from '@/lib/graphic-design-projects';
-import { WORK_CLUSTERS, WORK_CATEGORIES } from '@/lib/graphic-design-works';
+import CategoryWorks from '@/components/graphic-design/category-works';
+import { WORK_CLUSTERS } from '@/lib/graphic-design-works';
 import CaseStudies from '@/components/common/case-studies';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const CATEGORIES = ['ALL', ...WORK_CATEGORIES] as const;
-type CategoryFilter = (typeof CATEGORIES)[number];
-
 export default function NothinPage() {
-  const [activeCategory, setActiveCategory] = useState<CategoryFilter>('ALL');
   const [selectedClient, setSelectedClient] = useState<ClientCluster | null>(null);
   const [selectedArtworkId, setSelectedArtworkId] = useState<string | undefined>(undefined);
 
   const rootRef = useRef<HTMLDivElement>(null);
   const brandMarkRef = useRef<HTMLAnchorElement>(null);
   const showreelSectionRef = useRef<HTMLElement>(null);
+  const pageBgRef = useRef<HTMLDivElement>(null);
   const videoBoxRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const worksSectionRef = useRef<HTMLElement>(null);
   const [isWorksDark, setIsWorksDark] = useState(false);
-
-  const allArtworks = useMemo(
-    () =>
-      WORK_CLUSTERS.flatMap((cluster) =>
-        cluster.artworks.map((artwork) => ({ cluster, artwork }))
-      ),
-    []
-  );
-
-  const filteredArtworks = useMemo(
-    () =>
-      activeCategory === 'ALL'
-        ? allArtworks
-        : allArtworks.filter((i) => i.artwork.kind === activeCategory),
-    [activeCategory, allArtworks]
-  );
 
   useEffect(() => {
     const videoEl = videoRef.current;
@@ -60,27 +41,23 @@ export default function NothinPage() {
 
     const ctx = gsap.context(() => {
       if (worksSectionRef.current && rootRef.current) {
-        // Scrubbed light -> dark blend tied to scroll position (no hard switch point)
-        gsap.fromTo(
-          rootRef.current,
-          { backgroundColor: '#FFFFFF', color: '#0B0B0B' },
-          {
-            backgroundColor: '#0B0B0B',
-            color: '#F6EFE2',
-            ease: 'none',
-            scrollTrigger: {
-              trigger: worksSectionRef.current,
-              start: 'top 95%',
-              end: 'top 25%',
-              scrub: true,
-            },
-          }
-        );
+        // Light until the Works trigger, then the whole screen (showreel + Works) turns black at once.
+        // The page gradient sits on one fixed layer over a black root; fading it out reveals the black.
+        const toDark = gsap
+          .timeline({ paused: true })
+          .to(pageBgRef.current, { opacity: 0, duration: 0.7, ease: 'power2.inOut' }, 0)
+          .fromTo(rootRef.current, { color: '#1B1B1B' }, { color: '#FFFFFF', duration: 0.7, ease: 'power2.inOut' }, 0);
         ScrollTrigger.create({
           trigger: worksSectionRef.current,
           start: 'top 60%',
-          onEnter: () => setIsWorksDark(true),
-          onLeaveBack: () => setIsWorksDark(false),
+          onEnter: () => {
+            setIsWorksDark(true);
+            toDark.play();
+          },
+          onLeaveBack: () => {
+            setIsWorksDark(false);
+            toDark.reverse();
+          },
         });
       }
 
@@ -148,7 +125,7 @@ export default function NothinPage() {
     return () => {
       ctx.revert();
     };
-  }, [activeCategory]);
+  }, []);
 
   const copy = {
     headline: ['Most brands', 'produce content.', 'We design systems.'],
@@ -161,14 +138,16 @@ export default function NothinPage() {
   return (
     <div
       ref={rootRef}
-      className="relative w-full bg-white font-sans text-[#0B0B0B]"
+      className="relative isolate w-full bg-black font-sans text-[#1B1B1B]"
     >
+      {/* Page gradient (same as the hero) behind the showreel and Works until the Works trigger */}
+      <div ref={pageBgRef} aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 bg-brand-hero" />
       {/* Fixed ObsidianSix Mark 06 */}
       <a
         ref={brandMarkRef}
         href="#top"
         aria-label="ObsidianSix Graphic Design"
-        className={`fixed left-6 top-6 z-40 rounded-full px-2.5 py-0.5 font-display text-sm font-black tracking-tighter backdrop-blur-sm transition-colors duration-700 ease-out sm:left-10 sm:top-7 ${isWorksDark ? 'bg-[#0B0B0B]/80 text-[#F6EFE2]' : 'bg-white/80 text-[#0B0B0B]'
+        className={`fixed left-6 top-6 z-40 rounded-full px-2.5 py-0.5 font-display text-sm font-black tracking-tighter backdrop-blur-sm transition-colors duration-700 ease-out sm:left-10 sm:top-7 ${isWorksDark ? 'bg-brand-grad text-white' : 'bg-brand-grad text-white'
           }`}
       >
         06
@@ -201,7 +180,7 @@ export default function NothinPage() {
               <div className="video-showreel-w relative flex h-auto min-h-0 w-full flex-col items-start justify-start gap-[2.375rem] lg:h-[58rem] lg:max-h-[76vh] lg:min-h-[38rem] lg:flex-row lg:items-end lg:justify-end">
                 <div
                   ref={videoBoxRef}
-                  className="video-showreel-full-w relative z-10 flex aspect-video h-full w-full items-end justify-end self-auto overflow-hidden rounded-[0.25rem] bg-[#0B0B0B] lg:aspect-auto lg:self-end"
+                  className="video-showreel-full-w relative z-10 flex aspect-video h-full w-full items-end justify-end self-auto overflow-hidden rounded-[0.25rem] bg-black lg:aspect-auto lg:self-end"
                 >
                   <video
                     ref={videoRef}
@@ -244,7 +223,7 @@ export default function NothinPage() {
       <section
         id="work"
         ref={worksSectionRef}
-        className="section works relative bg-transparent px-5 pb-32 pt-20 text-[#F6EFE2] sm:px-10 sm:pt-28"
+        className="section works relative bg-transparent px-5 pb-32 pt-20 text-white sm:px-10 sm:pt-28"
       >
         {/* Top Header matching media_1796988347661_a73921ca.jpg */}
         <div className="mb-16 flex flex-col justify-between gap-10 lg:mb-24 lg:flex-row lg:items-start">
@@ -260,24 +239,27 @@ export default function NothinPage() {
             </RevealText>
             <RevealText mode="block" duration={0.9} delay={0.15} className="mt-5">
               <div className="flex flex-wrap gap-2">
-                {CATEGORIES.map((cat) => (
+                {WORK_CLUSTERS.map((c) => (
                   <button
-                    key={cat}
+                    key={c.id}
                     type="button"
-                    onClick={() => setActiveCategory(cat)}
-                    className={`rounded-full border px-3.5 py-1 font-mono text-[10px] tracking-[0.08em] transition ${activeCategory === cat
-                      ? 'border-[#F6EFE2] bg-[#F6EFE2] text-[#0B0B0B] font-semibold'
-                      : 'border-[#F6EFE2]/25 text-[#F6EFE2]/70 hover:border-[#F6EFE2]'
-                      }`}
+                    onClick={() => {
+                      const el = document.getElementById(`work-${c.id}`);
+                      if (!el) return;
+                      const lenis = (window as Window & { __lenis?: { scrollTo: (t: Element, o?: object) => void } }).__lenis;
+                      if (lenis) lenis.scrollTo(el, { duration: 1.4 });
+                      else el.scrollIntoView({ behavior: 'smooth' });
+                    }}
+                    className="rounded-full border border-white/20 px-3.5 py-1 font-mono text-[10px] tracking-[0.08em] text-white/70 transition hover:border-[#0070B8] hover:text-[#0070B8]"
                   >
-                    {cat.toUpperCase()}
+                    {c.client.toUpperCase()}
                   </button>
                 ))}
               </div>
             </RevealText>
           </div>
 
-          <div className="max-w-lg text-2xl font-medium leading-[1.14] tracking-[-0.02em] text-[#F6EFE2] sm:text-4xl lg:text-[38px]">
+          <div className="max-w-lg text-2xl font-medium leading-[1.14] tracking-[-0.02em] text-white sm:text-4xl lg:text-[38px]">
             {copy.worksStatement.map((line, i) => (
               <RevealText
                 key={line}
@@ -293,17 +275,20 @@ export default function NothinPage() {
           </div>
         </div>
 
-        {/* Pinned WebGL depth gallery: scroll drives the camera through the posters */}
-        <div className="-mx-5 sm:-mx-10">
-          <WorksGallery3D
-            items={filteredArtworks}
+        {/* One pinned 3D gallery per category, stacked in order */}
+        {WORK_CLUSTERS.map((cluster, i) => (
+          <CategoryWorks
+            key={cluster.id}
+            cluster={cluster}
+            position={i}
+            total={WORK_CLUSTERS.length}
             paused={!!selectedClient}
-            onSelect={({ cluster, artwork }) => {
-              setSelectedClient(cluster);
+            onSelect={({ cluster: c, artwork }) => {
+              setSelectedClient(c);
               setSelectedArtworkId(artwork.id);
             }}
           />
-        </div>
+        ))}
 
         {/* Footer CTA */}
         <div className="relative z-10 flex flex-col items-start justify-between gap-6 pt-10 sm:flex-row sm:items-center">
@@ -312,14 +297,14 @@ export default function NothinPage() {
             mode="words"
             duration={0.9}
             stagger={0.04}
-            className="font-mono text-xs tracking-[0.12em] text-[#F6EFE2]/60"
+            className="font-mono text-xs tracking-[0.12em] text-white/60"
           >
             OBSIDIAN SIX — GRAPHIC DESIGN STUDIO (MUMBAI · BHOPAL)
           </RevealText>
           <RevealText mode="block" duration={0.9} delay={0.12}>
             <a
               href="mailto:info@obsidiansix.com"
-              className="inline-flex items-center gap-3 rounded-full bg-[#F6EFE2] px-6 py-3 font-mono text-[10px] font-semibold tracking-[0.08em] text-[#0B0B0B] transition-transform hover:scale-[1.03]"
+              className="inline-flex items-center gap-3 rounded-full bg-brand-grad px-6 py-3 font-mono text-[10px] font-semibold tracking-[0.08em] text-white transition-transform hover:scale-[1.03]"
             >
               <span>START A PROJECT</span>
               <span aria-hidden="true">→</span>

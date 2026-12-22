@@ -24,8 +24,8 @@ gsap.registerPlugin(ScrollTrigger, Flip);
 const C = {
   navy: '#052D69',
   indigo: '#19183A',
-  orange: '#FD7B28',
-  orangeSoft: '#FF914D',
+  orange: '#0070B8',
+  orangeSoft: '#A39CB8',
   peach: '#FCEBE0',
   sky: '#E7F5FD',
   blue: '#086DDD',
@@ -35,11 +35,11 @@ const C = {
 } as const;
 
 const THEMES = {
-  light: { bg: C.light, fg: C.indigo },
+  light: { bg: C.sky, fg: C.indigo },
   navy: { bg: C.navy, fg: '#FFFFFF' },
   indigo: { bg: C.indigo, fg: '#FFFFFF' },
   sky: { bg: C.sky, fg: C.navy },
-  orange: { bg: C.orange, fg: C.indigo },
+  orange: { bg: C.peach, fg: C.indigo },
   peach: { bg: C.peach, fg: C.indigo },
 } as const;
 type ThemeKey = keyof typeof THEMES;
@@ -171,7 +171,7 @@ const PostTile = memo(function PostTile({ index, label, tall = false }: { index:
       <p className="absolute inset-x-2 bottom-2 truncate text-[9px] font-medium text-white/90">{post.handle}</p>
       <div className="absolute inset-0 flex items-center justify-center bg-[#19183A]/0 opacity-0 transition-all duration-300 group-hover:bg-[#19183A]/40 group-hover:opacity-100">
         <span className="flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-[#19183A]">
-          <Heart className="h-3.5 w-3.5 fill-[#FD7B28] text-[#FD7B28]" /> {formatCount(post.likes)}
+          <Heart className="h-3.5 w-3.5 fill-[#0070B8] text-[#0070B8]" /> {formatCount(post.likes)}
         </span>
       </div>
     </div>
@@ -291,7 +291,7 @@ const PhoneScreen = memo(function PhoneScreen({ variant = 0, onLike, liked = fal
             onClick={onLike}
             className="transition-transform active:scale-125"
           >
-            <Heart className={`h-4 w-4 transition-colors ${liked ? 'fill-[#FD7B28] text-[#FD7B28]' : ''}`} />
+            <Heart className={`h-4 w-4 transition-colors ${liked ? 'fill-[#0070B8] text-[#0070B8]' : ''}`} />
           </button>
           <MessageCircle className="h-4 w-4" />
           <Send className="h-4 w-4" />
@@ -343,7 +343,7 @@ const HelixSection = memo(function HelixSection({ progress }: { progress: Mutabl
           <h2 className="mt-4 text-5xl font-semibold leading-[0.95] tracking-[-0.05em] text-white drop-shadow-[0_10px_40px_rgba(25,24,58,0.9)] sm:text-7xl lg:text-[7.5vw]">
             Content people
             <br />
-            <span className="font-serif font-normal italic text-[#FD7B28]">actually save</span>
+            <span className="font-serif font-normal italic text-[#0070B8]">actually save</span>
           </h2>
         </div>
       </div>
@@ -355,7 +355,7 @@ const HelixSection = memo(function HelixSection({ progress }: { progress: Mutabl
         return (
           <div className="so-helix-hud pointer-events-none absolute inset-x-0 bottom-0 z-10 flex flex-col gap-4 px-5 pb-8 text-white sm:flex-row sm:items-end sm:justify-between sm:px-10 sm:pb-10">
             <div key={helixActive} className="max-w-md animate-[so-fade-up_0.6s_cubic-bezier(0.16,1,0.3,1)_both]">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#FD7B28]">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#0070B8]">
                 {post.client} · {post.type}
               </p>
               <p className="mt-2 text-sm leading-snug text-white/85 sm:text-base">
@@ -365,11 +365,11 @@ const HelixSection = memo(function HelixSection({ progress }: { progress: Mutabl
                 <p className="mt-3 flex gap-4 text-xs font-medium text-white/70">
                   <span className="text-white">▶ {post.views} views</span>
                   <span>From the profile · ₹0 on ads</span>
-                  {extra > 0 && <span className="text-[#FD7B28]">♥ +{extra}</span>}
+                  {extra > 0 && <span className="text-[#0070B8]">♥ +{extra}</span>}
                 </p>
               ) : (
                 <p className="mt-3 flex gap-4 text-xs font-medium text-white/70">
-                  <span className={extra ? 'text-[#FD7B28]' : ''}>♥ {(post.likes + extra).toLocaleString('en-IN')}</span>
+                  <span className={extra ? 'text-[#0070B8]' : ''}>♥ {(post.likes + extra).toLocaleString('en-IN')}</span>
                   <span>💬 {post.comments.toLocaleString('en-IN')}</span>
                   <span>🔖 {post.saves.toLocaleString('en-IN')} saves</span>
                 </p>
@@ -378,7 +378,7 @@ const HelixSection = memo(function HelixSection({ progress }: { progress: Mutabl
             <div className="flex items-end gap-5">
               <p className="hidden text-[10px] font-medium uppercase tracking-[0.16em] text-white/50 sm:block">(Tap a post to like)</p>
               <p className="text-sm font-medium tabular-nums">
-                <span className="text-[#FD7B28]">{String(helixActive + 1).padStart(2, '0')}</span>
+                <span className="text-[#0070B8]">{String(helixActive + 1).padStart(2, '0')}</span>
                 <span className="opacity-40"> / {HELIX_COUNT}</span>
               </p>
             </div>
@@ -1065,7 +1065,7 @@ export default function SocialOrganicPage() {
       <OrganicScene state={blobRef} colorSource={rootRef} />
 
       {/* Page progress */}
-      <div className="so-progress fixed inset-x-0 top-0 z-50 h-[3px] origin-left bg-[#FD7B28]" />
+      <div className="so-progress fixed inset-x-0 top-0 z-50 h-[3px] origin-left bg-brand-grad" />
 
       {/* Custom cursor */}
       <OrganicCursor rootRef={rootRef} />
@@ -1113,14 +1113,14 @@ export default function SocialOrganicPage() {
         data-cursor="Tap ♥"
         className="relative h-[100svh] w-full touch-pan-y select-none overflow-hidden"
       >
-        <div className="pointer-events-none absolute -left-[10vw] top-[10%] h-[45vmax] w-[45vmax] rounded-full bg-[#E7F5FD] blur-[90px]" />
-        <div className="pointer-events-none absolute -right-[12vw] bottom-[0%] h-[40vmax] w-[40vmax] rounded-full bg-[#FCEBE0] blur-[90px]" />
+        <div className="pointer-events-none absolute -left-[10vw] top-[10%] h-[45vmax] w-[45vmax] rounded-full bg-brand-light blur-[90px]" />
+        <div className="pointer-events-none absolute -right-[12vw] bottom-[0%] h-[40vmax] w-[40vmax] rounded-full bg-brand-light blur-[90px]" />
 
         <div className="so-par absolute inset-0 flex flex-col items-center justify-center px-4 max-lg:portrait:justify-start max-lg:portrait:pt-[13svh]" data-depth="0.4">
           <h1 className="pointer-events-none text-center font-semibold leading-[0.9] tracking-[-0.05em] text-[#19183A]">
             <span className="so-hero-line-1 block text-[18vw] sm:text-[15vw] lg:text-[12.5vw]">Social</span>
             <span className="so-hero-line-2 block text-[18vw] sm:text-[15vw] lg:-translate-x-[6vw] lg:text-[12.5vw]">
-              media<span className="text-[#FD7B28]">.</span>
+              media<span className="text-[#0070B8]">.</span>
             </span>
             <span className="so-hero-line-3 block font-serif text-[18vw] font-normal italic text-[#052D69] sm:text-[15vw] lg:translate-x-[8vw] lg:text-[12.5vw]">
               Earned
@@ -1161,7 +1161,7 @@ export default function SocialOrganicPage() {
               <span className="so-hero-next-line block opacity-0">Zero ads.</span>
             </span>
             <span className="block overflow-hidden pb-[0.08em]">
-              <span className="so-hero-next-line block font-serif font-normal italic text-[#FD7B28] opacity-0">100% earned.</span>
+              <span className="so-hero-next-line block font-serif font-normal italic text-[#0070B8] opacity-0">100% earned.</span>
             </span>
           </p>
           <p className="so-hero-next-meta mt-8 text-[10px] font-medium uppercase tracking-[0.16em] text-white/60 opacity-0">Keep scrolling ↓</p>
@@ -1178,7 +1178,7 @@ export default function SocialOrganicPage() {
         <p className="mb-8 text-[10px] font-medium uppercase tracking-[0.16em] opacity-60">(Our approach)</p>
         <p className="max-w-6xl text-[28px] font-medium leading-[1.15] tracking-[-0.025em] sm:text-5xl lg:text-[60px]">
           {MANIFESTO.split(' ').map((w, i) => (
-            <span key={i} className={`so-word inline-block pr-[0.25em] ${w.startsWith('₹0') ? 'text-[#FD7B28]' : ''} ${w === 'earned,' ? 'font-serif font-normal italic' : ''}`}>
+            <span key={i} className={`so-word inline-block pr-[0.25em] ${w.startsWith('₹0') ? 'text-[#0070B8]' : ''} ${w === 'earned,' ? 'font-serif font-normal italic' : ''}`}>
               {w}
             </span>
           ))}
@@ -1189,7 +1189,7 @@ export default function SocialOrganicPage() {
       <section data-theme="navy" data-blob={BLOB.compare} className="so-compare relative px-5 pb-[18vh] sm:px-10">
         <div className="mb-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <h2 className="max-w-3xl text-3xl font-semibold leading-[1.05] tracking-[-0.04em] sm:text-5xl lg:text-6xl">
-            Paid reach stops when the budget stops. <span className="font-serif font-normal italic text-[#FD7B28]">Earned reach compounds.</span>
+            Paid reach stops when the budget stops. <span className="font-serif font-normal italic text-[#0070B8]">Earned reach compounds.</span>
           </h2>
           <p className="max-w-xs text-sm opacity-70">Drag the handle to compare. Illustrative curves only.</p>
         </div>
@@ -1201,9 +1201,9 @@ export default function SocialOrganicPage() {
           style={{ ['--split' as string]: '88%' }}
         >
           {/* Earned panel (full) */}
-          <div className="absolute inset-0 bg-[#FD7B28] text-[#19183A]">
+          <div className="absolute inset-0 bg-brand-grad text-white">
             <svg viewBox="0 0 400 200" preserveAspectRatio="none" className="absolute inset-0 h-full w-full">
-              <path d="M0,190 C120,186 200,160 260,118 C320,76 360,40 400,8 L400,200 L0,200 Z" fill="#FF914D" opacity="0.6" />
+              <path d="M0,190 C120,186 200,160 260,118 C320,76 360,40 400,8 L400,200 L0,200 Z" fill="#0070B8" opacity="0.6" />
               <path className="so-curve" pathLength={1} strokeDasharray="1" d="M0,190 C120,186 200,160 260,118 C320,76 360,40 400,8" fill="none" stroke="#19183A" strokeWidth="2.5" vectorEffect="non-scaling-stroke" />
             </svg>
             <div className="absolute right-5 top-5 text-right sm:right-8 sm:top-8">
@@ -1249,7 +1249,7 @@ export default function SocialOrganicPage() {
           <div>
             {STEPS.map((step, i) => (
               <div key={step.no} className="so-step flex min-h-[85svh] flex-col justify-center py-12 opacity-30 transition-opacity duration-500 lg:min-h-screen lg:py-0">
-                <span className="text-xs font-semibold tracking-[0.14em] text-[#FD7B28]">{step.no}</span>
+                <span className="text-xs font-semibold tracking-[0.14em] text-[#0070B8]">{step.no}</span>
                 <h3 className="mt-3 text-5xl font-semibold tracking-[-0.045em] sm:text-7xl">
                   {i % 2 === 1 ? <span className="font-serif font-normal italic">{step.title}</span> : step.title}
                 </h3>
@@ -1263,7 +1263,7 @@ export default function SocialOrganicPage() {
           </div>
           <div className="relative hidden lg:block">
             <div className="sticky top-0 flex h-screen items-center justify-center">
-              <div className="relative h-[620px] max-h-[78vh] w-[310px] max-w-[39vh] overflow-hidden rounded-[2.8rem] border-[6px] border-white/10 bg-[#052D69] shadow-[0_60px_140px_-40px_rgba(253,123,40,0.45)]">
+              <div className="relative h-[620px] max-h-[78vh] w-[310px] max-w-[39vh] overflow-hidden rounded-[2.8rem] border-[6px] border-white/10 bg-[#052D69] shadow-[0_60px_140px_-40px_rgba(0, 112, 184,0.45)]">
                 <div className="so-feed-inner">
                   {Array.from({ length: 6 }).map((_, i) => (
                     <PhoneScreen key={i} variant={i + activeStep} />
@@ -1305,7 +1305,7 @@ export default function SocialOrganicPage() {
           <div>
             <p className="text-[10px] font-medium uppercase tracking-[0.16em] opacity-60">(Platforms)</p>
             <h2 className="mt-3 text-4xl font-semibold leading-[1] tracking-[-0.045em] sm:text-6xl">
-              Native to <span className="font-serif font-normal italic text-[#FD7B28]">every</span> feed
+              Native to <span className="font-serif font-normal italic text-[#0070B8]">every</span> feed
             </h2>
           </div>
           <p className="hidden max-w-xs text-sm opacity-60 md:block">One strategy, rewritten for the grammar of each feed: hooks for Reels, insight for LinkedIn, loops for Shorts.</p>
@@ -1345,7 +1345,7 @@ export default function SocialOrganicPage() {
         {/* Counter + progress */}
         <div className="so-pf-fade relative z-20 flex items-center justify-between px-5 pb-16 sm:px-10 lg:absolute lg:inset-x-0 lg:bottom-0 lg:pb-10">
           <p className="text-sm font-medium">
-            <span className="text-[#FD7B28]">{String(platformActive + 1).padStart(2, '0')}</span>
+            <span className="text-[#0070B8]">{String(platformActive + 1).padStart(2, '0')}</span>
             <span className="opacity-40"> / {String(PLATFORMS.length).padStart(2, '0')}</span>
             <span className="ml-4 hidden opacity-70 sm:inline">{PLATFORMS[platformActive]?.name}</span>
           </p>
@@ -1371,14 +1371,14 @@ export default function SocialOrganicPage() {
             <div>
               <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-[#052D69]/60">(Content pillars)</p>
               <h2 className="mt-3 text-4xl font-semibold tracking-[-0.045em] text-[#19183A] sm:text-6xl">
-                What we <span className="font-serif font-normal italic text-[#FD7B28]">post</span>
+                What we <span className="font-serif font-normal italic text-[#0070B8]">post</span>
               </h2>
               <p className="mt-4 max-w-sm text-[#19183A]/70">Four pillars, one consistent voice. Click a pillar to jump, click a card to shuffle its posts.</p>
             </div>
 
             <div className="relative mt-10 hidden flex-1 overflow-hidden lg:block [mask-image:linear-gradient(to_bottom,transparent,#000_25%,#000_75%,transparent)]">
               <div className="absolute left-0 top-0 h-full w-px bg-[#19183A]/10">
-                <div className="so-pl-bar h-full w-full origin-top bg-[#FD7B28]" />
+                <div className="so-pl-bar h-full w-full origin-top bg-brand-grad" />
               </div>
               <div className="so-pl-list absolute inset-x-0 top-[calc(50%-3.2vw)] pl-8">
                 {PILLARS.map((p, i) => (
@@ -1389,7 +1389,7 @@ export default function SocialOrganicPage() {
                     onClick={() => goToPillar(i)}
                     className="so-pl-word flex items-baseline gap-4 py-2 text-left text-[#19183A]"
                   >
-                    <span className="text-xs font-semibold tracking-[0.14em] text-[#FD7B28]">{String(i + 1).padStart(2, '0')}</span>
+                    <span className="text-xs font-semibold tracking-[0.14em] text-[#0070B8]">{String(i + 1).padStart(2, '0')}</span>
                     <span className="font-serif text-[6.4vw] italic leading-none tracking-[-0.03em]">{p.title}</span>
                   </button>
                 ))}
@@ -1457,7 +1457,7 @@ export default function SocialOrganicPage() {
       </section>
 
       {/* 8. METRICS */}
-      <section data-theme="orange" data-blob={BLOB.metrics} className="so-metrics relative overflow-hidden py-[16vh]">
+      <section data-theme="orange" data-blob={BLOB.metrics} className="so-metrics relative bg-brand-light overflow-hidden py-[16vh]">
         <div className="grid grid-cols-2 gap-x-6 gap-y-12 px-5 sm:px-10 lg:grid-cols-4">
           {METRICS.map((m) => (
             <div key={m.label}>
@@ -1504,7 +1504,7 @@ export default function SocialOrganicPage() {
         </RevealText>
         <div className="so-process-list relative mx-auto mt-16 max-w-5xl sm:mt-20">
           <div className="absolute bottom-0 left-[15px] top-0 w-px bg-[#19183A]/15 lg:left-1/2" />
-          <div className="so-process-line absolute bottom-0 left-[15px] top-0 w-px origin-top bg-[#FD7B28] lg:left-1/2" />
+          <div className="so-process-line absolute bottom-0 left-[15px] top-0 w-px origin-top bg-brand-grad lg:left-1/2" />
           {PROCESS.map((p, i) => {
             const side = i % 2 === 0 ? 'left' : 'right';
             return (
@@ -1514,9 +1514,9 @@ export default function SocialOrganicPage() {
                 className={`so-process-item relative py-10 pl-12 sm:py-12 lg:w-1/2 lg:pl-0 ${side === 'left' ? 'lg:pr-16 lg:text-right' : 'lg:ml-auto lg:pl-16'}`}
               >
                 <span
-                  className={`absolute left-[9px] top-[3rem] h-3 w-3 rounded-full bg-[#FD7B28] ring-4 ring-[#FCEBE0] sm:top-[3.4rem] ${side === 'left' ? 'lg:-right-1.5 lg:left-auto' : 'lg:-left-1.5'}`}
+                  className={`absolute left-[9px] top-[3rem] h-3 w-3 rounded-full bg-brand-grad ring-4 ring-[#FCEBE0] sm:top-[3.4rem] ${side === 'left' ? 'lg:-right-1.5 lg:left-auto' : 'lg:-left-1.5'}`}
                 />
-                <span className="text-xs font-semibold tracking-[0.14em] text-[#FD7B28]">{String(i + 1).padStart(2, '0')}</span>
+                <span className="text-xs font-semibold tracking-[0.14em] text-[#0070B8]">{String(i + 1).padStart(2, '0')}</span>
                 <h3 className="mt-2 text-3xl font-semibold tracking-[-0.045em] text-[#052D69] sm:text-5xl">{p.title}</h3>
                 <p className="mt-3 text-[#19183A]/70 lg:ml-auto lg:max-w-sm">{p.body}</p>
               </div>
@@ -1532,7 +1532,7 @@ export default function SocialOrganicPage() {
         <div>
           <h2 className="font-semibold leading-[0.9] tracking-[-0.055em]">
             {ctaLines.map((line, li) => (
-              <span key={line} className={`block overflow-hidden pb-[0.06em] text-[15vw] ${li === 1 ? 'font-serif font-normal italic text-[#FD7B28]' : ''}`}>
+              <span key={line} className={`block overflow-hidden pb-[0.06em] text-[15vw] ${li === 1 ? 'font-serif font-normal italic text-[#0070B8]' : ''}`}>
                 {line.split('').map((ch, ci) => (
                   <span key={ci} className="so-cta-char inline-block">
                     {ch === ' ' ? ' ' : ch}
@@ -1545,7 +1545,7 @@ export default function SocialOrganicPage() {
             <a
               href="mailto:info@obsidiansix.com"
               data-cursor="Say hi"
-              className="so-magnetic inline-flex items-center gap-3 rounded-full bg-[#FD7B28] px-7 py-4 text-sm font-semibold text-white transition-colors hover:bg-[#FF914D]"
+              className="so-magnetic inline-flex items-center gap-3 rounded-full bg-brand-grad px-7 py-4 text-sm font-semibold text-white transition-colors hover:bg-[#052D69] hover:bg-none"
             >
               Start growing with us <ArrowUpRight className="h-4 w-4" />
             </a>

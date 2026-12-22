@@ -14,7 +14,7 @@ import CaseStudies from '@/components/common/case-studies';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
-const ORANGE = '#FD7B28';
+const ORANGE = '#0070B8';
 
 type Lenis = { stop: () => void; start: () => void; scrollTo: (y: number | string | HTMLElement, o?: object) => void };
 const getLenis = () => (window as Window & { __lenis?: Lenis }).__lenis;
@@ -61,8 +61,8 @@ function Cursor() {
         const size = next ? (next === '·' ? 46 : 96) : 18;
         gsap.to(el, {
           width: size, height: size,
-          backgroundColor: next && next !== '·' ? ORANGE : 'rgba(253,123,40,0)',
-          borderColor: next && next !== '·' ? 'rgba(253,123,40,0)' : ORANGE,
+          backgroundColor: next && next !== '·' ? ORANGE : 'rgba(0, 112, 184,0)',
+          borderColor: next && next !== '·' ? 'rgba(0, 112, 184,0)' : ORANGE,
           duration: 0.45, ease: 'expo.out',
         });
       }
@@ -78,7 +78,7 @@ function Cursor() {
     };
   }, []);
   return (
-    <div ref={ref} aria-hidden className="pointer-events-none fixed left-0 top-0 z-[200] hidden h-[18px] w-[18px] items-center justify-center rounded-full border-[1.5px] border-[#FD7B28] font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#19183A] [@media(pointer:fine)]:flex">
+    <div ref={ref} aria-hidden className="pointer-events-none fixed left-0 top-0 z-[200] hidden h-[18px] w-[18px] items-center justify-center rounded-full border-[1.5px] border-[#0070B8] font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-white [@media(pointer:fine)]:flex">
       <span ref={labelRef} />
     </div>
   );
@@ -116,7 +116,7 @@ export default function BrandingPage() {
 
     const fonts = Promise.all([
       document.fonts.load('900 100px "Unbounded"'),
-      document.fonts.load('700 40px "Plus Jakarta Sans"'),
+      document.fonts.load('700 40px "Poppins"'),
       document.fonts.load('500 30px "IBM Plex Mono"'),
     ]).catch(() => null).then(() => document.fonts.ready);
 
@@ -459,7 +459,7 @@ export default function BrandingPage() {
               root.style.backgroundColor = col;
             }
             forge?.setDark(cur === 0 ? t : 1);
-            if (cap) cap.style.color = cur === 0 ? mix('#19183A', '#F6EFE2', t) : '#F6EFE2';
+            if (cap) cap.style.color = cur === 0 ? mix('#19183A', '#FFFFFF', t) : '#FFFFFF';
           };
           ScrollTrigger.create({ start: 0, end: 'max', onUpdate: update, onRefresh: update });
           update();
@@ -544,20 +544,20 @@ export default function BrandingPage() {
   );
 
   return (
-    <div ref={rootRef} className="br-root relative w-full overflow-x-clip bg-[#F6EFE2] font-sans text-[#19183A]">
+    <div ref={rootRef} className="br-root relative w-full overflow-x-clip bg-[#FCEBE0] font-sans text-[#19183A]">
       <Cursor />
 
       {/* Intro curtain: two ink halves part to reveal the forge */}
       <div className="br-curtain pointer-events-none fixed inset-0 z-[150]" aria-hidden>
         <div className="br-curtain-t absolute inset-x-0 top-0 h-1/2 bg-[#19183A]" />
         <div className="br-curtain-b absolute inset-x-0 bottom-0 h-1/2 bg-[#19183A]" />
-        <div className="br-curtain-mark absolute inset-0 flex items-center justify-center font-display text-[18vw] font-black leading-none text-[#F6EFE2] md:text-[9vw]">
-          O<span className="text-[#FD7B28]">6</span>
+        <div className="br-curtain-mark absolute inset-0 flex items-center justify-center font-display text-[18vw] font-black leading-none text-[#FFFFFF] md:text-[9vw]">
+          O<span className="text-[#0070B8]">6</span>
         </div>
       </div>
 
       {/* Header */}
-      <div className="br-progress fixed left-0 top-0 z-[120] h-[3px] w-full origin-left scale-x-0 bg-[#FD7B28]" />
+      <div className="br-progress fixed left-0 top-0 z-[120] h-[3px] w-full origin-left scale-x-0 bg-brand-grad" />
       <header className="br-header fixed inset-x-0 top-0 z-[110] flex items-center justify-between px-5 py-5 text-white mix-blend-difference md:px-10">
         <Link href="/" className="text-lg font-semibold tracking-tight">{brand}</Link>
         <nav className="hidden items-center gap-6 text-[13px] xl:flex">
@@ -571,7 +571,7 @@ export default function BrandingPage() {
       </header>
 
       {/* Menu (below xl) */}
-      <div className={`fixed inset-0 z-[130] flex flex-col justify-between bg-[#19183A] p-6 text-[#F6EFE2] transition-[clip-path] duration-700 ease-[cubic-bezier(0.7,0,0.2,1)] xl:hidden ${menuOpen ? '[clip-path:inset(0_0_0_0)]' : 'pointer-events-none [clip-path:inset(0_0_100%_0)]'}`}>
+      <div className={`fixed inset-0 z-[130] flex flex-col justify-between bg-[#19183A] p-6 text-[#FFFFFF] transition-[clip-path] duration-700 ease-[cubic-bezier(0.7,0,0.2,1)] xl:hidden ${menuOpen ? '[clip-path:inset(0_0_0_0)]' : 'pointer-events-none [clip-path:inset(0_0_100%_0)]'}`}>
         <div className="flex items-center justify-between">
           <span className="text-lg font-semibold">{brand}</span>
           <button type="button" className="text-sm font-semibold" onClick={() => setMenuOpen(false)}>Close</button>
@@ -580,7 +580,7 @@ export default function BrandingPage() {
           {NAV.map((n) => (
             <Link key={n.href} href={n.href} onClick={() => setMenuOpen(false)}>{n.label}</Link>
           ))}
-          <span className="font-serif font-normal italic text-[#FD7B28]">Branding</span>
+          <span className="font-serif font-normal italic text-[#0070B8]">Branding</span>
         </nav>
         <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm opacity-70">
           {[['Anatomy', '.br-anatomy'], ['Colour', '.br-colour'], ['Process', '.br-process'], ['Contact', '.br-cta']].map(([l, s]) => (
@@ -591,11 +591,11 @@ export default function BrandingPage() {
 
       <main className="relative z-[1]">
         {/* 1 — Hero: brand forge */}
-        <section data-bg="#F6EFE2" className="br-hero relative h-[100svh] overflow-hidden">
+        <section data-bg="#FCEBE0" className="br-hero relative h-[100svh] overflow-hidden">
           <div ref={forgeMount} className="absolute inset-0" aria-hidden data-cursor="Push" />
           <div className="br-hero-out pointer-events-none absolute inset-x-0 top-20 z-10 flex items-start justify-between px-5 md:top-24 md:px-10">
             <p className={`br-hero-fade ${label} flex items-center gap-3 text-[#052D69]`}>
-              <span className="h-2 w-2 rounded-full bg-[#FD7B28]" /> Brand identity studio
+              <span className="h-2 w-2 rounded-full bg-brand-grad" /> Brand identity studio
             </p>
             <p className={`br-hero-fade ${label} hidden text-right text-[#052D69] md:block`}>Strategy · Identity · Systems</p>
           </div>
@@ -604,7 +604,7 @@ export default function BrandingPage() {
               <span className="block overflow-hidden pb-[0.04em]"><span className="br-hl-in block">Brands</span></span>
               <span className="block overflow-hidden pb-[0.04em]"><span className="br-hl-in block">people</span></span>
               <span className="block overflow-hidden pb-[0.06em]">
-                <span className="br-hl-in block font-serif font-normal normal-case italic tracking-[-0.03em] text-[#FD7B28]">remember.</span>
+                <span className="br-hl-in block font-serif font-normal normal-case italic tracking-[-0.03em] text-[#0070B8]">remember.</span>
               </span>
             </h1>
             <div className="br-hero-out mt-6 flex flex-col gap-5 md:mt-8 md:flex-row md:items-end md:justify-between">
@@ -612,7 +612,7 @@ export default function BrandingPage() {
                 We shape scattered ideas into one clear identity: a strategy, a mark and a system that hold together everywhere.
               </p>
               <div className={`br-hero-fade ${label} !mb-0 hidden items-center gap-3 text-[#052D69] md:flex`}>
-                <span className="relative block h-12 w-px overflow-hidden bg-[#052D69]/20"><span className="br-scroll-line absolute inset-0 bg-[#FD7B28]" /></span>
+                <span className="relative block h-12 w-px overflow-hidden bg-[#052D69]/20"><span className="br-scroll-line absolute inset-0 bg-brand-grad" /></span>
                 Scroll to forge
               </div>
             </div>
@@ -622,13 +622,13 @@ export default function BrandingPage() {
           </p>
           <div className="br-cap pointer-events-none absolute inset-x-0 top-1/2 z-10 -translate-y-1/2 px-5 text-center font-display text-[10vw] font-black uppercase leading-[1] md:text-[6vw]">
             <span className="block overflow-hidden pb-[0.06em]"><span className="br-cap-line block">Noise in.</span></span>
-            <span className="block overflow-hidden pb-[0.08em]"><span className="br-cap-line block font-serif font-normal normal-case italic text-[#FD7B28]">Character out.</span></span>
+            <span className="block overflow-hidden pb-[0.08em]"><span className="br-cap-line block font-serif font-normal normal-case italic text-[#0070B8]">Character out.</span></span>
           </div>
         </section>
 
         {/* 2 — Manifesto */}
-        <section data-bg="#19183A" className="br-manifesto relative px-5 py-[20vh] text-[#F6EFE2] md:px-10">
-          <p className={`${label} text-[#FD7B28]`}>(01) What we believe</p>
+        <section data-bg="#19183A" className="br-manifesto relative px-5 py-[20vh] text-[#FFFFFF] md:px-10">
+          <p className={`${label} text-[#0070B8]`}>(01) What we believe</p>
           <p className="br-manifesto-text font-display text-[9.4vw] font-black uppercase leading-[1.06] tracking-[-0.03em] md:text-[5.4vw]">
             {MANIFESTO.map((m, i) => (
               <span key={i}>
@@ -645,10 +645,10 @@ export default function BrandingPage() {
               ['Identity', 'Mark, colour, type and imagery that make you recognisable at a glance.'],
               ['System', 'Guidelines, templates and assets so the brand stays consistent as you grow.'],
             ].map(([t, b], i) => (
-              <div key={t} className="br-pillar border-t border-[#F6EFE2]/15 pt-6">
-                <span className="font-mono text-xs text-[#FD7B28]">0{i + 1}</span>
+              <div key={t} className="br-pillar border-t border-[#FFFFFF]/15 pt-6">
+                <span className="font-mono text-xs text-[#0070B8]">0{i + 1}</span>
                 <h3 className="mb-2 mt-3 text-2xl font-bold">{t}</h3>
-                <p className="text-[#F6EFE2]/65">{b}</p>
+                <p className="text-[#FFFFFF]/65">{b}</p>
               </div>
             ))}
           </div>
@@ -662,7 +662,7 @@ export default function BrandingPage() {
                 <div key={a.title} className="br-alabel">
                   <div className="flex items-center gap-2 whitespace-nowrap">
                     <span className="block h-px w-6 bg-[#19183A]/50 md:w-12" />
-                    <span className={`rounded-full px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.14em] md:text-[11px] ${layer === i ? 'bg-[#FD7B28] text-[#19183A]' : 'bg-white/80 text-[#19183A]'}`}>
+                    <span className={`rounded-full px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.14em] md:text-[11px] ${layer === i ? 'bg-brand-grad text-white' : 'bg-white/80 text-[#19183A]'}`}>
                       0{i + 1} {a.title}
                     </span>
                   </div>
@@ -673,10 +673,10 @@ export default function BrandingPage() {
           <div className="pointer-events-none relative z-10 flex h-full flex-col px-5 pt-20 md:w-[36%] md:justify-center md:px-10 md:pt-0">
             <p className={`${label} text-[#052D69]`}>(02) Brand anatomy</p>
             <h2 className="br-split mb-5 font-display text-[9vw] font-black uppercase leading-[0.95] tracking-[-0.03em] md:mb-8 md:text-[3.4vw]">
-              Six layers. <span className="font-serif font-normal normal-case italic text-[#FD7B28]">One brand.</span>
+              Six layers. <span className="font-serif font-normal normal-case italic text-[#0070B8]">One brand.</span>
             </h2>
             <div className="flex gap-5">
-              <div className="relative hidden w-px bg-[#19183A]/15 md:block"><div className="br-anat-bar absolute inset-0 origin-top scale-y-0 bg-[#FD7B28]" /></div>
+              <div className="relative hidden w-px bg-[#19183A]/15 md:block"><div className="br-anat-bar absolute inset-0 origin-top scale-y-0 bg-brand-grad" /></div>
               <div className="min-h-[7.5rem] md:min-h-[9rem]">
                 <Swap text={layer < 0 ? 'Pulled apart' : `0${layer + 1} ${ANATOMY[layer].title}`} className="text-xl font-bold md:text-3xl" />
                 <p key={layer} className="br-fade-up mt-2 max-w-sm text-sm leading-relaxed text-[#19183A]/70 md:text-base">
@@ -689,7 +689,7 @@ export default function BrandingPage() {
         </section>
 
         {/* 4 — Colour system: horizontal swatch track, floods recolour the screen (pinned) */}
-        <section data-bg="#FFFFFF" data-bg-end="#19183A" className="br-colour relative h-[100svh] overflow-hidden bg-white">
+        <section data-bg="#FCEBE0" data-bg-end="#19183A" className="br-colour relative h-[100svh] overflow-hidden bg-[#FCEBE0]">
           {SWATCHES.map((s) => <div key={s.hex} className="br-flood" style={{ backgroundColor: s.hex }} aria-hidden />)}
           <div className="br-colour-ink pointer-events-none relative z-10 flex items-start justify-between gap-6 px-5 pt-20 md:px-10 md:pt-24">
             <div>
@@ -726,28 +726,28 @@ export default function BrandingPage() {
         </section>
 
         {/* 5 — Typography: specimen + glyph grid */}
-        <section data-bg="#19183A" className="br-typewrap relative text-[#F6EFE2]">
+        <section data-bg="#19183A" className="br-typewrap relative text-[#FFFFFF]">
           <div className="br-type relative flex h-[100svh] flex-col overflow-hidden px-5 pt-20 md:flex-row md:items-center md:px-10 md:pt-0">
             <div className="relative z-10 md:w-[34%]">
-              <p className={`${label} text-[#FD7B28]`}>(04) Typography</p>
+              <p className={`${label} text-[#0070B8]`}>(04) Typography</p>
               <h2 className="br-split mb-6 font-display text-[9vw] font-black uppercase leading-[0.95] tracking-[-0.03em] md:text-[3.4vw]">
-                Type with a <span className="font-serif font-normal normal-case italic text-[#FD7B28]">point of view.</span>
+                Type with a <span className="font-serif font-normal normal-case italic text-[#0070B8]">point of view.</span>
               </h2>
-              <div className="flex items-end gap-6 border-t border-[#F6EFE2]/15 pt-4">
+              <div className="flex items-end gap-6 border-t border-[#FFFFFF]/15 pt-4">
                 <div className="min-w-0 flex-1">
                   <Swap text={FAMILIES[family].name} className="text-xl font-bold md:text-2xl" />
-                  <p key={family} className="br-fade-up font-mono text-xs uppercase tracking-[0.16em] text-[#F6EFE2]/60">
+                  <p key={family} className="br-fade-up font-mono text-xs uppercase tracking-[0.16em] text-[#FFFFFF]/60">
                     {FAMILIES[family].role} · {FAMILIES[family].weights}
                   </p>
                 </div>
-                <span className="font-mono text-xs text-[#F6EFE2]/60">0{family + 1} / 0{FAMILIES.length}</span>
+                <span className="font-mono text-xs text-[#FFFFFF]/60">0{family + 1} / 0{FAMILIES.length}</span>
               </div>
             </div>
             <div className="br-aa-wrap relative flex flex-1 items-center justify-center">
               <div className="br-vel relative h-[46vw] w-full overflow-hidden md:h-[30vw]" style={{ transformOrigin: '50% 60%' }}>
                 <div className="br-roll absolute inset-x-0 top-0" style={{ height: `${FAMILIES.length * 100}%` }}>
                   {FAMILIES.map((f, i) => (
-                    <div key={f.name} className={`flex items-center justify-center leading-none ${f.cls} ${i % 2 ? 'text-[#FD7B28]' : 'text-[#F6EFE2]'}`} style={{ height: `${100 / FAMILIES.length}%` }}>
+                    <div key={f.name} className={`flex items-center justify-center leading-none ${f.cls} ${i % 2 ? 'text-[#0070B8]' : 'text-[#FFFFFF]'}`} style={{ height: `${100 / FAMILIES.length}%` }}>
                       <span className="text-[40vw] leading-[0.8] tracking-[-0.04em] md:text-[24vw]">Aa</span>
                     </div>
                   ))}
@@ -757,12 +757,12 @@ export default function BrandingPage() {
           </div>
           <div className="br-glyphs px-5 pb-[16vh] pt-[8vh] md:px-10">
             <div className="mb-8 flex items-end justify-between gap-6">
-              <p className="br-rise max-w-md text-[#F6EFE2]/70">Every character drawn, spaced and tested at the sizes you use. Hover to try a few.</p>
-              <span className="font-mono text-xs uppercase tracking-[0.16em] text-[#F6EFE2]/50">Glyph set</span>
+              <p className="br-rise max-w-md text-[#FFFFFF]/70">Every character drawn, spaced and tested at the sizes you use. Hover to try a few.</p>
+              <span className="font-mono text-xs uppercase tracking-[0.16em] text-[#FFFFFF]/50">Glyph set</span>
             </div>
-            <div className="grid grid-cols-5 border-l border-t border-[#F6EFE2]/15 md:grid-cols-10">
+            <div className="grid grid-cols-5 border-l border-t border-[#FFFFFF]/15 md:grid-cols-10">
               {GLYPHS.map((g, i) => (
-                <div key={g} className={`br-glyph flex aspect-square items-center justify-center border-b border-r border-[#F6EFE2]/15 text-[9vw] leading-none md:text-[3.6vw] ${i % 7 === 3 ? 'font-serif italic' : 'font-display font-black'}`}>
+                <div key={g} className={`br-glyph flex aspect-square items-center justify-center border-b border-r border-[#FFFFFF]/15 text-[9vw] leading-none md:text-[3.6vw] ${i % 7 === 3 ? 'font-serif italic' : 'font-display font-black'}`}>
                   {g}
                 </div>
               ))}
@@ -771,13 +771,13 @@ export default function BrandingPage() {
         </section>
 
         {/* 6 — Touchpoints: 3D turntable (pinned) */}
-        <section data-bg="#F6EFE2" className="br-touch relative h-[100svh] overflow-hidden">
+        <section data-bg="#FCEBE0" className="br-touch relative h-[100svh] overflow-hidden">
           <div ref={touchMount} className="absolute inset-x-0 bottom-[14%] top-[22%] md:inset-y-0" aria-hidden data-cursor="Turn" />
           <div className="pointer-events-none relative z-10 flex flex-col gap-4 px-5 pt-20 md:flex-row md:items-start md:justify-between md:px-10 md:pt-24">
             <div>
               <p className={`${label} text-[#052D69]`}>(05) Touchpoints</p>
               <h2 className="br-split font-display text-[9vw] font-black uppercase leading-[0.95] tracking-[-0.03em] md:text-[3.6vw]">
-                One identity. <span className="font-serif font-normal normal-case italic text-[#FD7B28]">Everywhere.</span>
+                One identity. <span className="font-serif font-normal normal-case italic text-[#0070B8]">Everywhere.</span>
               </h2>
             </div>
           </div>
@@ -785,8 +785,8 @@ export default function BrandingPage() {
             <Swap text={TOUCHPOINTS[touch].title} className="font-display text-[7vw] font-black uppercase leading-none md:text-[2.6vw]" />
             <p key={touch} className="br-fade-up hidden max-w-md text-base leading-relaxed text-[#19183A]/70 md:block">{TOUCHPOINTS[touch].body}</p>
             <div className="flex items-center gap-4">
-              <span className="font-mono text-sm tabular-nums text-[#FD7B28]">0{touch + 1}</span>
-              <div className="h-[2px] w-32 bg-[#19183A]/15 md:w-40"><div className="br-touch-bar h-full origin-left scale-x-0 bg-[#FD7B28]" /></div>
+              <span className="font-mono text-sm tabular-nums text-[#0070B8]">0{touch + 1}</span>
+              <div className="h-[2px] w-32 bg-[#19183A]/15 md:w-40"><div className="br-touch-bar h-full origin-left scale-x-0 bg-brand-grad" /></div>
               <span className="font-mono text-sm text-[#19183A]/50">0{TOUCHPOINTS.length}</span>
             </div>
           </div>
@@ -796,24 +796,24 @@ export default function BrandingPage() {
         {/* 7 — Process: a self-drawing path through five steps */}
         <section data-bg="#052D69" className="br-process relative px-5 pb-[18vh] pt-[18vh] text-white md:px-10">
           <div className="mb-16 md:mb-10 md:text-center">
-            <p className={`${label} text-[#FD7B28]`}>(06) Process</p>
+            <p className={`${label} text-[#0070B8]`}>(06) Process</p>
             <h2 className="br-split mx-auto max-w-4xl font-display text-[9vw] font-black uppercase leading-[0.95] tracking-[-0.03em] md:text-[4.6vw]">
-              From noise <span className="font-serif font-normal normal-case italic text-[#FD7B28]">to name.</span>
+              From noise <span className="font-serif font-normal normal-case italic text-[#0070B8]">to name.</span>
             </h2>
           </div>
           <div ref={procTrack} className="relative h-[230vh] md:h-[260vh]">
             <svg ref={procSvg} className="pointer-events-none absolute inset-0 h-full w-full overflow-visible" aria-hidden>
-              <path ref={procPath} fill="none" stroke="#FD7B28" strokeWidth="3" strokeLinecap="round" />
+              <path ref={procPath} fill="none" stroke="#0070B8" strokeWidth="3" strokeLinecap="round" />
             </svg>
-            <div className="br-pdot pointer-events-none absolute left-0 top-0 z-10 h-5 w-5 rounded-full bg-[#FD7B28] shadow-[0_0_0_8px_rgba(253,123,40,0.2)]" aria-hidden />
+            <div className="br-pdot pointer-events-none absolute left-0 top-0 z-10 h-5 w-5 rounded-full bg-brand-grad shadow-[0_0_0_8px_rgba(0, 112, 184,0.2)]" aria-hidden />
             {PROCESS.map((s, i) => (
               <div key={s.title}>
-                <div className="br-node absolute z-[5] h-4 w-4 rounded-full border-2 border-[#FD7B28] bg-[#052D69]" aria-hidden />
+                <div className="br-node absolute z-[5] h-4 w-4 rounded-full border-2 border-[#0070B8] bg-[#052D69]" aria-hidden />
                 <div
                   className={`br-step absolute left-14 right-0 md:w-[36%] ${i % 2 ? 'md:left-auto md:right-[32%] md:text-right' : 'md:left-[32%] md:right-auto'}`}
                   style={{ top: `${((i + 0.5) / PROCESS.length) * 100}%`, marginTop: '-1.6rem' }}
                 >
-                  <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#FD7B28]">Step 0{i + 1} · {s.out}</span>
+                  <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#0070B8]">Step 0{i + 1} · {s.out}</span>
                   <h3 className="mt-2 font-display text-[9vw] font-black uppercase leading-none md:text-[3.4vw]">{s.title}</h3>
                   <p className={`mt-3 max-w-sm text-white/70 ${i % 2 ? 'md:ml-auto' : ''}`}>{s.body}</p>
                 </div>
@@ -825,7 +825,7 @@ export default function BrandingPage() {
         <CaseStudies current="/branding" />
 
         {/* 8 — CTA + footer */}
-        <section data-bg="#FD7B28" className="br-cta relative flex min-h-[100svh] flex-col justify-between overflow-hidden px-5 pb-8 pt-[18vh] md:px-10">
+        <section data-bg="#0070B8" className="br-cta relative flex min-h-[100svh] flex-col justify-between overflow-hidden px-5 pb-8 pt-[18vh] md:px-10">
           <div>
             <p className={`${label} text-[#19183A]`}>(07) Ready when you are</p>
             <h2 className="br-cta-title font-display text-[13.5vw] font-black uppercase leading-[0.88] tracking-[-0.04em] md:text-[9.4vw]">
@@ -835,7 +835,7 @@ export default function BrandingPage() {
               <p className="max-w-md text-lg text-[#19183A]/80">
                 Tell us where your brand is today and where you want it to go. We reply within one working day with next steps.
               </p>
-              <a href={MAIL} data-magnetic data-cursor="Hello" className="flex h-40 w-40 items-center justify-center rounded-full bg-[#19183A] text-center text-base font-semibold text-[#F6EFE2] transition-colors hover:bg-white hover:text-[#19183A] md:h-52 md:w-52 md:text-lg">
+              <a href={MAIL} data-magnetic data-cursor="Hello" className="flex h-40 w-40 items-center justify-center rounded-full bg-[#19183A] text-center text-base font-semibold text-[#FFFFFF] transition-colors hover:bg-white hover:text-[#19183A] md:h-52 md:w-52 md:text-lg">
                 <span data-magnetic-inner>Start a<br />brand →</span>
               </a>
             </div>

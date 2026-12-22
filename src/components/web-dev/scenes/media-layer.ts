@@ -80,7 +80,7 @@ void main() {
   col = mix(col, vec3(0.012, 0.102, 0.247), uShade);
   // A thin bright seam rides the reveal edge
   float seam = smoothstep(rv - 0.07, rv - 0.035, vUv.y + n) * m;
-  col = mix(col, vec3(0.992, 0.482, 0.157), seam * (1.0 - uReveal) * 1.6);
+  col = mix(col, vec3(0.0, 0.439, 0.722), seam * (1.0 - uReveal) * 1.6);
   gl_FragColor = vec4(col, m * aa);
 }`;
 

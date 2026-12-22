@@ -37,7 +37,7 @@ export default function ScrollToTop({ dark = false }: ScrollToTopProps) {
       onClick={handleScrollTop}
       aria-label="Scroll back to top"
       className={`fixed bottom-5 right-5 z-40 grid h-11 w-11 place-items-center rounded-full shadow-xl transition-all duration-300 hover:scale-105 active:scale-95 sm:bottom-8 sm:right-8 sm:h-12 sm:w-12 ${
-        dark ? 'bg-[#F6EFE2] text-[#0B0B0B]' : 'bg-[#0B0B0B] text-[#F6EFE2]'
+        dark ? 'bg-white text-[#1B1B1B]' : 'bg-[#1B1B1B] text-white'
       } ${
         visible
           ? 'pointer-events-auto translate-y-0 opacity-100'

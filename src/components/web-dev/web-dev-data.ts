@@ -4,7 +4,7 @@ export const SHOWCASE = [
   { title: 'Brand sites', body: 'Story-led sites that make a first impression stick.', art: 'grid', tone: '#FCEBE0' },
   { title: 'E-commerce', body: 'Storefronts that turn browsing into buying.', art: 'cart', tone: '#E7F5FD' },
   { title: '3D & WebGL', body: 'Product viewers and scenes people remember.', art: 'orb', tone: '#19183A' },
-  { title: 'Content platforms', body: 'Blogs, magazines and CMS-driven sites you edit yourself.', art: 'blocks', tone: '#FFE3CF' },
+  { title: 'Content platforms', body: 'Blogs, magazines and CMS-driven sites you edit yourself.', art: 'blocks', tone: '#E7F5FD' },
   { title: 'Web apps', body: 'Dashboards, portals and SaaS front-ends.', art: 'code', tone: '#E7F5FD' },
   { title: 'Landing pages', body: 'Fast, focused pages built to convert one campaign.', art: 'gauge', tone: '#FCEBE0' },
 ] as const;

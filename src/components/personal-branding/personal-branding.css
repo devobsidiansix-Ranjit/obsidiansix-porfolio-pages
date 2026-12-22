@@ -6,8 +6,8 @@
 
 .pb-root {
   --pb-ink: #19183a;
-  --pb-cream: #f6efe2;
-  --pb-orange: #fd7b28;
+  --pb-cream: #ffffff;
+  --pb-orange: #0070b8;
 }
 
 .pb-navlink {
@@ -55,7 +55,7 @@
 
 /* Spotlight: outline copy of the giant words underneath the lit layer */
 .pb-outline {
-  color: rgba(246, 239, 226, 0.075);
+  color: rgba(255, 255, 255, 0.075);
 }
 .pb-spot-lit {
   clip-path: circle(var(--r, 0px) at var(--x, 50%) var(--y, 50%));
@@ -123,7 +123,7 @@
 }
 
 .pb-grain {
-  background-image: radial-gradient(rgba(246, 239, 226, 0.06) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
   background-size: 3px 3px;
 }
 

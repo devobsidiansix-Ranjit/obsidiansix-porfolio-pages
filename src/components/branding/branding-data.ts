@@ -28,18 +28,18 @@ export const ANATOMY = [
 ];
 
 export const SWATCHES = [
-  { name: 'Cream', hex: '#F6EFE2', role: 'Canvas', text: '#19183A' },
+  { name: 'White', hex: '#FFFFFF', role: 'Canvas', text: '#19183A' },
   { name: 'Sky', hex: '#E7F5FD', role: 'Air', text: '#19183A' },
   { name: 'Peach', hex: '#FCEBE0', role: 'Warmth', text: '#19183A' },
-  { name: 'Signal', hex: '#FD7B28', role: 'Action', text: '#19183A' },
-  { name: 'Deep blue', hex: '#052D69', role: 'Trust', text: '#F6EFE2' },
-  { name: 'Ink', hex: '#19183A', role: 'Voice', text: '#F6EFE2' },
+  { name: 'Bright blue', hex: '#0070B8', role: 'Action', text: '#FFFFFF' },
+  { name: 'Deep blue', hex: '#052D69', role: 'Trust', text: '#FFFFFF' },
+  { name: 'Ink', hex: '#19183A', role: 'Voice', text: '#FFFFFF' },
 ];
 
 export const FAMILIES = [
   { name: 'Unbounded', role: 'Display', weights: 'Black 900', cls: 'font-display font-black' },
   { name: 'Times', role: 'Accent', weights: 'Italic 400', cls: 'font-serif italic font-normal' },
-  { name: 'Plus Jakarta Sans', role: 'Text', weights: '400 — 700', cls: 'font-sans font-bold' },
+  { name: 'Poppins', role: 'Text', weights: '400 — 700', cls: 'font-sans font-bold' },
   { name: 'IBM Plex Mono', role: 'Detail', weights: '400 — 600', cls: 'font-mono font-medium' },
 ];
 

@@ -46,7 +46,7 @@ const frag = /* glsl */ `
       );
     } else {
       float ring = smoothstep(0.012, 0.0, abs(d + 0.03));
-      col = mix(uBack, vec3(0.992, 0.482, 0.157), ring * 0.9);
+      col = mix(uBack, vec3(0.0, 0.439, 0.722), ring * 0.9);
     }
     col = mix(col, uTint, uDim);
     gl_FragColor = vec4(col, 1.0);

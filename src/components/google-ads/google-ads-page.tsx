@@ -15,7 +15,7 @@ import CaseStudies from '@/components/common/case-studies';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
-const ORANGE = '#FD7B28';
+const ORANGE = '#0070B8';
 const INK = '#19183A';
 
 type Lenis = { stop: () => void; start: () => void; scrollTo: (y: number | string | HTMLElement, o?: object) => void };
@@ -120,7 +120,7 @@ function Cursor() {
         label = next;
         if (labelRef.current) labelRef.current.textContent = next === '·' ? '' : next;
         const size = next ? (next === '·' ? 44 : 92) : 12;
-        gsap.to(el, { width: size, height: size, backgroundColor: next === '·' ? 'rgba(253,123,40,0.3)' : ORANGE, duration: 0.45, ease: 'expo.out' });
+        gsap.to(el, { width: size, height: size, backgroundColor: next === '·' ? 'rgba(0, 112, 184,0.3)' : ORANGE, duration: 0.45, ease: 'expo.out' });
       }
       gsap.to(el, { opacity: 1, duration: 0.3 });
     };
@@ -134,7 +134,7 @@ function Cursor() {
     };
   }, []);
   return (
-    <div ref={ref} aria-hidden className="pointer-events-none fixed left-0 top-0 z-[200] hidden h-3 w-3 items-center justify-center rounded-full bg-[#FD7B28] font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#19183A] [@media(pointer:fine)]:flex">
+    <div ref={ref} aria-hidden className="pointer-events-none fixed left-0 top-0 z-[200] hidden h-3 w-3 items-center justify-center rounded-full bg-[#0070B8] font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-white [@media(pointer:fine)]:flex">
       <span ref={labelRef} />
     </div>
   );
@@ -160,7 +160,7 @@ function CampaignObject({ k }: { k: string }) {
         </div>
         {[0, 1, 2].map((i) => (
           <div key={i} className={`ga-o-res rounded-2xl p-3 ${i === 0 ? 'bg-[#19183A] text-white' : 'bg-white'}`}>
-            <span className={`mb-2 block font-mono text-[10px] font-semibold uppercase tracking-[0.14em] ${i === 0 ? 'text-[#FD7B28]' : 'text-[#19183A]/40'}`}>{i === 0 ? 'Sponsored' : 'Result'}</span>
+            <span className={`mb-2 block font-mono text-[10px] font-semibold uppercase tracking-[0.14em] ${i === 0 ? 'text-[#0070B8]' : 'text-[#19183A]/40'}`}>{i === 0 ? 'Sponsored' : 'Result'}</span>
             <span className={`ga-o-line block h-2 origin-left rounded-full ${i === 0 ? 'bg-white/80' : 'bg-[#19183A]/15'}`} style={{ width: `${[86, 70, 62][i]}%` }} />
             <span className={`ga-o-line mt-1.5 block h-2 origin-left rounded-full ${i === 0 ? 'bg-white/30' : 'bg-[#19183A]/10'}`} style={{ width: `${[64, 52, 58][i]}%` }} />
           </div>
@@ -169,7 +169,7 @@ function CampaignObject({ k }: { k: string }) {
     );
   }
   if (k === 'pmax') {
-    const faces = [['Search', '#19183A', '#F6EFE2'], ['YouTube', '#FD7B28', '#19183A'], ['Display', '#052D69', '#F6EFE2'], ['Maps', '#F6EFE2', '#19183A'], ['Gmail', '#FCEBE0', '#19183A'], ['Discover', '#E7F5FD', '#052D69']];
+    const faces = [['Search', '#19183A', '#FFFFFF'], ['YouTube', '#0070B8', '#19183A'], ['Display', '#052D69', '#FFFFFF'], ['Maps', '#FFFFFF', '#19183A'], ['Gmail', '#FCEBE0', '#19183A'], ['Discover', '#E7F5FD', '#052D69']];
     return (
       <div className="relative h-[150px] w-[150px] [perspective:800px] md:h-[180px] md:w-[180px]">
         <div className="ga-cube absolute inset-0 [--h:75px] md:[--h:90px]">
@@ -183,7 +183,7 @@ function CampaignObject({ k }: { k: string }) {
       <div className="relative h-[200px] w-[260px]">
         {['₹2,499', '₹3,199', '₹1,899'].map((price, i) => (
           <div key={price} className="ga-o-prod absolute bottom-0 left-1/2 -ml-[70px] w-[140px] origin-bottom rounded-2xl bg-white p-3 shadow-[0_18px_40px_-24px_rgba(25,24,58,0.6)]">
-            <div className="mb-3 aspect-square rounded-xl" style={{ background: ['#FCEBE0', '#E7F5FD', '#F6EFE2'][i] }}>
+            <div className="mb-3 aspect-square rounded-xl" style={{ background: ['#FCEBE0', '#E7F5FD', '#FFFFFF'][i] }}>
               <div className="flex h-full items-center justify-center">
                 <div className="h-10 w-16 rounded-[40%_60%_30%_30%] bg-[#19183A]" style={{ transform: `rotate(${-12 + i * 10}deg)` }} />
               </div>
@@ -200,35 +200,35 @@ function CampaignObject({ k }: { k: string }) {
     const C = 2 * Math.PI * 46;
     return (
       <div className="relative flex aspect-video w-full max-w-[300px] items-center justify-center overflow-hidden rounded-2xl bg-[#19183A]">
-        <div className="absolute inset-0 bg-[radial-gradient(60%_80%_at_30%_30%,rgba(253,123,40,0.35),transparent)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(60%_80%_at_30%_30%,rgba(0, 112, 184,0.35),transparent)]" />
         <div className="relative h-24 w-24">
           <svg viewBox="0 0 100 100" className="absolute inset-0 -rotate-90">
             <circle cx="50" cy="50" r="46" fill="none" stroke="rgba(255,255,255,0.15)" strokeWidth="4" />
             <circle className="ga-o-yt-ring" cx="50" cy="50" r="46" fill="none" stroke={ORANGE} strokeWidth="4" strokeLinecap="round" strokeDasharray={C} strokeDashoffset={C} />
           </svg>
-          <div className="ga-o-yt-play absolute inset-[18px] flex items-center justify-center rounded-full bg-[#FD7B28]">
+          <div className="ga-o-yt-play absolute inset-[18px] flex items-center justify-center rounded-full bg-brand-grad">
             <div className="ml-1 h-0 w-0 border-y-[11px] border-l-[18px] border-y-transparent border-l-[#19183A]" />
           </div>
         </div>
         <span className="absolute bottom-3 right-3 rounded bg-black/50 px-2 py-1 font-mono text-[10px] text-white">Skip ad in <span className="ga-o-yt-n">5</span></span>
-        <div className="absolute inset-x-0 bottom-0 h-1 bg-white/10"><div className="ga-o-yt-bar h-full origin-left scale-x-0 bg-[#FD7B28]" /></div>
+        <div className="absolute inset-x-0 bottom-0 h-1 bg-white/10"><div className="ga-o-yt-bar h-full origin-left scale-x-0 bg-brand-grad" /></div>
       </div>
     );
   }
   if (k === 'display') {
     const bans = [
       { c: 'col-span-2 row-span-1', bg: '#19183A' },
-      { c: 'col-span-1 row-span-2', bg: '#FD7B28' },
+      { c: 'col-span-1 row-span-2', bg: '#0070B8' },
       { c: 'col-span-1 row-span-1', bg: '#E7F5FD' },
       { c: 'col-span-1 row-span-1', bg: '#FCEBE0' },
       { c: 'col-span-2 row-span-1', bg: '#052D69' },
-      { c: 'col-span-1 row-span-1', bg: '#F6EFE2' },
+      { c: 'col-span-1 row-span-1', bg: '#FFFFFF' },
     ];
     return (
       <div className="grid h-[190px] w-[260px] grid-cols-3 grid-rows-3 gap-2">
         {bans.map((b, i) => (
           <div key={i} className={`ga-o-ban rounded-xl border border-[#19183A]/10 ${b.c}`} style={{ background: b.bg }}>
-            <span className={`m-2 block h-1.5 w-1/2 rounded-full ${['#19183A', '#052D69', '#FD7B28'].includes(b.bg) ? 'bg-white/50' : 'bg-[#19183A]/20'}`} />
+            <span className={`m-2 block h-1.5 w-1/2 rounded-full ${['#19183A', '#052D69', '#0070B8'].includes(b.bg) ? 'bg-white/50' : 'bg-[#19183A]/20'}`} />
           </div>
         ))}
       </div>
@@ -236,10 +236,10 @@ function CampaignObject({ k }: { k: string }) {
   }
   // demand gen: a feed scrolling in a phone
   return (
-    <div className="relative h-[230px] w-[130px] overflow-hidden rounded-[26px] border-[5px] border-[#19183A] bg-[#F6EFE2]">
+    <div className="relative h-[230px] w-[130px] overflow-hidden rounded-[26px] border-[5px] border-[#19183A] bg-[#FFFFFF]">
       <div className="ga-o-feed space-y-2 p-2">
         {Array.from({ length: 8 }).map((_, i) => (
-          <div key={i} className="rounded-xl p-1.5" style={{ background: i % 3 === 1 ? '#FD7B28' : '#FFFFFF' }}>
+          <div key={i} className="rounded-xl p-1.5" style={{ background: i % 3 === 1 ? '#0070B8' : '#FFFFFF' }}>
             <div className="mb-1.5 aspect-[4/3] rounded-lg" style={{ background: ['#E7F5FD', '#19183A', '#FCEBE0'][i % 3] }} />
             <span className="block h-1 w-3/4 rounded-full bg-[#19183A]/20" />
           </div>
@@ -454,8 +454,8 @@ export default function GoogleAdsPage() {
           });
           tl.to(q('.ga-row'), { yPercent: (i: number) => (slotOf[i] - i) * 100, duration: 2, ease: 'power3.inOut' }, 7)
             .to(q('.ga-slot'), { yPercent: (i: number) => (slotOf[i] - i) * 100, duration: 2, ease: 'power3.inOut' }, 7.2)
-            .to(q('.ga-row.is-you .ga-row-card'), { backgroundColor: ORANGE, color: INK, duration: 0.8 }, 8.4)
-            .to(q('.ga-slot.is-you .ga-slot-card'), { backgroundColor: ORANGE, color: INK, scale: 1.04, duration: 0.8 }, 8.6)
+            .to(q('.ga-row.is-you .ga-row-card'), { backgroundColor: ORANGE, backgroundImage: 'linear-gradient(135deg, #052D69 0%, #0070B8 100%)', color: '#FFFFFF', duration: 0.8 }, 8.4)
+            .to(q('.ga-slot.is-you .ga-slot-card'), { backgroundColor: ORANGE, backgroundImage: 'linear-gradient(135deg, #052D69 0%, #0070B8 100%)', color: '#FFFFFF', scale: 1.04, duration: 0.8 }, 8.6)
             .fromTo(q('.ga-auction-win'), { yPercent: 100 }, { yPercent: 0, duration: 1 }, 8.6)
             .to({}, { duration: 1.4 });
         }
@@ -685,19 +685,19 @@ export default function GoogleAdsPage() {
       <Cursor />
 
       {/* Preloader */}
-      <div className="ga-pre fixed inset-0 z-[150] flex flex-col justify-between bg-[#19183A] p-6 text-[#F6EFE2] md:p-10" style={{ clipPath: 'inset(0% 0% 0% 0%)' }}>
+      <div className="ga-pre fixed inset-0 z-[150] flex flex-col justify-between bg-[#19183A] p-6 text-[#FFFFFF] md:p-10" style={{ clipPath: 'inset(0% 0% 0% 0%)' }}>
         <div className="flex items-center justify-between text-sm">
           <span className="text-lg font-semibold">Obsidian<span className="font-serif font-normal italic">Six</span></span>
           <span className="font-mono text-xs uppercase tracking-[0.2em] opacity-60">Google Ads</span>
         </div>
         <div>
-          <p className="mb-6 font-display text-[11vw] font-extrabold leading-none tracking-[-0.04em] md:text-[6vw]">Searching<span className="ga-pre-dots text-[#FD7B28]">.</span></p>
-          <div className="h-px w-full bg-white/15"><div className="ga-pre-bar h-px origin-left scale-x-0 bg-[#FD7B28]" /></div>
+          <p className="mb-6 font-display text-[11vw] font-extrabold leading-none tracking-[-0.04em] md:text-[6vw]">Searching<span className="ga-pre-dots text-[#0070B8]">.</span></p>
+          <div className="h-px w-full bg-white/15"><div className="ga-pre-bar h-px origin-left scale-x-0 bg-brand-grad" /></div>
         </div>
       </div>
 
       {/* Header */}
-      <div className="ga-progress fixed left-0 top-0 z-[120] h-[3px] w-full origin-left scale-x-0 bg-[#FD7B28]" />
+      <div className="ga-progress fixed left-0 top-0 z-[120] h-[3px] w-full origin-left scale-x-0 bg-brand-grad" />
       <header className="ga-header fixed inset-x-0 top-0 z-[110] flex items-center justify-between px-6 py-5 text-white mix-blend-difference md:px-10">
         <Link href="/" className="text-lg font-semibold tracking-tight">Obsidian<span className="font-serif font-normal italic">Six</span></Link>
         <nav className="hidden items-center gap-6 text-sm xl:flex">
@@ -709,14 +709,14 @@ export default function GoogleAdsPage() {
       </header>
 
       {/* Menu */}
-      <div className={`fixed inset-0 z-[130] flex flex-col justify-between bg-[#19183A] p-6 text-[#F6EFE2] transition-[clip-path] duration-700 ease-[cubic-bezier(0.7,0,0.2,1)] xl:hidden ${menuOpen ? '[clip-path:inset(0_0_0_0)]' : 'pointer-events-none [clip-path:inset(0_0_100%_0)]'}`}>
+      <div className={`fixed inset-0 z-[130] flex flex-col justify-between bg-[#19183A] p-6 text-[#FFFFFF] transition-[clip-path] duration-700 ease-[cubic-bezier(0.7,0,0.2,1)] xl:hidden ${menuOpen ? '[clip-path:inset(0_0_0_0)]' : 'pointer-events-none [clip-path:inset(0_0_100%_0)]'}`}>
         <div className="flex items-center justify-between">
           <span className="text-lg font-semibold">Obsidian<span className="font-serif font-normal italic">Six</span></span>
           <button type="button" className="text-sm font-semibold" onClick={() => setMenuOpen(false)}>Close</button>
         </div>
         <nav className="flex flex-col gap-2 text-4xl font-semibold tracking-tight">
           {NAV.map((n) => <Link key={n.href} href={n.href} onClick={() => setMenuOpen(false)}>{n.label}</Link>)}
-          <span className="font-serif font-normal italic text-[#FD7B28]">Google ads</span>
+          <span className="font-serif font-normal italic text-[#0070B8]">Google ads</span>
         </nav>
         <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm opacity-70">
           {[['Campaigns', '.ga-camp'], ['Auction', '.ga-auction'], ['Reporting', '.ga-report'], ['Contact', '.ga-cta']].map(([l, s]) => (
@@ -727,28 +727,28 @@ export default function GoogleAdsPage() {
 
       <main className="relative z-[1]">
         {/* 1 — Hero */}
-        <section data-bg="#19183A" className="ga-hero relative h-[100svh] overflow-hidden text-[#F6EFE2]">
+        <section data-bg="#19183A" className="ga-hero relative h-[100svh] overflow-hidden text-[#FFFFFF]">
           <div ref={terrainMount} className="absolute inset-0" aria-hidden />
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_60%_at_50%_42%,rgba(25,24,58,0.72),rgba(25,24,58,0)_75%)]" />
           <div className="relative z-10 mx-auto flex h-full max-w-6xl flex-col items-center justify-center px-5 pt-10 text-center md:px-10">
             <div className="ga-hero-out">
               <p className={`ga-hero-fade ${label} flex items-center justify-center gap-3 text-[#E7F5FD]`}>
-                <span className="h-2 w-2 rounded-full bg-[#FD7B28]" /> Google Ads management
+                <span className="h-2 w-2 rounded-full bg-brand-grad" /> Google Ads management
               </p>
             </div>
             <h1 className="ga-hl-wrap font-display text-[10.5vw] font-extrabold leading-[0.98] tracking-[-0.045em] md:text-[5.8vw]">
               <span className="ga-hl block">Be the answer</span>
-              <span className="ga-hl block font-serif font-normal italic tracking-[-0.02em] text-[#FD7B28]">they&apos;re searching for.</span>
+              <span className="ga-hl block font-serif font-normal italic tracking-[-0.02em] text-[#0070B8]">they&apos;re searching for.</span>
             </h1>
-            <div className="ga-search relative z-20 mt-8 flex w-full max-w-[640px] items-center gap-3 rounded-full border border-white/15 bg-[#F6EFE2] py-2 pl-5 pr-2 text-left text-[#19183A] shadow-[0_30px_60px_-30px_rgba(0,0,0,0.7)] md:mt-10">
+            <div className="ga-search relative z-20 mt-8 flex w-full max-w-[640px] items-center gap-3 rounded-full border border-white/15 bg-[#FFFFFF] py-2 pl-5 pr-2 text-left text-[#19183A] shadow-[0_30px_60px_-30px_rgba(0,0,0,0.7)] md:mt-10">
               <SearchIcon className="h-5 w-5 shrink-0 text-[#19183A]/50" />
               <span className="min-w-0 flex-1 truncate font-mono text-sm md:text-lg"><span className="ga-typed" /><span className="ga-caret" /></span>
-              <span className="rounded-full bg-[#FD7B28] px-4 py-2 text-xs font-semibold md:px-5 md:text-sm">Search</span>
+              <span className="rounded-full bg-brand-grad px-4 py-2 text-xs font-semibold md:px-5 md:text-sm">Search</span>
             </div>
             <div className="ga-results mt-3 w-full max-w-[640px] space-y-2 text-left">
-              <div className="ga-res rounded-2xl border border-[#FD7B28]/60 bg-[#19183A]/80 p-4 backdrop-blur md:p-5">
-                <div className="mb-1 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-[#FD7B28] md:text-[11px]">
-                  <span className="rounded bg-[#FD7B28] px-1.5 py-0.5 font-semibold text-[#19183A]">Sponsored</span> yourbusiness.in
+              <div className="ga-res rounded-2xl border border-[#0070B8]/60 bg-[#19183A]/80 p-4 backdrop-blur md:p-5">
+                <div className="mb-1 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-[#0070B8] md:text-[11px]">
+                  <span className="rounded bg-brand-grad px-1.5 py-0.5 font-semibold text-white">Sponsored</span> yourbusiness.in
                 </div>
                 <p className="text-base font-semibold md:text-xl">Your business, first. Book in two taps.</p>
                 <div className="mt-2 hidden gap-2 md:flex">
@@ -767,18 +767,18 @@ export default function GoogleAdsPage() {
           <div className="ga-hero-out pointer-events-none absolute inset-x-0 bottom-0 z-10 flex items-end justify-between px-6 pb-6 md:px-10 md:pb-8">
             <p className="ga-hero-fade max-w-xs text-sm text-white/65">Search, Shopping, YouTube and Performance Max campaigns, built and managed weekly.</p>
             <div className="ga-hero-fade hidden items-center gap-3 font-mono text-[11px] uppercase tracking-[0.2em] text-white/70 md:flex">
-              <span className="relative block h-10 w-6 rounded-full border border-white/40"><span className="ga-scroll-dot absolute left-1/2 top-2 h-2 w-1 rounded-full bg-[#FD7B28]" /></span>
+              <span className="relative block h-10 w-6 rounded-full border border-white/40"><span className="ga-scroll-dot absolute left-1/2 top-2 h-2 w-1 rounded-full bg-brand-grad" /></span>
               Scroll to dive in
             </div>
           </div>
           <div className="ga-hero-cap pointer-events-none absolute inset-x-0 bottom-[12%] z-10 px-6 text-center font-display text-[7.6vw] font-extrabold leading-[1.04] tracking-[-0.04em] md:bottom-[10%] md:text-[3.9vw]">
             <span className="block overflow-hidden"><span className="ga-cap-line block">Every peak is a search</span></span>
-            <span className="block overflow-hidden"><span className="ga-cap-line block font-serif font-normal italic tracking-[-0.02em] text-[#FD7B28]">with money behind it.</span></span>
+            <span className="block overflow-hidden"><span className="ga-cap-line block font-serif font-normal italic tracking-[-0.02em] text-[#0070B8]">with money behind it.</span></span>
           </div>
         </section>
 
         {/* 2 — Intent */}
-        <section data-bg="#F6EFE2" className="ga-intent relative flex h-[100svh] flex-col justify-center overflow-hidden px-5 md:px-10">
+        <section data-bg="#FCEBE0" className="ga-intent relative flex h-[100svh] flex-col justify-center overflow-hidden px-5 md:px-10">
           <div className="ga-heat pointer-events-none absolute bottom-[-55vmax] left-1/2 h-[110vmax] w-[110vmax] -translate-x-1/2 rounded-full" style={{ transform: 'translateX(-50%) scale(0.25)', opacity: 0.15 }} />
           <div className="relative mx-auto w-full max-w-6xl">
             <p className={`${label} text-[#052D69]`}>(02) Intent</p>
@@ -795,15 +795,15 @@ export default function GoogleAdsPage() {
                   {INTENT.map((s, i) => <span key={s.stage} className={`transition-colors duration-500 ${i <= stage ? 'text-[#19183A]' : 'text-[#19183A]/35'}`}>{s.stage}</span>)}
                 </div>
                 <div className="relative h-3 rounded-full bg-[#19183A]/10">
-                  <div className="ga-meter-fill absolute inset-0 origin-left rounded-full bg-gradient-to-r from-[#052D69] via-[#FD7B28] to-[#FD7B28]" style={{ transform: 'scaleX(0.08)' }} />
-                  <div className="ga-meter-knob absolute top-1/2 h-7 w-7 -translate-x-1/2 -translate-y-1/2 rounded-full border-4 border-[#F6EFE2] bg-[#19183A]" style={{ left: '8%' }} />
+                  <div className="ga-meter-fill absolute inset-0 origin-left rounded-full bg-gradient-to-r from-[#052D69] via-[#0070B8] to-[#0070B8]" style={{ transform: 'scaleX(0.08)' }} />
+                  <div className="ga-meter-knob absolute top-1/2 h-7 w-7 -translate-x-1/2 -translate-y-1/2 rounded-full border-4 border-[#FFFFFF] bg-[#19183A]" style={{ left: '8%' }} />
                 </div>
                 <p className="mt-4 font-mono text-xs text-[#19183A]/60">Intent meter · how close this search is to a sale</p>
               </div>
               <div className="min-h-[170px]">
                 <Swap text={INTENT[stage].title} className="font-display text-2xl font-extrabold tracking-[-0.03em] md:text-3xl" />
                 <p key={stage} className="ga-fade-up mt-2 text-[15px] leading-relaxed text-[#19183A]/75 md:text-base">{INTENT[stage].body}</p>
-                <span key={`m${stage}`} className="ga-fade-up mt-4 inline-block rounded-full bg-[#19183A] px-4 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#F6EFE2]">{INTENT[stage].match}</span>
+                <span key={`m${stage}`} className="ga-fade-up mt-4 inline-block rounded-full bg-brand-dark px-4 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#FFFFFF]">{INTENT[stage].match}</span>
               </div>
             </div>
           </div>
@@ -814,17 +814,17 @@ export default function GoogleAdsPage() {
           <div className="ga-track flex h-full w-max items-center gap-5 pl-5 pr-[10vw] md:gap-8 md:pl-10">
             <div className="flex w-[82vw] shrink-0 flex-col justify-center md:w-[38vw]">
               <p className={`${label} text-[#052D69]`}>(03) Campaign types</p>
-              <h2 className={`text-[12vw] md:text-[5.4vw] ${h2}`}>Six ways <span className="font-serif font-normal italic tracking-[-0.02em] text-[#FD7B28]">to show up.</span></h2>
+              <h2 className={`text-[12vw] md:text-[5.4vw] ${h2}`}>Six ways <span className="font-serif font-normal italic tracking-[-0.02em] text-[#0070B8]">to show up.</span></h2>
               <p className="mt-6 max-w-sm text-[#19183A]/70">We pick the mix from your goal and budget, not from a template. Most accounts start with Search and grow from there.</p>
               <div className="mt-8 flex items-center gap-4">
-                <div className="h-[2px] w-40 bg-[#19183A]/10"><div className="ga-camp-bar h-full origin-left scale-x-0 bg-[#FD7B28]" /></div>
+                <div className="h-[2px] w-40 bg-[#19183A]/10"><div className="ga-camp-bar h-full origin-left scale-x-0 bg-brand-grad" /></div>
                 <span className="font-mono text-xs text-[#19183A]/60">Scroll →</span>
               </div>
             </div>
             {CAMPAIGNS.map((c, i) => (
               <article key={c.key} className="ga-panel h-[74svh] w-[84vw] shrink-0 md:h-[72vh] md:w-[30vw] md:min-w-[380px]" data-cursor={c.name.split(' ')[0]}>
-                <div className={`ga-panel-in flex h-full flex-col justify-between rounded-[2rem] p-6 md:p-8 ${i === 1 ? 'bg-[#19183A] text-white' : i === 3 ? 'bg-[#FCEBE0]' : 'bg-white'}`}>
-                  <span className="font-mono text-xs font-semibold text-[#FD7B28]">0{i + 1} / 0{CAMPAIGNS.length}</span>
+                <div className={`ga-panel-in flex h-full flex-col justify-between rounded-[2rem] p-6 md:p-8 ${i === 1 ? 'bg-[#19183A] text-white' : i === 3 ? 'bg-brand-light' : 'bg-white'}`}>
+                  <span className="font-mono text-xs font-semibold text-[#0070B8]">0{i + 1} / 0{CAMPAIGNS.length}</span>
                   <div className="flex flex-1 items-center justify-center py-4"><CampaignObject k={c.key} /></div>
                   <div>
                     <h3 className="font-display text-2xl font-extrabold tracking-[-0.03em] md:text-3xl">{c.name}</h3>
@@ -841,7 +841,7 @@ export default function GoogleAdsPage() {
         <section data-bg="#052D69" className="ga-auction relative flex h-[100svh] items-center overflow-hidden px-5 text-white md:px-10">
           <div className="mx-auto grid w-full max-w-6xl gap-6 md:grid-cols-[1.25fr_1fr] md:gap-14">
             <div>
-              <p className={`${label} text-[#FD7B28]`}>(04) The auction</p>
+              <p className={`${label} text-[#0070B8]`}>(04) The auction</p>
               <h2 className={`ga-split mb-3 text-[8.4vw] md:text-[3.3vw] ${h2}`}>An auction runs on every search.</h2>
               <p className="mb-5 max-w-lg text-sm text-white/65 md:mb-8 md:text-base">The highest bid doesn&apos;t automatically win. Ad Rank weighs your bid against ad quality, so a sharper ad and landing page can take the top spot for less.</p>
               <div className="mb-3 flex gap-4 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] md:text-[11px]">
@@ -854,7 +854,7 @@ export default function GoogleAdsPage() {
                       <span className="w-[74px] shrink-0 text-xs font-semibold md:w-[104px] md:text-sm">{b.name}</span>
                       <div className="flex flex-1 items-center gap-2">
                         <div className="h-2 flex-1 rounded-full" style={{ background: 'rgba(127,127,160,0.22)' }}>
-                          <div className={`ga-bid h-full origin-left rounded-full ${b.you ? 'bg-[#19183A]' : 'bg-[#FD7B28]'}`} style={{ width: `${b.bid}%` }} />
+                          <div className={`ga-bid h-full origin-left rounded-full ${b.you ? 'bg-[#19183A]' : 'bg-brand-grad'}`} style={{ width: `${b.bid}%` }} />
                         </div>
                         <span className="ga-bid-n w-9 text-right font-mono text-[11px] md:text-xs">₹0</span>
                       </div>
@@ -871,11 +871,11 @@ export default function GoogleAdsPage() {
                 ))}
               </div>
               <div className="mt-3 overflow-hidden">
-                <p className="ga-auction-win font-mono text-xs text-[#FD7B28] md:text-sm">→ Position 1 with the third-highest bid. Illustrative, simplified auction.</p>
+                <p className="ga-auction-win font-mono text-xs text-[#0070B8] md:text-sm">→ Position 1 with the third-highest bid. Illustrative, simplified auction.</p>
               </div>
             </div>
             <div className="hidden md:block">
-              <div className="rounded-[2rem] bg-[#F6EFE2] p-5 text-[#19183A] shadow-[0_40px_80px_-40px_rgba(0,0,0,0.6)]">
+              <div className="rounded-[2rem] bg-[#FFFFFF] p-5 text-[#19183A] shadow-[0_40px_80px_-40px_rgba(0,0,0,0.6)]">
                 <div className="mb-4 flex items-center gap-2 rounded-full bg-white px-4 py-2.5">
                   <SearchIcon className="h-4 w-4 text-[#19183A]/50" />
                   <span className="font-mono text-sm">teeth whitening near me</span>
@@ -897,11 +897,11 @@ export default function GoogleAdsPage() {
         </section>
 
         {/* 5 — Landing page + tracking */}
-        <section data-bg="#FFFFFF" className="ga-track-sec relative flex h-[100svh] flex-col overflow-hidden px-5 pb-6 pt-20 md:px-10 md:pb-10 md:pt-24">
+        <section data-bg="#FCEBE0" className="ga-track-sec relative flex h-[100svh] flex-col overflow-hidden px-5 pb-6 pt-20 md:px-10 md:pb-10 md:pt-24">
           <div className="mx-auto w-full max-w-6xl md:flex md:items-end md:justify-between md:gap-10">
             <div>
               <p className={`${label} text-[#052D69]`}>(05) Landing page &amp; tracking</p>
-              <h2 className={`ga-split text-[8.4vw] md:text-[3.3vw] ${h2}`}>From click to customer, <span className="font-serif font-normal italic tracking-[-0.02em] text-[#FD7B28]">tracked.</span></h2>
+              <h2 className={`ga-split text-[8.4vw] md:text-[3.3vw] ${h2}`}>From click to customer, <span className="font-serif font-normal italic tracking-[-0.02em] text-[#0070B8]">tracked.</span></h2>
             </div>
             <p className="mt-3 max-w-sm text-sm text-[#19183A]/65 md:mt-0 md:text-base">We build or fix the page the ad lands on, then wire GA4, conversion tags and your CRM so every lead traces back to its keyword.</p>
           </div>
@@ -922,11 +922,11 @@ export default function GoogleAdsPage() {
                     <span className="font-mono text-[10px] text-[#19183A]/40">0{i + 1}</span>
                   </div>
                   {n.k === 'tag' ? (
-                    <code className="mb-2 block truncate rounded-lg bg-[#19183A] px-2 py-1.5 font-mono text-[9px] text-[#FD7B28] md:text-[10px]">event: &apos;conversion&apos;</code>
+                    <code className="mb-2 block truncate rounded-lg bg-[#19183A] px-2 py-1.5 font-mono text-[9px] text-[#0070B8] md:text-[10px]">event: &apos;conversion&apos;</code>
                   ) : n.k === 'form' ? (
-                    <div className="mb-2 space-y-1"><span className="block h-2 rounded bg-[#19183A]/10" /><span className="block h-2 rounded bg-[#19183A]/10" /><span className="block h-2 w-1/2 rounded bg-[#FD7B28]" /></div>
+                    <div className="mb-2 space-y-1"><span className="block h-2 rounded bg-[#19183A]/10" /><span className="block h-2 rounded bg-[#19183A]/10" /><span className="block h-2 w-1/2 rounded bg-brand-grad" /></div>
                   ) : n.k === 'page' ? (
-                    <div className="mb-2 grid grid-cols-3 gap-1"><span className="col-span-3 h-5 rounded bg-[#E7F5FD]" /><span className="h-3 rounded bg-[#19183A]/10" /><span className="h-3 rounded bg-[#19183A]/10" /><span className="h-3 rounded bg-[#FD7B28]/70" /></div>
+                    <div className="mb-2 grid grid-cols-3 gap-1"><span className="col-span-3 h-5 rounded bg-brand-light" /><span className="h-3 rounded bg-[#19183A]/10" /><span className="h-3 rounded bg-[#19183A]/10" /><span className="h-3 rounded bg-brand-grad" /></div>
                   ) : null}
                   <p className="text-sm font-semibold md:text-base">{n.title}</p>
                   <p className="text-[11px] text-[#19183A]/60 md:text-xs">{n.body}</p>
@@ -935,7 +935,7 @@ export default function GoogleAdsPage() {
             ))}
           </div>
           <p className="ga-flow-cap mx-auto mt-2 w-full max-w-6xl text-center font-display text-lg font-extrabold tracking-[-0.03em] md:text-2xl" style={{ opacity: 0 }}>
-            Every lead, traced back to the search <span className="font-serif font-normal italic text-[#FD7B28]">that brought it.</span>
+            Every lead, traced back to the search <span className="font-serif font-normal italic text-[#0070B8]">that brought it.</span>
           </p>
         </section>
 
@@ -944,19 +944,19 @@ export default function GoogleAdsPage() {
           <div ref={ringMount} className="ga-loop-canvas absolute inset-x-0 bottom-[22%] top-[14%] md:inset-y-0 md:left-[34%] md:right-0" aria-hidden data-cursor="Weekly" />
           <div className="pointer-events-none relative z-10 flex h-full flex-col justify-between px-6 pb-8 pt-20 md:w-[40%] md:justify-center md:px-10 md:pb-0 md:pt-0">
             <div>
-              <p className={`${label} text-[#FD7B28]`}>(06) Optimisation</p>
-              <h2 className={`ga-split mb-4 text-[9vw] md:mb-10 md:text-[3.6vw] ${h2}`}>Every week, <span className="font-serif font-normal italic tracking-[-0.02em] text-[#FD7B28]">the loop turns.</span></h2>
+              <p className={`${label} text-[#0070B8]`}>(06) Optimisation</p>
+              <h2 className={`ga-split mb-4 text-[9vw] md:mb-10 md:text-[3.6vw] ${h2}`}>Every week, <span className="font-serif font-normal italic tracking-[-0.02em] text-[#0070B8]">the loop turns.</span></h2>
             </div>
             <div>
               <div className="flex items-end gap-4">
                 <span className="font-display text-[14vw] font-extrabold leading-none tracking-[-0.06em] md:text-[6vw]">{String(task + 1).padStart(2, '0')}</span>
                 <div className="pb-1 md:pb-2">
-                  <span className="font-mono text-xs text-[#FD7B28]">{LOOP[task].day}</span>
+                  <span className="font-mono text-xs text-[#0070B8]">{LOOP[task].day}</span>
                   <Swap text={LOOP[task].title} className="text-xl font-semibold md:text-2xl" />
                 </div>
               </div>
               <p key={task} className="ga-fade-up mt-2 max-w-sm text-sm text-white/65 md:text-base">{LOOP[task].body}</p>
-              <div className="mt-5 h-[2px] w-48 bg-white/10"><div className="ga-loop-bar h-full origin-left scale-x-0 bg-[#FD7B28]" /></div>
+              <div className="mt-5 h-[2px] w-48 bg-white/10"><div className="ga-loop-bar h-full origin-left scale-x-0 bg-brand-grad" /></div>
             </div>
           </div>
           <ol className="sr-only">{LOOP.map((l) => <li key={l.title}>{l.day}: {l.title}. {l.body}</li>)}</ol>
@@ -968,7 +968,7 @@ export default function GoogleAdsPage() {
             <div className="mb-10 grid gap-6 md:mb-14 md:grid-cols-2 md:items-end">
               <div>
                 <p className={`${label} text-[#052D69]`}>(07) Reporting</p>
-                <h2 className={`ga-split text-[9vw] md:text-[3.6vw] ${h2}`}>Numbers you can read <span className="font-serif font-normal italic tracking-[-0.02em] text-[#FD7B28]">on a Monday.</span></h2>
+                <h2 className={`ga-split text-[9vw] md:text-[3.6vw] ${h2}`}>Numbers you can read <span className="font-serif font-normal italic tracking-[-0.02em] text-[#0070B8]">on a Monday.</span></h2>
               </div>
               <p className="max-w-md text-[#19183A]/70 md:justify-self-end">One page every week: what we spent, what it brought in, what we changed and what&apos;s next. Plus a live dashboard you can open any time.</p>
             </div>
@@ -979,11 +979,11 @@ export default function GoogleAdsPage() {
                     <p className="font-display text-lg font-extrabold tracking-[-0.02em] md:text-xl">Weekly report</p>
                     <p className="font-mono text-[11px] text-[#19183A]/50">Example layout of the report you receive</p>
                   </div>
-                  <span className="rounded-full border border-[#FD7B28] bg-[#FCEBE0] px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#19183A]">Sample data · not a client result</span>
+                  <span className="rounded-full border border-[#0070B8] bg-brand-light px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#19183A]">Sample data · not a client result</span>
                 </div>
                 <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
                   {REPORT_KPIS.map((k) => (
-                    <div key={k.k} className="rounded-2xl bg-[#F6EFE2] p-4 md:p-5">
+                    <div key={k.k} className="rounded-2xl bg-[#FFFFFF] p-4 md:p-5">
                       <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#19183A]/55 md:text-[11px]">{k.k}</p>
                       <p className="ga-kpi-n mt-2 font-display text-2xl font-extrabold tabular-nums tracking-[-0.03em] md:text-4xl">0</p>
                     </div>
@@ -1027,7 +1027,7 @@ export default function GoogleAdsPage() {
         <CaseStudies current="/google-ads" />
 
         {/* 8 — CTA + footer */}
-        <section data-bg="#FD7B28" className="ga-cta relative flex min-h-[100svh] flex-col justify-between px-5 pb-8 pt-[16vh] text-[#19183A] md:px-10">
+        <section data-bg="#E7F5FD" className="ga-cta relative bg-brand-light flex min-h-[100svh] flex-col justify-between px-5 pb-8 pt-[16vh] text-[#19183A] md:px-10">
           <div className="mx-auto w-full max-w-6xl">
             <p className={`${label} text-[#19183A]`}>(08) Ready when they are</p>
             <h2 className="ga-cta-title font-display text-[15vw] font-extrabold leading-[0.9] tracking-[-0.06em] md:text-[11vw]">Get found.</h2>
@@ -1035,15 +1035,15 @@ export default function GoogleAdsPage() {
               <div className="flex items-center gap-3 rounded-full bg-white py-2 pl-5 pr-2 shadow-[0_24px_50px_-30px_rgba(25,24,58,0.7)]">
                 <SearchIcon className="h-5 w-5 shrink-0 text-[#19183A]/50" />
                 <span className="min-w-0 flex-1 truncate font-mono text-sm md:text-lg"><span className="ga-cta-typed" /><span className="ga-caret" /></span>
-                <span className="rounded-full bg-[#19183A] px-4 py-2 text-xs font-semibold text-white md:text-sm">Search</span>
+                <span className="rounded-full bg-brand-dark px-4 py-2 text-xs font-semibold text-white md:text-sm">Search</span>
               </div>
-              <a href={MAIL} data-magnetic data-cursor="Hello" className="ga-cta-ad mt-3 block rounded-[1.5rem] bg-[#19183A] p-5 text-white transition-colors hover:bg-[#052D69] md:p-7">
-                <span className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-[#FD7B28] md:text-[11px]">
-                  <span className="rounded bg-[#FD7B28] px-1.5 py-0.5 font-semibold text-[#19183A]">Sponsored</span> obsidiansix.com
+              <a href={MAIL} data-magnetic data-cursor="Hello" className="ga-cta-ad mt-3 block rounded-[1.5rem] bg-brand-dark p-5 text-white transition-opacity hover:opacity-95 md:p-7">
+                <span className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-[#0070B8] md:text-[11px]">
+                  <span className="rounded bg-brand-grad px-1.5 py-0.5 font-semibold text-white">Sponsored</span> obsidiansix.com
                 </span>
                 <span className="mt-2 block font-display text-xl font-extrabold tracking-[-0.03em] md:text-3xl">Obsidian Six · Google Ads, managed weekly</span>
                 <span className="mt-2 block text-sm text-white/70 md:text-base">Free account audit · Clear weekly reports · Reply within one working day</span>
-                <span className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#FD7B28] px-5 py-2.5 text-sm font-semibold text-[#19183A]">info@obsidiansix.com →</span>
+                <span className="mt-4 inline-flex items-center gap-2 rounded-full bg-brand-grad px-5 py-2.5 text-sm font-semibold text-white">info@obsidiansix.com →</span>
               </a>
             </div>
           </div>

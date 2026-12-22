@@ -122,7 +122,7 @@ export function pillarTexture(p: Pillar, i: number, total: number) {
   });
 
   // Body
-  ctx.font = '500 30px "Plus Jakarta Sans", sans-serif';
+  ctx.font = '500 30px "Poppins", sans-serif';
   ctx.globalAlpha = 0.8;
   let by = 712;
   wrap(ctx, p.body, W - 112).forEach((l) => {

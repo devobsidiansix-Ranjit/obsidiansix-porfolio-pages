@@ -173,7 +173,7 @@ const ViralSection = memo(
           <div className="[grid-area:head] lg:self-end lg:pb-6">
             <p className="text-[10px] font-medium uppercase tracking-[0.16em] opacity-60">(Case study) · Tathya Baan</p>
             <h2 className="mt-2 text-[10vw] font-semibold leading-[0.95] tracking-[-0.045em] sm:text-6xl lg:text-[4.6vw]">
-              Real reels. <span className="font-serif font-normal italic text-[#FD7B28]">Real reach.</span>
+              Real reels. <span className="font-serif font-normal italic text-[#0070B8]">Real reach.</span>
             </h2>
             <p className="mt-4 hidden max-w-sm text-white/65 lg:block">
               Hindi news and current-affairs reels for {HANDLE}. Scripted, cut and posted organically, with ₹0 behind them.
@@ -240,19 +240,19 @@ const ViralSection = memo(
           <div className="flex flex-col gap-3 [grid-area:info] lg:block lg:self-start lg:pt-6">
             <div>
               <p className="text-4xl font-semibold leading-none tracking-[-0.05em] sm:text-7xl lg:text-[6.2vw]">
-                <span ref={countRef}>0.0</span>M<span className="text-[#FD7B28]">+</span>
+                <span ref={countRef}>0.0</span>M<span className="text-[#0070B8]">+</span>
               </p>
               <p className="mt-2 text-[10px] font-semibold uppercase tracking-[0.14em] opacity-60">Organic views · ₹0 on ads</p>
             </div>
             <div key={reel.id} className="so-viral-swap lg:mt-8 lg:max-w-sm">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#FD7B28]">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#0070B8]">
                 {String(active + 1).padStart(2, '0')} / {String(VIRAL.length).padStart(2, '0')} · {reel.tag} · {reel.duration}
               </p>
               <p className="mt-1.5 text-base font-semibold leading-snug sm:text-xl">{reel.title}</p>
               <p className="mt-1 hidden text-sm text-white/60 sm:block">{reel.caption}</p>
             </div>
             <div className="mt-6 hidden h-px w-full max-w-sm bg-white/15 lg:block">
-              <div ref={barRef} className="h-full origin-left bg-[#FD7B28]" style={{ transform: 'scaleX(0)' }} />
+              <div ref={barRef} className="h-full origin-left bg-brand-grad" style={{ transform: 'scaleX(0)' }} />
             </div>
           </div>
         </div>

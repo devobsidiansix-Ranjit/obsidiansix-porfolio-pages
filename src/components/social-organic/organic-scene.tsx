@@ -149,7 +149,8 @@ void main(){
 }
 `;
 
-const WARM = { a: '#FD7B28', b: '#FCEBE0', rim: '#FF914D' };
+// The globe keeps its original warm look, in a lighter orange than the old #FD7B28
+const WARM = { a: '#FF9F5A', b: '#FCEBE0', rim: '#FFB98A' };
 const COOL = { a: '#086DDD', b: '#E7F5FD', rim: '#8EC9FF' };
 
 export default function OrganicScene({

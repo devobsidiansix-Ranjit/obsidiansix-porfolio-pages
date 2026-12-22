@@ -13,6 +13,9 @@ type WorksGallery3DProps = {
   items: WorkGalleryItem[];
   paused?: boolean;
   onSelect: (item: WorkGalleryItem) => void;
+  /** Shown top-left while pinned, e.g. the category name and its position */
+  sectionLabel?: string;
+  sectionTitle?: string;
 };
 
 // Depth spacing between posters (world units) and scroll distance per poster
@@ -172,7 +175,7 @@ function getLayout(w: number, h: number) {
   };
 }
 
-export default function WorksGallery3D({ items, paused = false, onSelect }: WorksGallery3DProps) {
+export default function WorksGallery3D({ items, paused = false, onSelect, sectionLabel, sectionTitle }: WorksGallery3DProps) {
   const trackRef = useRef<HTMLDivElement>(null);
   const hostRef = useRef<HTMLDivElement>(null);
   const progressBarRef = useRef<HTMLDivElement>(null);
@@ -223,7 +226,7 @@ export default function WorksGallery3D({ items, paused = false, onSelect }: Work
     host.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    scene.fog = new THREE.Fog(0x0b0b0b, 5, 30);
+    scene.fog = new THREE.Fog(0x000000, 5, 30);
     const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 120);
     const group = new THREE.Group();
     scene.add(group);
@@ -240,7 +243,7 @@ export default function WorksGallery3D({ items, paused = false, onSelect }: Work
     const dustGeo = new THREE.BufferGeometry();
     dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPos, 3));
     const dustMat = new THREE.PointsMaterial({
-      color: 0xf6efe2,
+      color: 0xffffff,
       size: 0.022,
       transparent: true,
       opacity: 0.55,
@@ -628,8 +631,12 @@ export default function WorksGallery3D({ items, paused = false, onSelect }: Work
     };
   }, [items]);
 
-  // Track height changes with the filter: re-measure every ScrollTrigger on the page
+  // Only re-measure when the track height really changes (not on mount): galleries are
+  // mounted lazily while scrolling, and a refresh then makes other scrubbed triggers jump
+  const prevCountRef = useRef(count);
   useEffect(() => {
+    if (prevCountRef.current === count) return;
+    prevCountRef.current = count;
     const id = requestAnimationFrame(() => ScrollTrigger.refresh());
     return () => cancelAnimationFrame(id);
   }, [count]);
@@ -681,11 +688,10 @@ export default function WorksGallery3D({ items, paused = false, onSelect }: Work
             maskImage: 'radial-gradient(ellipse 75% 60% at 50% 50%, #000 35%, transparent 100%)',
           }}
         >
-        {/* Ambient palette glow */}
+        {/* Ambient glow in the brand's logo blue */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-1/2 h-[70vmax] w-[70vmax] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-[0.16] blur-[140px] transition-colors duration-1000 ease-out"
-          style={{ backgroundColor: current?.cluster.palette[0] ?? '#222' }}
+          className="pointer-events-none absolute left-1/2 top-1/2 h-[70vmax] w-[70vmax] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-grad opacity-[0.16] blur-[140px]"
         />
 
         {/* Ghost client title behind the scene */}
@@ -694,7 +700,7 @@ export default function WorksGallery3D({ items, paused = false, onSelect }: Work
             <p
               key={current.cluster.id}
               className="works-ghost-title whitespace-nowrap font-display text-[17vw] font-black uppercase leading-none tracking-[-0.04em] text-transparent"
-              style={{ WebkitTextStroke: '1px rgba(246,239,226,0.13)' }}
+              style={{ WebkitTextStroke: '1px rgba(255,255,255,0.13)' }}
             >
               {current.cluster.client}
             </p>
@@ -716,7 +722,7 @@ export default function WorksGallery3D({ items, paused = false, onSelect }: Work
         <div
           ref={cursorRef}
           aria-hidden="true"
-          className="pointer-events-none absolute left-0 top-0 z-30 hidden h-20 w-20 place-items-center rounded-full bg-[#F6EFE2] font-mono text-[10px] font-semibold tracking-[0.12em] text-[#0B0B0B] mix-blend-difference lg:grid"
+          className="pointer-events-none absolute left-0 top-0 z-30 hidden h-20 w-20 place-items-center rounded-full bg-brand-grad font-mono text-[10px] font-semibold tracking-[0.12em] text-white lg:grid"
           style={{ transform: 'scale(0)' }}
         >
           VIEW
@@ -725,9 +731,16 @@ export default function WorksGallery3D({ items, paused = false, onSelect }: Work
         <div ref={overlayRef} style={{ opacity: 0 }}>
         {/* HUD: top row */}
         <div className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-start justify-between px-5 pt-20 sm:px-10 sm:pt-24">
-          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#F6EFE2]/55">(Selected works)</p>
-          <div ref={hintRef} className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-[#F6EFE2]/55">
-            <span className="works-scroll-dot inline-block h-1.5 w-1.5 rounded-full bg-[#F6EFE2]" />
+          <div>
+            <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/55">{sectionLabel ?? '(Selected works)'}</p>
+            {sectionTitle && (
+              <p className="mt-2 font-display text-2xl font-black uppercase leading-none tracking-[-0.02em] text-white sm:text-4xl">
+                {sectionTitle}
+              </p>
+            )}
+          </div>
+          <div ref={hintRef} className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-white/55">
+            <span className="works-scroll-dot inline-block h-1.5 w-1.5 rounded-full bg-white" />
             Scroll to explore
           </div>
         </div>
@@ -740,17 +753,17 @@ export default function WorksGallery3D({ items, paused = false, onSelect }: Work
                 <span className="hud-line">
                   <span className="hud-line-inner text-5xl sm:text-7xl">{indexLabel}</span>
                 </span>
-                <span className="font-mono text-xs font-normal tracking-[0.1em] text-[#F6EFE2]/45">
+                <span className="font-mono text-xs font-normal tracking-[0.1em] text-white/45">
                   / {String(count).padStart(2, '0')}
                 </span>
               </div>
               <div className="mt-4 hud-line">
-                <p className="hud-line-inner font-mono text-[10px] uppercase tracking-[0.16em] text-[#F6EFE2]/60" style={{ animationDelay: '60ms' }}>
-                  {current.cluster.client} · {current.artwork.kind} · {current.cluster.year}
+                <p className="hud-line-inner font-mono text-[10px] uppercase tracking-[0.16em] text-white/60" style={{ animationDelay: '60ms' }}>
+                  {current.cluster.discipline} · {current.artwork.mediaType === 'video' ? 'Video' : current.artwork.mediaType === 'gif' ? 'GIF' : current.artwork.mediaType === 'pdf' ? 'PDF' : 'Image'} · {current.cluster.year}
                 </p>
               </div>
               <div className="mt-2 hud-line">
-                <h3 className="hud-line-inner text-2xl font-medium leading-[1.1] tracking-[-0.02em] text-[#F6EFE2] sm:text-4xl" style={{ animationDelay: '120ms' }}>
+                <h3 className="hud-line-inner text-2xl font-medium leading-[1.1] tracking-[-0.02em] text-white sm:text-4xl" style={{ animationDelay: '120ms' }}>
                   {current.artwork.label}
                 </h3>
               </div>
@@ -758,7 +771,7 @@ export default function WorksGallery3D({ items, paused = false, onSelect }: Work
                 <button
                   type="button"
                   onClick={() => onSelect(current)}
-                  className="hud-line-inner pointer-events-auto group inline-flex items-center gap-3 rounded-full border border-[#F6EFE2]/25 px-4 py-2 font-mono text-[10px] font-semibold tracking-[0.12em] text-[#F6EFE2] transition-colors hover:border-[#F6EFE2] hover:bg-[#F6EFE2] hover:text-[#0B0B0B]"
+                  className="hud-line-inner pointer-events-auto group inline-flex items-center gap-3 rounded-full border border-white/20 px-4 py-2 font-mono text-[10px] font-semibold tracking-[0.12em] text-white transition-colors hover:border-[#0070B8] hover:bg-brand-grad hover:text-white"
                   style={{ animationDelay: '180ms' }}
                 >
                   VIEW CASE
@@ -790,20 +803,20 @@ export default function WorksGallery3D({ items, paused = false, onSelect }: Work
               className="group flex items-center gap-2.5 font-mono text-[10px] tracking-[0.1em]"
             >
               <span
-                className={`transition-all duration-500 ${i === safeActive ? 'text-[#F6EFE2]' : 'text-[#F6EFE2]/30 group-hover:text-[#F6EFE2]/70'}`}
+                className={`transition-all duration-500 ${i === safeActive ? 'text-[#0070B8]' : 'text-white/30 group-hover:text-[#0070B8]'}`}
               >
                 {String(i + 1).padStart(2, '0')}
               </span>
               <span
-                className={`h-px bg-[#F6EFE2] transition-all duration-500 ease-out ${i === safeActive ? 'w-8 opacity-100' : 'w-3 opacity-30 group-hover:w-5'}`}
+                className={`h-px transition-all duration-500 ease-out ${i === safeActive ? 'w-8 bg-brand-grad opacity-100' : 'w-3 bg-white opacity-30 group-hover:w-5 group-hover:bg-brand-grad group-hover:opacity-100'}`}
               />
             </button>
           ))}
         </nav>
 
         {/* Progress line */}
-        <div className="absolute inset-x-0 bottom-0 z-20 h-px bg-[#F6EFE2]/10">
-          <div ref={progressBarRef} className="h-full origin-left bg-[#F6EFE2]" style={{ transform: 'scaleX(0)' }} />
+        <div className="absolute inset-x-0 bottom-0 z-20 h-px bg-white/10">
+          <div ref={progressBarRef} className="h-full origin-left bg-white" style={{ transform: 'scaleX(0)' }} />
         </div>
 
         </div>

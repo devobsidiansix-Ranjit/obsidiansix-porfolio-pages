@@ -64,7 +64,7 @@ export function createTouchScene(mount: HTMLElement, opts: { reduced: boolean; o
   const std = (map: THREE.Texture | null, color = '#ffffff', rough = 0.55) =>
     new THREE.MeshStandardMaterial({ map, color, roughness: rough, metalness: 0, envMapIntensity: 0.55 });
   const inkMat = std(null, '#19183A', 0.4);
-  const orangeMat = std(null, '#FD7B28', 0.5);
+  const orangeMat = std(null, '#0070B8', 0.5);
   const creamMat = std(null, '#EDE4D3', 0.8);
 
   const builders: (() => THREE.Object3D)[] = [
@@ -151,7 +151,7 @@ export function createTouchScene(mount: HTMLElement, opts: { reduced: boolean; o
   });
 
   // The table itself: two thin rings drawn on the floor
-  const ringMat = new THREE.MeshBasicMaterial({ color: '#FD7B28' });
+  const ringMat = new THREE.MeshBasicMaterial({ color: '#0070B8' });
   const ringMat2 = new THREE.MeshBasicMaterial({ color: '#19183A', transparent: true, opacity: 0.25 });
   const r1 = new THREE.Mesh(new THREE.TorusGeometry(R, 0.012, 6, 160), ringMat);
   const r2 = new THREE.Mesh(new THREE.TorusGeometry(R * 1.32, 0.008, 6, 160), ringMat2);

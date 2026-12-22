@@ -161,10 +161,10 @@ export default function OrganicCursor({ rootRef }: { rootRef: RefObject<HTMLElem
       <div
         ref={pillRef}
         aria-hidden="true"
-        className="so-cursor pointer-events-none fixed left-0 top-0 z-[71] flex items-center gap-2 whitespace-nowrap rounded-full bg-[#FD7B28] py-2.5 pl-4 pr-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-white opacity-0 shadow-[0_12px_30px_-10px_rgba(253,123,40,0.7)] will-change-transform"
+        className="so-cursor pointer-events-none fixed left-0 top-0 z-[71] flex items-center gap-2 whitespace-nowrap rounded-full bg-brand-grad py-2.5 pl-4 pr-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-white opacity-0 shadow-[0_12px_30px_-10px_rgba(0, 112, 184,0.7)] will-change-transform"
       >
         <span ref={textRef} />
-        <span ref={iconRef} className="flex h-5 w-5 items-center justify-center rounded-full bg-white text-[11px] leading-none text-[#FD7B28]" />
+        <span ref={iconRef} className="flex h-5 w-5 items-center justify-center rounded-full bg-white text-[11px] leading-none text-[#0070B8]" />
       </div>
     </>
   );

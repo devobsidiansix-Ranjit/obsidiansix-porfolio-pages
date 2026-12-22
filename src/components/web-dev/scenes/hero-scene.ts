@@ -154,7 +154,7 @@ export function createHeroScene(mount: HTMLElement, opts: { onFrame?: (p: number
     root.add(m);
     accents.push({ mesh: m, from, to, spin });
   };
-  add(new THREE.SphereGeometry(0.62 * s, 48, 48), phys('#FD7B28'),
+  add(new THREE.SphereGeometry(0.62 * s, 48, 48), phys('#0070B8'),
     small ? [1.7, 0.9, 1.5] : [0.9, -2.7, 2.2], small ? [1.9, 4.3, 1] : [4.7, 2.3, 1.2], [0, 0.4, 0]);
   add(new THREE.TorusGeometry(0.62 * s, 0.2 * s, 32, 96), phys('#052D69'),
     small ? [-1.8, 2.6, 0.5] : [8.4, -1.3, -0.5], small ? [-1.8, -2.2, 1] : [-4.9, -1.9, 1.4], [0.6, 0.9, 0]);

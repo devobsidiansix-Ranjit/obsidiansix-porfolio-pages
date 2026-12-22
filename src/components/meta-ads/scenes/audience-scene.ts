@@ -88,9 +88,9 @@ export function createAudienceScene(mount: HTMLElement, opts: { onLabels?: (l: L
   scene.add(key);
 
   const phys = (color: string, rough = 0.2) => new THREE.MeshPhysicalMaterial({ color, roughness: rough, clearcoat: 1, clearcoatRoughness: 0.1 });
-  const seed = new THREE.Mesh(new THREE.SphereGeometry(0.5, 48, 48), phys('#FD7B28'));
+  const seed = new THREE.Mesh(new THREE.SphereGeometry(0.5, 48, 48), phys('#0070B8'));
   group.add(seed);
-  const halo = new THREE.Mesh(new THREE.RingGeometry(0.5, 0.53, 64), new THREE.MeshBasicMaterial({ color: 0xfd7b28, transparent: true, side: THREE.DoubleSide, depthWrite: false }));
+  const halo = new THREE.Mesh(new THREE.RingGeometry(0.5, 0.53, 64), new THREE.MeshBasicMaterial({ color: 0x0070b8, transparent: true, side: THREE.DoubleSide, depthWrite: false }));
   group.add(halo);
 
   const r = rng(11);
@@ -157,9 +157,9 @@ export function createAudienceScene(mount: HTMLElement, opts: { onLabels?: (l: L
 
   const sphere = new THREE.SphereGeometry(1, 20, 20);
   const inst = [
-    new THREE.InstancedMesh(sphere, phys('#F6EFE2', 0.3), counts.white),
-    new THREE.InstancedMesh(sphere, phys('#2F6BFF'), counts.blue),
-    new THREE.InstancedMesh(sphere, phys('#FFB27F'), counts.orange),
+    new THREE.InstancedMesh(sphere, phys('#FFFFFF', 0.3), counts.white),
+    new THREE.InstancedMesh(sphere, phys('#0070B8'), counts.blue),
+    new THREE.InstancedMesh(sphere, phys('#A39CB8'), counts.orange),
   ];
   inst.forEach((m) => {
     m.frustumCulled = false;

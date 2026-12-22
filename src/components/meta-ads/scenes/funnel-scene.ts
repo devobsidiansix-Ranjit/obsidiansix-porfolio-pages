@@ -52,7 +52,7 @@ void main() {
 
   vec3 top = vec3(0.906, 0.961, 0.992);
   vec3 mid = vec3(0.45, 0.62, 1.0);
-  vec3 bot = vec3(0.992, 0.482, 0.157);
+  vec3 bot = vec3(0.0, 0.439, 0.722);
   float k = clamp((3.2 - y) / 6.4, 0.0, 1.0);
   vColor = k < 0.5 ? mix(top, mid, k * 2.0) : mix(mid, bot, k * 2.0 - 1.0);
   if (aKind > 0.5 && aKind < 1.5) vColor = vec3(1.0, 0.7, 0.5);
@@ -152,7 +152,7 @@ export function createFunnelScene(mount: HTMLElement) {
       const a = (i / 128) * Math.PI * 2;
       return new THREE.Vector3(Math.cos(a) * 3.8, -1.2 + Math.sin(a * 2) * 0.15, Math.sin(a) * 3.8);
     });
-    const m = new THREE.LineBasicMaterial({ color: 0xfd7b28, transparent: true, opacity: 0.2, depthWrite: false });
+    const m = new THREE.LineBasicMaterial({ color: 0x0070b8, transparent: true, opacity: 0.2, depthWrite: false });
     rings.push(m);
     group.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), m));
   }

@@ -28,7 +28,7 @@ function taskCard(i: number) {
   c.height = 820;
   const ctx = c.getContext('2d')!;
   const hot = i === LOOP.length - 1;
-  ctx.fillStyle = hot ? '#FD7B28' : i % 2 ? '#E7F5FD' : '#F6EFE2';
+  ctx.fillStyle = hot ? '#0070B8' : i % 2 ? '#E7F5FD' : '#FFFFFF';
   ctx.beginPath();
   ctx.roundRect(0, 0, 640, 820, 48);
   ctx.fill();
@@ -37,7 +37,7 @@ function taskCard(i: number) {
   ctx.beginPath();
   ctx.roundRect(44, 44, 128, 56, 28);
   ctx.fill();
-  ctx.fillStyle = '#F6EFE2';
+  ctx.fillStyle = '#FFFFFF';
   ctx.font = '600 26px "IBM Plex Mono", monospace';
   ctx.textBaseline = 'middle';
   ctx.fillText(t.day, 74, 73);
@@ -48,7 +48,7 @@ function taskCard(i: number) {
   ctx.textBaseline = 'alphabetic';
   ctx.font = '800 64px "Unbounded", sans-serif';
   const end = wrap(ctx, t.title, 44, 250, 560, 74);
-  ctx.font = '500 30px "Plus Jakarta Sans", sans-serif';
+  ctx.font = '500 30px "Poppins", sans-serif';
   ctx.fillStyle = 'rgba(25,24,58,0.72)';
   wrap(ctx, t.body, 44, end + 66, 552, 42);
   // checklist
@@ -59,7 +59,7 @@ function taskCard(i: number) {
     ctx.roundRect(44, y, 36, 36, 10);
     ctx.fill();
     if (k < 2) {
-      ctx.strokeStyle = hot ? '#FD7B28' : '#F6EFE2';
+      ctx.strokeStyle = hot ? '#0070B8' : '#FFFFFF';
       ctx.lineWidth = 5;
       ctx.beginPath();
       ctx.moveTo(52, y + 18);
@@ -135,7 +135,7 @@ export function createRingScene(mount: HTMLElement, opts: { reduced?: boolean; o
 
   const orbit = new THREE.Mesh(
     new THREE.TorusGeometry(R + 0.4, 0.018, 8, 220),
-    new THREE.MeshBasicMaterial({ color: '#FD7B28', transparent: true, opacity: 0.9 }),
+    new THREE.MeshBasicMaterial({ color: '#0070B8', transparent: true, opacity: 0.9 }),
   );
   orbit.rotation.x = Math.PI / 2;
   orbit.position.y = -w * 0.72;

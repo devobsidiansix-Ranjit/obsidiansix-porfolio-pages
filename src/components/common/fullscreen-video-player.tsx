@@ -123,7 +123,7 @@ export default function FullscreenVideoPlayer({
         className="h-full w-full object-contain"
       />
 
-      {/* Floating #21ffc0 green "close" cursor pill */}
+      {/* Floating #0070b8 green "close" cursor pill */}
       <div
         ref={closeTagElRef}
         aria-hidden="true"
@@ -131,7 +131,7 @@ export default function FullscreenVideoPlayer({
         style={{ willChange: 'transform' }}
       >
         <div
-          className={`whitespace-nowrap rounded-[50px] bg-[#21ffc0] px-[16px] py-[8px] text-[24px] font-medium leading-none text-[#0a0a0a] shadow-xl transition-[transform,opacity] duration-300 ${
+          className={`whitespace-nowrap rounded-[50px] bg-brand-grad px-[16px] py-[8px] text-[24px] font-medium leading-none text-white shadow-xl transition-[transform,opacity] duration-300 ${
             closeTagVisible ? 'scale-100 opacity-100' : 'scale-0 opacity-0'
           }`}
           style={{ transitionTimingFunction: 'cubic-bezier(0.34, 1.56, 0.64, 1)' }}
@@ -148,7 +148,7 @@ export default function FullscreenVideoPlayer({
           onClose();
         }}
         aria-label="Close video player"
-        className="absolute right-4 top-4 z-50 flex h-11 w-11 items-center justify-center rounded-full bg-[#21ffc0] text-[#0a0a0a] shadow-lg sm:hidden"
+        className="absolute right-4 top-4 z-50 flex h-11 w-11 items-center justify-center rounded-full bg-brand-grad text-white shadow-lg sm:hidden"
       >
         ✕
       </button>
@@ -178,7 +178,7 @@ export default function FullscreenVideoPlayer({
             }}
             className="button group relative flex h-[40px] w-[40px] shrink-0 cursor-pointer items-center justify-center rounded-full text-[#fafafa] sm:h-[48px] sm:w-[48px]"
           >
-            <span className="background absolute inset-0 rounded-full bg-[#0a0a0a] transition-transform duration-150 ease-out group-hover:scale-90" />
+            <span className="background absolute inset-0 rounded-full bg-[#000000] transition-transform duration-150 ease-out group-hover:scale-90" />
             {playing ? (
               <svg viewBox="0 0 24 24" className="relative h-4 w-4 fill-current">
                 <rect x="6" y="5" width="4" height="14" rx="1" />
@@ -203,7 +203,7 @@ export default function FullscreenVideoPlayer({
             }}
             className="button group relative flex h-[40px] w-[40px] shrink-0 cursor-pointer items-center justify-center rounded-full text-[#fafafa] sm:h-[48px] sm:w-[48px]"
           >
-            <span className="background absolute inset-0 rounded-full bg-[#0a0a0a] transition-transform duration-150 ease-out group-hover:scale-90" />
+            <span className="background absolute inset-0 rounded-full bg-[#000000] transition-transform duration-150 ease-out group-hover:scale-90" />
             {muted ? (
               <svg
                 viewBox="0 0 24 24"
@@ -259,7 +259,7 @@ export default function FullscreenVideoPlayer({
               </div>
             ))}
             <div
-              className="progress-overlay pointer-events-none absolute inset-0 origin-right border-l-[3px] border-[#fafafa] bg-[#0a0a0a]/60 transition-transform duration-200 ease-out"
+              className="progress-overlay pointer-events-none absolute inset-0 origin-right border-l-[3px] border-[#fafafa] bg-[#000000]/60 transition-transform duration-200 ease-out"
               style={{ transform: `scaleX(${Math.max(0, 1 - progress)})` }}
             />
           </div>

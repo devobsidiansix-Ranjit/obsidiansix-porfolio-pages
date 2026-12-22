@@ -59,9 +59,9 @@ const FRAG = /* glsl */ `
     float r = length(c);
     if (r > 0.5) discard;
     float edge = 1.0 - smoothstep(0.32, 0.5, r);
-    vec3 ink = mix(vec3(0.098, 0.094, 0.227), vec3(0.965, 0.937, 0.886), uDark);
+    vec3 ink = mix(vec3(0.098, 0.094, 0.227), vec3(1.0, 1.0, 1.0), uDark);
     vec3 blue = mix(vec3(0.02, 0.176, 0.412), vec3(0.906, 0.961, 0.992), uDark);
-    vec3 orange = vec3(0.992, 0.482, 0.157);
+    vec3 orange = vec3(0.0, 0.439, 0.722);
     vec3 col = vTone < 0.6 ? ink : (vTone < 0.82 ? blue : orange);
     gl_FragColor = vec4(col, edge * vAlpha);
   }

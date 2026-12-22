@@ -78,22 +78,22 @@ function labelTexture(text: string, tag: string, hot: boolean) {
   c.height = 132;
   ctx.font = font;
   const r = 30;
-  ctx.fillStyle = hot ? '#FD7B28' : 'rgba(25,24,58,0.92)';
-  ctx.strokeStyle = hot ? '#FD7B28' : 'rgba(231,245,253,0.35)';
+  ctx.fillStyle = hot ? '#0070B8' : 'rgba(25,24,58,0.92)';
+  ctx.strokeStyle = hot ? '#0070B8' : 'rgba(231,245,253,0.35)';
   ctx.lineWidth = 3;
   ctx.beginPath();
   ctx.roundRect(4, 40, w - 8, 84, r);
   ctx.fill();
   ctx.stroke();
-  ctx.fillStyle = hot ? '#19183A' : '#FD7B28';
+  ctx.fillStyle = hot ? '#19183A' : '#0070B8';
   ctx.beginPath();
   ctx.arc(44, 82, 9, 0, Math.PI * 2);
   ctx.fill();
-  ctx.fillStyle = hot ? '#19183A' : '#F6EFE2';
+  ctx.fillStyle = hot ? '#19183A' : '#FFFFFF';
   ctx.textBaseline = 'middle';
   ctx.fillText(text, 70, 83);
   ctx.font = '600 22px "IBM Plex Mono", monospace';
-  ctx.fillStyle = hot ? '#FD7B28' : 'rgba(231,245,253,0.7)';
+  ctx.fillStyle = hot ? '#0070B8' : 'rgba(231,245,253,0.7)';
   ctx.fillText(tag, 12, 18);
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
@@ -116,7 +116,7 @@ export function createTerrainScene(mount: HTMLElement, opts: { reduced?: boolean
     uBg: { value: new THREE.Color('#19183A') },
     uLow: { value: new THREE.Color('#2B5BA8') },
     uMid: { value: new THREE.Color('#E7F5FD') },
-    uHigh: { value: new THREE.Color('#FD7B28') },
+    uHigh: { value: new THREE.Color('#0070B8') },
     uCam: { value: new THREE.Vector3() },
     uPulse: { value: new THREE.Vector2(PEAKS[0].x, PEAKS[0].z) },
     uPulseT: { value: 1 },
@@ -200,7 +200,7 @@ export function createTerrainScene(mount: HTMLElement, opts: { reduced?: boolean
       return sp;
     };
     const stemGeo = new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(new Float32Array(6), 3));
-    const stem = new THREE.Line(stemGeo, new THREE.LineBasicMaterial({ color: '#FD7B28', transparent: true, opacity: 0, depthTest: false }));
+    const stem = new THREE.Line(stemGeo, new THREE.LineBasicMaterial({ color: '#0070B8', transparent: true, opacity: 0, depthTest: false }));
     stem.frustumCulled = false;
     stem.renderOrder = 4;
     scene.add(stem);

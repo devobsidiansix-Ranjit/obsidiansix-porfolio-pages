@@ -63,7 +63,7 @@ export function createDevicesScene(mount: HTMLElement) {
 
   const key = new THREE.DirectionalLight(0xffffff, 1.6);
   key.position.set(-3, 6, 6);
-  const rim = new THREE.DirectionalLight(0xfd7b28, 1.2);
+  const rim = new THREE.DirectionalLight(0x0070b8, 1.2);
   rim.position.set(6, 2, -4);
   scene.add(key, rim, new THREE.AmbientLight(0xffffff, 0.25));
 

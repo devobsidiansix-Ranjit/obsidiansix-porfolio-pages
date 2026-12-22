@@ -37,7 +37,7 @@ function wordmarkLayout(ctx: CanvasRenderingContext2D, w: number, h: number) {
   };
 }
 
-function drawNothinWordmark(ctx: CanvasRenderingContext2D, w: number, h: number, color: string) {
+function drawNothinWordmark(ctx: CanvasRenderingContext2D, w: number, h: number, color: string | CanvasGradient) {
   ctx.fillStyle = color;
   ctx.textBaseline = 'middle';
   ctx.textAlign = 'center';
@@ -79,12 +79,23 @@ function createBaseTextTexture(w: number, h: number): THREE.CanvasTexture {
   const ctx = canvas.getContext('2d');
   if (!ctx) return new THREE.CanvasTexture(canvas);
 
-  ctx.fillStyle = '#FFFFFF';
+  // Official hero fade: pale blue -> peach
+  const bg = ctx.createLinearGradient(0, 0, w, 0);
+  bg.addColorStop(0, '#E7F5FD');
+  bg.addColorStop(1, '#FCEBE0');
+  ctx.fillStyle = bg;
   ctx.fillRect(0, 0, w, h);
-  drawNothinWordmark(ctx, w, h, '#0B0B0B');
+  // Letters use the same navy fade as the "Book a discovery call" button
+  const ink = ctx.createLinearGradient(0, 0, w, 0);
+  ink.addColorStop(0, '#19183A');
+  ink.addColorStop(0.5, '#052D69');
+  ink.addColorStop(1, '#16222A');
+  drawNothinWordmark(ctx, w, h, ink);
 
+  // No sRGB decode: the reveal shader writes colours straight out, so decoding here
+  // would darken the gradient against the CSS one in the section below.
   const tex = new THREE.CanvasTexture(canvas);
-  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.colorSpace = THREE.NoColorSpace;
   tex.minFilter = THREE.LinearFilter;
   tex.magFilter = THREE.LinearFilter;
   return tex;
@@ -101,7 +112,7 @@ function createMaterialTextTexture(
   const ctx = canvas.getContext('2d');
   if (!ctx) return new THREE.CanvasTexture(canvas);
 
-  ctx.fillStyle = '#0B0B0B';
+  ctx.fillStyle = '#1B1B1B';
   ctx.fillRect(0, 0, w, h);
 
   const textCanvas = document.createElement('canvas');
@@ -190,11 +201,12 @@ function createMaterialTextTexture(
     mctx.fillRect(0, 0, w, h);
   } else if (style === 'purple-foil') {
     const g = mctx.createLinearGradient(0, h * 0.25, w, h * 0.75);
-    g.addColorStop(0, '#c084fc');
-    g.addColorStop(0.32, '#581c87');
-    g.addColorStop(0.58, '#f0abfc');
-    g.addColorStop(0.82, '#3b0764');
-    g.addColorStop(1, '#a855f7');
+    // Brand-blue foil: logo blues #0070B8 / #052D69
+    g.addColorStop(0, '#5fb3e6');
+    g.addColorStop(0.32, '#052d69');
+    g.addColorStop(0.58, '#bfe3f8');
+    g.addColorStop(0.82, '#19183a');
+    g.addColorStop(1, '#0070b8');
     mctx.fillStyle = g;
     mctx.fillRect(0, 0, w, h);
 
@@ -203,7 +215,7 @@ function createMaterialTextTexture(
       const y = h * 0.26 + rand() * h * 0.5;
       const len = (35 + rand() * 100) * scale;
       const ang = (rand() - 0.5) * 1.8;
-      mctx.strokeStyle = i % 2 === 0 ? 'rgba(255, 230, 255, 0.55)' : 'rgba(24, 6, 44, 0.6)';
+      mctx.strokeStyle = i % 2 === 0 ? 'rgba(231, 245, 253, 0.55)' : 'rgba(25, 24, 58, 0.6)';
       mctx.lineWidth = (2 + rand() * 5) * scale;
       mctx.beginPath();
       mctx.moveTo(x, y);
@@ -852,7 +864,7 @@ export default function NothinHero({
       <section
         ref={heroSectionRef}
         aria-label="ObsidianSix Graphic Design hero"
-        className="relative flex h-[100svh] w-full touch-pan-y flex-col justify-between overflow-hidden bg-transparent"
+        className="relative flex h-[100svh] w-full touch-pan-y flex-col justify-between overflow-hidden bg-brand-hero"
       >
         {/* Hero-contained WebGL Fluid Canvas (scrolls natively with heroSectionRef, never sticks) */}
         <div
@@ -890,7 +902,7 @@ export default function NothinHero({
                   stagger={0.075}
                   delay={i === 0 ? 0.12 : 0.34}
                   onComplete={i === 1 ? handleWordmarkComplete : undefined}
-                  className="flex font-display font-black tracking-normal text-[#0B0B0B]"
+                  className="flex font-display font-black tracking-normal text-[#052D69]"
                 >
                   {l.text}
                 </RevealText>
@@ -912,7 +924,7 @@ export default function NothinHero({
           <RevealText mode="block" scrollTrigger={false} duration={0.9} delay={0.45} className="relative z-20 mt-5 inline-block">
             <a
               href="mailto:info@obsidiansix.com"
-              className="inline-flex items-center gap-3 rounded-full bg-[#0B0B0B] px-6 py-3 font-mono text-[10px] font-semibold tracking-[0.08em] text-[#F6EFE2] transition-transform duration-200 hover:scale-[1.03]"
+              className="inline-flex items-center gap-3 rounded-full bg-gradient-to-r from-[#19183A] via-[#052D69] to-[#16222A] px-6 py-3 font-mono text-[10px] font-semibold tracking-[0.08em] text-white transition-transform duration-200 hover:scale-[1.03]"
             >
               <span>{copy.cta}</span>
               <span aria-hidden="true">→</span>
@@ -1003,7 +1015,7 @@ export default function NothinHero({
           role="dialog"
           aria-modal="true"
           onClick={() => setMenuOpen(false)}
-          className="fixed inset-0 z-30 flex items-center justify-center bg-[#0B0B0B]/90 p-6 text-[#F6EFE2] backdrop-blur-md"
+          className="fixed inset-0 z-30 flex items-center justify-center bg-black/90 p-6 text-white backdrop-blur-md"
         >
           <div
             onClick={(e) => e.stopPropagation()}
@@ -1012,7 +1024,7 @@ export default function NothinHero({
             <button
               type="button"
               onClick={() => setMenuOpen(false)}
-              className="font-mono text-xs tracking-[0.16em] text-[#F6EFE2]/60 hover:text-white"
+              className="font-mono text-xs tracking-[0.16em] text-white/60 hover:text-[#0070B8]"
             >
               CLOSE [ESC]
             </button>

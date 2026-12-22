@@ -17,8 +17,8 @@ import CaseStudies from '@/components/common/case-studies';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
-const ORANGE = '#FD7B28';
-const BLUE = '#2F6BFF';
+const ORANGE = '#0070B8';
+const BLUE = '#0070B8';
 const WINNERS = [2, 7, 9];
 const CTR = [0.42, 0.55, 0.92, 0.38, 0.6, 0.47, 0.33, 0.86, 0.51, 0.95, 0.44, 0.58];
 
@@ -91,7 +91,7 @@ function Cursor() {
         const size = next ? (next === '·' ? 46 : 88) : 18;
         gsap.to(el, {
           width: size, height: size,
-          backgroundColor: next && next !== '·' ? BLUE : 'rgba(47,107,255,0)',
+          backgroundColor: next && next !== '·' ? BLUE : 'rgba(0, 112, 184,0)',
           borderColor: next === '·' ? ORANGE : BLUE,
           duration: 0.45, ease: 'expo.out',
         });
@@ -108,7 +108,7 @@ function Cursor() {
     };
   }, []);
   return (
-    <div ref={ref} aria-hidden className="pointer-events-none fixed left-0 top-0 z-[200] hidden h-[18px] w-[18px] items-center justify-center rounded-full border-2 border-[#2F6BFF] text-[10px] font-semibold uppercase tracking-[0.14em] text-white mix-blend-normal [@media(pointer:fine)]:flex">
+    <div ref={ref} aria-hidden className="pointer-events-none fixed left-0 top-0 z-[200] hidden h-[18px] w-[18px] items-center justify-center rounded-full border-2 border-[#0070B8] text-[10px] font-semibold uppercase tracking-[0.14em] text-white mix-blend-normal [@media(pointer:fine)]:flex">
       <span ref={labelRef} />
     </div>
   );
@@ -120,7 +120,7 @@ function AdLayers({ card = false }: { card?: boolean }) {
     <>
       <div className={`ma-x-layer ma-xl overflow-hidden rounded-[14px] bg-gradient-to-b from-white to-[#FCEBE0] ${card ? 'shadow-[0_40px_80px_-30px_rgba(25,24,58,0.55)] ring-1 ring-[#19183A]/10' : ''}`}>
         <div className="flex items-center gap-2 px-3 pt-3">
-          <span className="h-6 w-6 rounded-full bg-[#FD7B28]" />
+          <span className="h-6 w-6 rounded-full bg-brand-grad" />
           <span className="leading-none">
             <span className="block text-[11px] font-bold">yourbrand</span>
             <span className="block text-[9px] text-[#19183A]/60">Sponsored</span>
@@ -130,7 +130,7 @@ function AdLayers({ card = false }: { card?: boolean }) {
       <div className="ma-x-layer ma-xl">
         <div className="absolute left-1/2 top-[52%] h-[38%] w-[48%] -translate-x-1/2 -translate-y-1/2">
           <div className="absolute inset-x-[10%] bottom-[-6%] h-[10%] rounded-[50%] bg-[#19183A]/15 blur-[2px]" />
-          <div className="absolute inset-0 rounded-[38%] bg-gradient-to-br from-[#FD7B28] to-[#B8470B] shadow-[inset_-10px_-14px_30px_rgba(0,0,0,0.2)]" />
+          <div className="absolute inset-0 rounded-[38%] bg-gradient-to-br from-[#0070B8] to-[#052D69] shadow-[inset_-10px_-14px_30px_rgba(0,0,0,0.2)]" />
           <div className="absolute left-[22%] top-[18%] h-[14%] w-[26%] -rotate-[30deg] rounded-full bg-white/50" />
         </div>
       </div>
@@ -138,12 +138,12 @@ function AdLayers({ card = false }: { card?: boolean }) {
         <p className="absolute left-3 right-3 top-[14%] font-display text-[clamp(16px,calc(var(--ph)*0.042),28px)] font-extrabold leading-[1.02] text-[#19183A]">Mornings,<br />sorted.</p>
       </div>
       <div className="ma-x-layer ma-xl">
-        <div className="absolute right-[9%] top-[30%] flex h-[19%] w-[24%] rotate-[-12deg] items-center justify-center rounded-full bg-[#2F6BFF] text-center text-[clamp(7px,calc(var(--ph)*0.016),11px)] font-bold uppercase leading-tight text-white">Free<br />delivery</div>
+        <div className="absolute right-[9%] top-[30%] flex h-[19%] w-[24%] rotate-[-12deg] items-center justify-center rounded-full bg-brand-grad text-center text-[clamp(7px,calc(var(--ph)*0.016),11px)] font-bold uppercase leading-tight text-white">Free<br />delivery</div>
       </div>
       <div className="ma-x-layer ma-xl">
         <div className="absolute inset-x-0 bottom-0 flex h-[14%] items-center justify-between bg-white px-3">
           <span className="text-[10px] font-semibold text-[#19183A]/70">yourbrand.com</span>
-          <span className="rounded-full bg-[#FD7B28] px-3 py-1.5 text-[10px] font-bold text-white">Shop now</span>
+          <span className="rounded-full bg-brand-grad px-3 py-1.5 text-[10px] font-bold text-white">Shop now</span>
         </div>
       </div>
     </>
@@ -151,7 +151,7 @@ function AdLayers({ card = false }: { card?: boolean }) {
 }
 
 function OrganicPost({ hue }: { hue: number }) {
-  const g = [['#E7F5FD', '#9CC3F5'], ['#FCEBE0', '#F7B58C'], ['#F6EFE2', '#D9CBB0']][hue % 3];
+  const g = [['#E7F5FD', '#9CC3F5'], ['#FCEBE0', '#F7B58C'], ['#FFFFFF', '#D9CBB0']][hue % 3];
   return (
     <div className="ma-post flex flex-col bg-white">
       <div className="flex items-center gap-2 px-2 py-2">
@@ -348,7 +348,7 @@ export default function MetaAdsPage() {
             .to(cards, { x: (i) => H[perm[i]].x - H[i].x, y: (i) => H[perm[i]].y - H[i].y, rotation: 0, duration: 1.4, stagger: 0.03 }, 1.9)
             .to(q('.ma-tbar'), { scaleX: (i) => CTR[i], duration: 1.4, stagger: 0.04, ease: 'power2.out' }, 3.4)
             .fromTo(cards.filter((_, i) => !WINNERS.includes(i)), { filter: 'grayscale(0)' }, { opacity: 0.28, filter: 'grayscale(1)', scale: 0.9, duration: 1, stagger: 0.03, immediateRender: false }, 5.2)
-            .to(cards.filter((_, i) => WINNERS.includes(i)), { boxShadow: `0 0 0 3px ${ORANGE}, 0 30px 60px -20px rgba(253,123,40,0.6)`, duration: 0.8 }, 5.4)
+            .to(cards.filter((_, i) => WINNERS.includes(i)), { boxShadow: `0 0 0 3px ${ORANGE}, 0 30px 60px -20px rgba(0, 112, 184,0.6)`, duration: 0.8 }, 5.4)
             .to(cards.filter((_, i) => !WINNERS.includes(i)), {
               y: (i) => `+=${innerHeight * (0.7 + (i % 3) * 0.15)}`, rotation: (i) => (i % 2 ? 24 : -24), opacity: 0, duration: 1.6, stagger: 0.04, ease: 'power3.in',
             }, 6.6)
@@ -566,13 +566,13 @@ export default function MetaAdsPage() {
       <Cursor />
 
       {/* Preloader */}
-      <div className="ma-pre fixed inset-0 z-[150] flex flex-col justify-between bg-[#19183A] p-6 text-[#F6EFE2] md:p-10">
+      <div className="ma-pre fixed inset-0 z-[150] flex flex-col justify-between bg-[#19183A] p-6 text-[#FFFFFF] md:p-10">
         <div className="flex items-center justify-between text-sm">
           <span className="text-lg font-semibold">Obsidian<span className="font-serif font-normal italic">Six</span></span>
           <span className="font-mono text-xs uppercase tracking-[0.2em] opacity-60">Meta Ads</span>
         </div>
         <div>
-          <div className="mb-6 h-px w-full bg-white/15"><div className="ma-pre-bar h-px origin-left scale-x-0 bg-[#2F6BFF]" /></div>
+          <div className="mb-6 h-px w-full bg-white/15"><div className="ma-pre-bar h-px origin-left scale-x-0 bg-brand-grad" /></div>
           <div className="flex items-end justify-between gap-6">
             <p className="max-w-xs text-sm opacity-60">Loading the feed…</p>
             <span className="ma-pre-count font-display text-[22vw] font-extrabold leading-[0.8] tracking-[-0.05em] md:text-[11vw]">000</span>
@@ -581,7 +581,7 @@ export default function MetaAdsPage() {
       </div>
 
       {/* Header */}
-      <div className="ma-progress fixed left-0 top-0 z-[120] h-[3px] w-full origin-left scale-x-0 bg-[#2F6BFF]" />
+      <div className="ma-progress fixed left-0 top-0 z-[120] h-[3px] w-full origin-left scale-x-0 bg-brand-grad" />
       <header className="ma-header fixed inset-x-0 top-0 z-[110] flex items-center justify-between px-6 py-5 text-white mix-blend-difference md:px-10">
         <Link href="/" className="text-lg font-semibold tracking-tight">Obsidian<span className="font-serif font-normal italic">Six</span></Link>
         <nav className="hidden items-center gap-6 text-sm lg:flex">
@@ -593,14 +593,14 @@ export default function MetaAdsPage() {
       </header>
 
       {/* Mobile menu */}
-      <div className={`fixed inset-0 z-[130] flex flex-col justify-between bg-[#19183A] p-6 text-[#F6EFE2] transition-[clip-path] duration-700 ease-[cubic-bezier(0.7,0,0.2,1)] lg:hidden ${menuOpen ? '[clip-path:inset(0_0_0_0)]' : 'pointer-events-none [clip-path:inset(0_0_100%_0)]'}`}>
+      <div className={`fixed inset-0 z-[130] flex flex-col justify-between bg-[#19183A] p-6 text-[#FFFFFF] transition-[clip-path] duration-700 ease-[cubic-bezier(0.7,0,0.2,1)] lg:hidden ${menuOpen ? '[clip-path:inset(0_0_0_0)]' : 'pointer-events-none [clip-path:inset(0_0_100%_0)]'}`}>
         <div className="flex items-center justify-between">
           <span className="text-lg font-semibold">Obsidian<span className="font-serif font-normal italic">Six</span></span>
           <button type="button" className="text-sm font-semibold" onClick={() => setMenuOpen(false)}>Close</button>
         </div>
         <nav className="flex flex-col gap-2 text-4xl font-semibold tracking-tight">
           {NAV.map((n) => <Link key={n.href} href={n.href} onClick={() => setMenuOpen(false)}>{n.label}</Link>)}
-          <span className="font-serif font-normal italic text-[#FD7B28]">Meta Ads</span>
+          <span className="font-serif font-normal italic text-[#0070B8]">Meta Ads</span>
         </nav>
         <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm opacity-70">
           {[['Funnel', '.ma-funnel'], ['Testing', '.ma-test'], ['Reporting', '.ma-report'], ['Contact', '.ma-cta']].map(([l, s]) => (
@@ -615,12 +615,12 @@ export default function MetaAdsPage() {
           <div ref={heroMount} className="absolute inset-0" aria-hidden />
           <div className="ma-vignette pointer-events-none absolute inset-0" />
           <div className="ma-hero-out pointer-events-none absolute inset-x-0 top-20 z-10 flex justify-between px-6 font-mono text-[11px] uppercase tracking-[0.22em] text-white/70 md:top-24 md:px-10 md:text-xs">
-            <span className="ma-hero-fade flex items-center gap-2"><span className="h-2 w-2 rounded-full bg-[#2F6BFF]" />Meta Ads · Facebook + Instagram</span>
+            <span className="ma-hero-fade flex items-center gap-2"><span className="h-2 w-2 rounded-full bg-brand-grad" />Meta Ads · Facebook + Instagram</span>
             <span className="ma-hero-fade hidden md:block">(Paid social)</span>
           </div>
           <h1 className="pointer-events-none absolute inset-x-0 top-1/2 z-10 -translate-y-1/2 text-center font-display text-[16vw] font-black uppercase leading-[0.86] tracking-[-0.05em] md:text-[10.5vw]">
             <span className="ma-hl block">Stop the</span>
-            <span className="ma-hl block text-[#FD7B28]">scroll.</span>
+            <span className="ma-hl block text-[#0070B8]">scroll.</span>
           </h1>
           <p className="ma-hero-speed pointer-events-none absolute inset-x-0 top-[22%] z-10 text-center font-mono text-xs uppercase tracking-[0.3em] text-[#E7F5FD]/80 opacity-0">Every feed is a blur of ads…</p>
           <div className="ma-lockframe pointer-events-none absolute left-1/2 top-1/2 z-10" aria-hidden />
@@ -630,7 +630,7 @@ export default function MetaAdsPage() {
             </p>
           </div>
           <div className="pointer-events-none absolute inset-x-0 top-[calc(50%+31svh+30px)] z-10 text-center md:inset-x-auto md:right-[11%] md:top-1/2 md:-translate-y-1/2 md:text-right">
-            <p className="ma-lockcap font-display text-[6.4vw] font-extrabold leading-[0.95] text-[#FD7B28] md:text-[3.4vw]">
+            <p className="ma-lockcap font-display text-[6.4vw] font-extrabold leading-[0.95] text-[#0070B8] md:text-[3.4vw]">
               Thumb<br className="hidden md:block" /> stopped.
             </p>
           </div>
@@ -640,7 +640,7 @@ export default function MetaAdsPage() {
             </p>
             <div className="ma-hero-fade hidden items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-white/70 md:flex">
               <span className="relative block h-10 w-6 rounded-full border border-white/40">
-                <span className="ma-scroll-dot absolute left-1/2 top-2 h-2 w-1 -translate-x-1/2 rounded-full bg-[#FD7B28]" />
+                <span className="ma-scroll-dot absolute left-1/2 top-2 h-2 w-1 -translate-x-1/2 rounded-full bg-brand-grad" />
               </span>
               Scroll to speed up
             </div>
@@ -648,10 +648,10 @@ export default function MetaAdsPage() {
         </section>
 
         {/* 2 — Thumb-stop */}
-        <section data-bg="#F6EFE2" className="ma-thumb relative h-[100svh] overflow-hidden [perspective:1400px]">
+        <section data-bg="#FCEBE0" className="ma-thumb relative h-[100svh] overflow-hidden [perspective:1400px]">
           <div className="relative z-10 px-6 pt-20 md:absolute md:left-10 md:top-1/2 md:w-[32%] md:-translate-y-1/2 md:px-0 md:pt-0">
-            <p className={`${label} text-[#2F6BFF]`}>(01) The thumb-stop</p>
-            <h2 className={`ma-split ${h2} text-[9vw] md:text-[3.6vw]`}>Win the first <span className="text-[#FD7B28]">second.</span></h2>
+            <p className={`${label} text-[#0070B8]`}>(01) The thumb-stop</p>
+            <h2 className={`ma-split ${h2} text-[9vw] md:text-[3.6vw]`}>Win the first <span className="text-[#0070B8]">second.</span></h2>
             <p className="ma-rise mt-5 hidden max-w-sm text-base leading-relaxed text-[#19183A]/70 md:block">
               People scroll past most ads in under a second. We design every creative around four parts that make a thumb stop, then read the numbers to see which part is doing the work.
             </p>
@@ -668,9 +668,9 @@ export default function MetaAdsPage() {
                 <OrganicPost hue={0} />
                 <OrganicPost hue={1} />
               </div>
-              <div className="absolute inset-x-0 top-0 flex h-7 items-center justify-between bg-white/85 px-4 text-[10px] font-semibold backdrop-blur"><span>9:41</span><span className="h-1.5 w-10 rounded-full bg-[#19183A]" /><span>●●●</span></div>
-              <div className="ma-freeze pointer-events-none absolute inset-x-1 top-1/2 aspect-[4/5] -translate-y-1/2 rounded-[16px] border-[3px] border-[#2F6BFF] opacity-0" />
-              <div className="ma-tap pointer-events-none absolute left-1/2 top-[70%] h-14 w-14 -translate-x-1/2 rounded-full border-2 border-[#2F6BFF] bg-[#2F6BFF]/20 opacity-0" />
+              <div className="absolute inset-x-0 top-0 flex h-7 items-center justify-between bg-white/85 px-4 text-[10px] font-semibold backdrop-blur"><span>9:41</span><span className="h-1.5 w-10 rounded-full bg-brand-dark" /><span>●●●</span></div>
+              <div className="ma-freeze pointer-events-none absolute inset-x-1 top-1/2 aspect-[4/5] -translate-y-1/2 rounded-[16px] border-[3px] border-[#0070B8] opacity-0" />
+              <div className="ma-tap pointer-events-none absolute left-1/2 top-[70%] h-14 w-14 -translate-x-1/2 rounded-full border-2 border-[#0070B8] bg-[#0070B8]/20 opacity-0" />
             </div>
           </div>
           <div className="ma-x pointer-events-none absolute left-1/2 top-[56%] md:left-[58%] md:top-1/2" aria-hidden>
@@ -679,8 +679,8 @@ export default function MetaAdsPage() {
           <ol className="absolute inset-x-6 bottom-6 z-10 grid grid-cols-2 gap-x-4 gap-y-3 md:inset-x-auto md:bottom-auto md:left-[calc(58%+var(--ph)*0.245+5rem)] md:right-8 md:top-1/2 md:max-w-[19rem] md:-translate-y-1/2 md:grid-cols-1 md:gap-7">
             {ANATOMY.map((a, i) => (
               <li key={a.k} className="ma-note relative opacity-0 md:pl-14">
-                <span className="absolute left-0 top-[0.55em] hidden h-px w-10 bg-[#FD7B28] md:block" />
-                <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#FD7B28] md:text-[11px]">0{i + 1} · {a.k}</span>
+                <span className="absolute left-0 top-[0.55em] hidden h-px w-10 bg-brand-grad md:block" />
+                <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#0070B8] md:text-[11px]">0{i + 1} · {a.k}</span>
                 <p className="mt-0.5 text-xs leading-snug text-[#19183A]/70 md:mt-1 md:text-sm">{a.body}</p>
               </li>
             ))}
@@ -691,10 +691,10 @@ export default function MetaAdsPage() {
         {/* 3 — Funnel */}
         <section data-bg="#052D69" className="ma-funnel relative h-[100svh] overflow-hidden text-white">
           <div ref={funnelMount} className="absolute inset-x-0 top-0 bottom-[34%] md:inset-y-0 md:left-[34%] md:right-0" aria-hidden data-cursor="Flow" />
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(50%_50%_at_65%_50%,rgba(47,107,255,0.25),transparent_70%)]" />
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(50%_50%_at_65%_50%,rgba(0, 112, 184,0.25),transparent_70%)]" />
           <div className="pointer-events-none relative z-10 flex h-full flex-col justify-between px-6 pb-8 pt-20 md:w-[40%] md:justify-center md:px-10 md:pb-0 md:pt-0">
             <div>
-              <p className={`${label} text-[#FD7B28]`}>(02) The funnel</p>
+              <p className={`${label} text-[#0070B8]`}>(02) The funnel</p>
               <h2 className={`ma-split ${h2} mb-6 text-[9vw] md:mb-10 md:text-[3.4vw]`}>Four stages. <span className="text-[#7FA4FF]">One system.</span></h2>
             </div>
             <div>
@@ -705,33 +705,33 @@ export default function MetaAdsPage() {
                   </div>
                 </div>
                 <div className="pb-1">
-                  <Swap text={FUNNEL[stage].tag} className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#FD7B28]" />
+                  <Swap text={FUNNEL[stage].tag} className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#0070B8]" />
                   <Swap text={FUNNEL[stage].k} className="text-2xl font-semibold md:text-3xl" />
                 </div>
               </div>
               <p key={stage} className="ma-fade mt-4 min-h-[4.5em] max-w-sm text-sm leading-relaxed text-white/70 md:text-base">{FUNNEL[stage].body}</p>
               <div className="mt-6 hidden items-center gap-3 md:flex">
                 {FUNNEL.map((f, i) => (
-                  <span key={f.k} className={`rounded-full border px-3 py-1 text-xs transition-all duration-500 ${i === stage ? 'border-[#FD7B28] bg-[#FD7B28] text-[#19183A]' : 'border-white/25 text-white/60'}`}>{f.k}</span>
+                  <span key={f.k} className={`rounded-full border px-3 py-1 text-xs transition-all duration-500 ${i === stage ? 'border-[#0070B8] bg-brand-grad text-white' : 'border-white/25 text-white/60'}`}>{f.k}</span>
                 ))}
               </div>
             </div>
           </div>
-          <div className="absolute bottom-10 right-6 top-24 hidden w-[2px] bg-white/10 md:right-10 md:block"><div className="ma-funnel-bar h-full origin-top scale-y-0 bg-[#FD7B28]" /></div>
+          <div className="absolute bottom-10 right-6 top-24 hidden w-[2px] bg-white/10 md:right-10 md:block"><div className="ma-funnel-bar h-full origin-top scale-y-0 bg-brand-grad" /></div>
           <ol className="sr-only">{FUNNEL.map((f) => <li key={f.k}>{f.k}: {f.body}</li>)}</ol>
         </section>
 
         {/* 4 — Creative testing */}
-        <section data-bg="#FFFFFF" className="ma-test relative flex h-[100svh] flex-col overflow-hidden px-6 pt-20 md:px-10 md:pt-24">
+        <section data-bg="#FCEBE0" className="ma-test relative flex h-[100svh] flex-col overflow-hidden px-6 pt-20 md:px-10 md:pt-24">
           <div className="relative z-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div>
-              <p className={`${label} text-[#2F6BFF]`}>(03) Creative testing</p>
-              <h2 className={`ma-split ${h2} text-[9vw] md:text-[3.4vw]`}>Test. Learn. <span className="text-[#FD7B28]">Scale.</span></h2>
+              <p className={`${label} text-[#0070B8]`}>(03) Creative testing</p>
+              <h2 className={`ma-split ${h2} text-[9vw] md:text-[3.4vw]`}>Test. Learn. <span className="text-[#0070B8]">Scale.</span></h2>
             </div>
             <div className="md:w-[24rem]">
               <div className="mb-2 flex gap-1.5">
                 {TEST_PHASES.map((t, i) => (
-                  <span key={t.k} className={`rounded-full px-3 py-1 text-[11px] font-semibold transition-all duration-500 md:text-xs ${i === phase ? 'bg-[#19183A] text-white' : i < phase ? 'bg-[#19183A]/10 text-[#19183A]/70' : 'bg-transparent text-[#19183A]/40 ring-1 ring-[#19183A]/15'}`}>{t.k}</span>
+                  <span key={t.k} className={`rounded-full px-3 py-1 text-[11px] font-semibold transition-all duration-500 md:text-xs ${i === phase ? 'bg-brand-dark text-white' : i < phase ? 'bg-[#19183A]/10 text-[#19183A]/70' : 'bg-transparent text-[#19183A]/40 ring-1 ring-[#19183A]/15'}`}>{t.k}</span>
                 ))}
               </div>
               <p key={phase} className="ma-fade min-h-[3em] text-sm leading-relaxed text-[#19183A]/70">{TEST_PHASES[phase].body}</p>
@@ -747,7 +747,7 @@ export default function MetaAdsPage() {
                     <span className="h-1 flex-1 overflow-hidden rounded-full bg-[#19183A]/10 md:h-1.5"><span className="ma-tbar block h-full origin-left scale-x-0 rounded-full" style={{ background: WINNERS.includes(i) ? ORANGE : BLUE }} /></span>
                   </div>
                   {WINNERS.includes(i) && (
-                    <span className="ma-win absolute left-1.5 top-1.5 rounded-full bg-[#FD7B28] px-2 py-0.5 font-mono text-[8px] font-semibold uppercase tracking-[0.1em] text-white opacity-0 md:text-[10px]">Winner</span>
+                    <span className="ma-win absolute left-1.5 top-1.5 rounded-full bg-brand-grad px-2 py-0.5 font-mono text-[8px] font-semibold uppercase tracking-[0.1em] text-white opacity-0 md:text-[10px]">Winner</span>
                   )}
                 </div>
               ))}
@@ -763,7 +763,7 @@ export default function MetaAdsPage() {
             {AUDIENCES.map((a, i) => (
               <div key={a.k} ref={(el) => { labelRefs.current[i] = el; }} className="ma-alabel opacity-0">
                 <div className="flex -translate-y-1/2 items-center gap-2">
-                  <span className={`h-2 w-2 rounded-full ${i === 0 ? 'bg-[#FD7B28]' : i === 2 ? 'bg-[#2F6BFF]' : i === 3 ? 'bg-[#FFB27F]' : 'bg-white'}`} />
+                  <span className={`h-2 w-2 rounded-full ${i === 0 ? 'bg-brand-grad' : i === 2 ? 'bg-brand-grad' : i === 3 ? 'bg-[#A39CB8]' : 'bg-white'}`} />
                   <span className="h-px w-6 bg-white/50 md:w-10" />
                   <span className="whitespace-nowrap rounded-full bg-white/10 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.16em] backdrop-blur md:text-[11px]">{a.k}</span>
                 </div>
@@ -771,14 +771,14 @@ export default function MetaAdsPage() {
             ))}
           </div>
           <div className="pointer-events-none relative z-20 px-6 pt-20 md:absolute md:left-10 md:top-24 md:w-[34%] md:px-0 md:pt-0">
-            <p className={`${label} text-[#FD7B28]`}>(04) Audiences</p>
+            <p className={`${label} text-[#0070B8]`}>(04) Audiences</p>
             <h2 className={`ma-split ${h2} text-[8.4vw] md:text-[3vw]`}>Start with who you know. <span className="text-[#7FA4FF]">Grow from there.</span></h2>
           </div>
           <div className="pointer-events-none absolute bottom-6 left-6 right-6 z-20 md:bottom-10 md:left-auto md:right-10 md:w-[22rem]">
             <Swap text={AUDIENCES[aud].k} className="font-display text-2xl font-extrabold md:text-3xl" />
             <p key={aud} className="ma-fade mt-2 text-sm leading-relaxed text-white/70 md:text-base">{AUDIENCES[aud].body}</p>
             <div className="mt-4 flex gap-1.5">
-              {AUDIENCES.map((a, i) => <span key={a.k} className={`h-[3px] flex-1 rounded-full transition-colors duration-500 ${i <= aud ? 'bg-[#FD7B28]' : 'bg-white/15'}`} />)}
+              {AUDIENCES.map((a, i) => <span key={a.k} className={`h-[3px] flex-1 rounded-full transition-colors duration-500 ${i <= aud ? 'bg-brand-grad' : 'bg-white/15'}`} />)}
             </div>
           </div>
           <ul className="sr-only">{AUDIENCES.map((a) => <li key={a.k}>{a.k}: {a.body}</li>)}</ul>
@@ -790,12 +790,12 @@ export default function MetaAdsPage() {
             <Swap text={PLACEMENTS[place].ratio} className="ma-outline" />
           </div>
           <div className="relative z-10 px-6 pt-20 md:absolute md:left-10 md:top-1/2 md:w-[30%] md:-translate-y-1/2 md:px-0 md:pt-0">
-            <p className={`${label} text-[#2F6BFF]`}>(05) Placements</p>
-            <h2 className={`ma-split ${h2} text-[8.4vw] md:text-[3.2vw]`}>One idea, cut for <span className="text-[#FD7B28]">every screen.</span></h2>
+            <p className={`${label} text-[#0070B8]`}>(05) Placements</p>
+            <h2 className={`ma-split ${h2} text-[8.4vw] md:text-[3.2vw]`}>One idea, cut for <span className="text-[#0070B8]">every screen.</span></h2>
             <ul className="mt-8 hidden space-y-2 md:block">
               {PLACEMENTS.map((pl, i) => (
                 <li key={pl.k} className={`flex items-center gap-3 text-lg font-semibold transition-all duration-500 ${i === place ? 'translate-x-2 text-[#19183A]' : 'text-[#19183A]/35'}`}>
-                  <span className={`h-2 w-2 rounded-full transition-colors ${i === place ? 'bg-[#FD7B28]' : 'bg-[#19183A]/20'}`} />{pl.k}
+                  <span className={`h-2 w-2 rounded-full transition-colors ${i === place ? 'bg-brand-grad' : 'bg-[#19183A]/20'}`} />{pl.k}
                   <span className="font-mono text-xs font-normal opacity-60">{pl.ratio}</span>
                 </li>
               ))}
@@ -806,7 +806,7 @@ export default function MetaAdsPage() {
             </div>
           </div>
           {[0, 1, 2, 3].map((i) => (
-            <div key={i} className={`ma-ghost-${i} pointer-events-none absolute left-1/2 top-[58%] border-2 border-[#2F6BFF]/60 opacity-0 md:left-[62%] md:top-1/2`} aria-hidden />
+            <div key={i} className={`ma-ghost-${i} pointer-events-none absolute left-1/2 top-[58%] border-2 border-[#0070B8]/60 opacity-0 md:left-[62%] md:top-1/2`} aria-hidden />
           ))}
           <div className="ma-screen absolute left-1/2 top-[58%] overflow-hidden bg-white md:left-[62%] md:top-1/2" aria-hidden>
             {/* Feed */}
@@ -823,25 +823,25 @@ export default function MetaAdsPage() {
             {/* Messenger */}
             <div className="ma-pl absolute inset-0 flex flex-col bg-[#F7F8FC] p-3 text-[11px]">
               <div className="mb-3 flex items-center gap-2 border-b border-[#19183A]/10 pb-2">
-                <span className="h-6 w-6 rounded-full bg-[#FD7B28]" /><span className="font-semibold">yourbrand</span><span className="ml-auto h-2 w-2 rounded-full bg-[#0cce6b]" />
+                <span className="h-6 w-6 rounded-full bg-brand-grad" /><span className="font-semibold">yourbrand</span><span className="ml-auto h-2 w-2 rounded-full bg-[#0cce6b]" />
               </div>
               <div className="w-[70%] overflow-hidden rounded-2xl rounded-bl-md bg-white shadow-sm">
                 {cr && <img src={cr.square} alt="" className="aspect-[16/10] w-full object-cover" />}
                 <p className="px-2.5 py-2">Hi! Want to see the new range? Tap below and we will send it over.</p>
               </div>
-              <div className="mt-2 self-end rounded-2xl rounded-br-md bg-[#2F6BFF] px-3 py-2 text-white">Yes please, in blue?</div>
+              <div className="mt-2 self-end rounded-2xl rounded-br-md bg-brand-grad px-3 py-2 text-white">Yes please, in blue?</div>
               <div className="mt-2 w-[60%] rounded-2xl rounded-bl-md bg-white px-3 py-2 shadow-sm">Sending the blue one now.</div>
-              <div className="mt-auto flex items-center gap-2 rounded-full bg-white px-3 py-2 text-[#19183A]/40 shadow-sm">Aa<span className="ml-auto text-[#2F6BFF]">➤</span></div>
+              <div className="mt-auto flex items-center gap-2 rounded-full bg-white px-3 py-2 text-[#19183A]/40 shadow-sm">Aa<span className="ml-auto text-[#0070B8]">➤</span></div>
             </div>
             {/* Audience Network */}
-            <div className="ma-pl absolute inset-0 flex flex-col gap-2 bg-[#F6EFE2] p-3">
+            <div className="ma-pl absolute inset-0 flex flex-col gap-2 bg-[#FFFFFF] p-3">
               <div className="flex items-center gap-2"><span className="h-4 w-4 rounded bg-[#19183A]/20" /><span className="h-2 w-20 rounded-full bg-[#19183A]/15" /><span className="ml-auto font-mono text-[9px] uppercase text-[#19183A]/40">Partner app</span></div>
               <div className="flex flex-1 items-center gap-3 overflow-hidden rounded-xl bg-white p-2 shadow-sm">
                 {cr && <img src={cr.square} alt="" className="h-full max-h-full rounded-lg object-cover" style={{ aspectRatio: '1' }} />}
                 <div className="min-w-0 flex-1">
                   <p className="font-mono text-[9px] uppercase text-[#19183A]/40">Sponsored</p>
                   <p className="truncate font-display text-sm font-extrabold md:text-base">Built to last</p>
-                  <span className="mt-2 inline-block rounded-full bg-[#FD7B28] px-3 py-1 text-[10px] font-bold text-white">Install</span>
+                  <span className="mt-2 inline-block rounded-full bg-brand-grad px-3 py-1 text-[10px] font-bold text-white">Install</span>
                 </div>
               </div>
               <div className="h-2 w-3/4 rounded-full bg-[#19183A]/10" />
@@ -854,8 +854,8 @@ export default function MetaAdsPage() {
         <section data-bg="#FCEBE0" className="ma-report relative px-5 py-[16vh] md:px-10">
           <div className="mx-auto mb-12 flex max-w-6xl flex-col gap-6 md:mb-16 md:flex-row md:items-end md:justify-between">
             <div>
-              <p className={`${label} text-[#2F6BFF]`}>(06) Reporting</p>
-              <h2 className={`ma-split ${h2} max-w-[16ch] text-[9vw] md:text-[3.6vw]`}>A weekly report you can read in <span className="text-[#FD7B28]">two minutes.</span></h2>
+              <p className={`${label} text-[#0070B8]`}>(06) Reporting</p>
+              <h2 className={`ma-split ${h2} max-w-[16ch] text-[9vw] md:text-[3.6vw]`}>A weekly report you can read in <span className="text-[#0070B8]">two minutes.</span></h2>
             </div>
             <p className="ma-rise max-w-sm text-base leading-relaxed text-[#19183A]/70">Spend, results and cost per result, what we tested, what we learned and what we will change next week. Plain words, no vanity metrics.</p>
           </div>
@@ -863,15 +863,15 @@ export default function MetaAdsPage() {
             <div className="ma-dash rounded-[1.75rem] bg-white p-4 shadow-[0_60px_120px_-60px_rgba(25,24,58,0.55)] md:p-8">
               <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
-                  <span className="h-3 w-3 rounded-full bg-[#2F6BFF]" />
+                  <span className="h-3 w-3 rounded-full bg-brand-grad" />
                   <span className="font-semibold">Weekly report</span>
                   <span className="font-mono text-xs text-[#19183A]/50">Week 12</span>
                 </div>
-                <span className="rounded-full bg-[#FD7B28]/12 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#B8470B] md:text-[11px]">Example layout · illustrative numbers</span>
+                <span className="rounded-full bg-[#0070B8]/12 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#052D69] md:text-[11px]">Example layout · illustrative numbers</span>
               </div>
               <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
                 {REPORT_KPIS.map((k) => (
-                  <div key={k.k} className="rounded-2xl bg-[#F6EFE2] p-4 md:p-5">
+                  <div key={k.k} className="rounded-2xl bg-[#FFFFFF] p-4 md:p-5">
                     <p className="text-xs font-semibold text-[#052D69] md:text-sm">{k.k}</p>
                     <p className="ma-count mt-2 font-display text-2xl font-extrabold tabular-nums md:text-4xl">{k.pre}0{k.suf}</p>
                   </div>
@@ -906,7 +906,7 @@ export default function MetaAdsPage() {
                     {[['Reels', 0.42], ['Feed', 0.31], ['Stories', 0.19], ['Other', 0.08]].map(([n, v]) => (
                       <div key={n as string} className="mb-2 flex items-center gap-2 text-[11px] md:text-xs">
                         <span className="w-12 text-[#19183A]/60">{n}</span>
-                        <span className="h-2 flex-1 overflow-hidden rounded-full bg-[#19183A]/8"><span className="ma-rbar block h-full origin-left rounded-full bg-[#2F6BFF]" style={{ width: `${(v as number) * 100 * 2}%` }} /></span>
+                        <span className="h-2 flex-1 overflow-hidden rounded-full bg-[#19183A]/8"><span className="ma-rbar block h-full origin-left rounded-full bg-brand-grad" style={{ width: `${(v as number) * 100 * 2}%` }} /></span>
                       </div>
                     ))}
                   </div>
@@ -917,7 +917,7 @@ export default function MetaAdsPage() {
         </section>
 
         {/* 8 — Deliverables */}
-        <section data-bg="#2F6BFF" className="ma-deliv relative overflow-hidden px-6 py-[16vh] text-white md:px-10">
+        <section data-bg="#0070B8" className="ma-deliv relative overflow-hidden px-6 py-[16vh] text-white md:px-10">
           <p className={`${label} text-[#19183A]`}>(07) What you get</p>
           <h2 className={`ma-split ${h2} mb-12 text-[9vw] md:mb-16 md:text-[3.6vw]`}>Everything, <span className="text-[#19183A]">under one roof.</span></h2>
           <ul className="ma-dlist border-b border-white/25">
@@ -936,15 +936,15 @@ export default function MetaAdsPage() {
         <CaseStudies current="/meta-ads" />
 
         {/* 9 — CTA + footer */}
-        <section data-bg="#2F6BFF" className="ma-cta relative min-h-[100svh] overflow-hidden text-[#19183A]">
-          <div className="ma-cta-fill absolute inset-0 bg-[#FD7B28]" style={{ clipPath: 'circle(0% at 50% 85%)' }} />
+        <section data-bg="#0070B8" className="ma-cta relative min-h-[100svh] overflow-hidden text-[#19183A]">
+          <div className="ma-cta-fill absolute inset-0 bg-brand-grad" style={{ clipPath: 'circle(0% at 50% 85%)' }} />
           <div className="relative flex min-h-[100svh] flex-col justify-between px-6 pb-8 pt-[18vh] md:px-10">
             <div>
               <p className={`${label} text-[#19183A]/70`}>(08) Ready when you are</p>
               <h2 className="ma-cta-title font-display text-[15vw] font-black uppercase leading-[0.86] tracking-[-0.05em] md:text-[10vw]">Let&apos;s run<br />your ads.</h2>
               <div className="mt-12 flex flex-col items-start gap-8 md:flex-row md:items-center md:justify-between">
                 <p className="max-w-md text-lg text-[#19183A]/80">Tell us what you sell and who buys it. We will reply within one working day with a first plan for your account.</p>
-                <a href={MAIL} data-magnetic data-cursor="Hello" className="flex h-40 w-40 items-center justify-center rounded-full bg-[#19183A] text-center text-base font-semibold text-white transition-colors hover:bg-[#2F6BFF] md:h-48 md:w-48 md:text-lg">
+                <a href={MAIL} data-magnetic data-cursor="Hello" className="flex h-40 w-40 items-center justify-center rounded-full bg-[#19183A] text-center text-base font-semibold text-white transition-colors hover:bg-brand-grad md:h-48 md:w-48 md:text-lg">
                   Plan my<br />campaign →
                 </a>
               </div>

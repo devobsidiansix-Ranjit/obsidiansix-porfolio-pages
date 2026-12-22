@@ -3,8 +3,8 @@ import './globals.css';
 import LenisProvider from '@/components/common/lenis-provider';
 
 export const metadata: Metadata = {
-  title: 'Active Theory Work Page Recreation',
-  description: 'An immersive collection of digital experiences, installations, and interactive work.',
+  title: 'Obsidian Six',
+  description: 'Obsidian Six — graphic design, branding, social media, ads and web work.',
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

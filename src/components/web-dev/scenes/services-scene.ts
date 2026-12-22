@@ -62,7 +62,7 @@ void main() {
   col += smoothstep(0.18, 0.0, abs(band)) * 0.13 + smoothstep(0.025, 0.0, abs(band - 0.07)) * 0.08;
   // Orange rim when in focus or hovered
   float rim = smoothstep(-0.03, -0.012, d) * max(smoothstep(0.7, 1.0, uFocus), uHover);
-  col = mix(col, vec3(0.992, 0.482, 0.157), rim);
+  col = mix(col, vec3(0.0, 0.439, 0.722), rim);
   // Out of focus: desaturate and sink into the navy
   float g = dot(col, vec3(0.299, 0.587, 0.114));
   col = mix(vec3(g), col, 0.35 + uFocus * 0.65);
@@ -97,7 +97,7 @@ const chipTex = (text: string, orange: boolean) =>
     const w = Math.min(500, ctx.measureText(text).width + 80);
     ctx.beginPath();
     ctx.roundRect((512 - w) / 2, 14, w, 100, 50);
-    ctx.fillStyle = orange ? '#FD7B28' : '#FFFFFF';
+    ctx.fillStyle = orange ? '#0070B8' : '#FFFFFF';
     ctx.fill();
     ctx.fillStyle = '#19183A';
     ctx.textAlign = 'center';
@@ -299,7 +299,7 @@ export function createServicesScene(
   const curve = new THREE.CatmullRomCurve3(pts);
   const trail = new THREE.Mesh(
     new THREE.TubeGeometry(curve, 400, 0.014, 6, false),
-    new THREE.MeshBasicMaterial({ color: 0xfd7b28, transparent: true, opacity: 0, toneMapped: false }),
+    new THREE.MeshBasicMaterial({ color: 0x0070b8, transparent: true, opacity: 0, toneMapped: false }),
   );
   scene.add(trail);
   // A small marker on the trail under each station

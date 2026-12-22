@@ -26,19 +26,19 @@ export const PILLARS = [
     title: 'Expertise',
     body: 'Teach what you know. Frameworks, breakdowns and lessons only you can give.',
     formats: 'Carousels · Explainers · Threads',
-    bg: '#F6EFE2', ink: '#19183A', accent: '#FD7B28', motif: 'rings',
+    bg: '#FFFFFF', ink: '#19183A', accent: '#0070B8', motif: 'rings',
   },
   {
     title: 'Story',
     body: 'Where you started, what went wrong, what you learned. People remember stories, not résumés.',
     formats: 'Long posts · Reels · Talks',
-    bg: '#FD7B28', ink: '#19183A', accent: '#FFFFFF', motif: 'wave',
+    bg: '#0070B8', ink: '#FFFFFF', accent: '#19183A', motif: 'wave',
   },
   {
     title: 'Opinions',
     body: 'Take a side on your industry. A clear point of view is what makes people follow, not just nod.',
     formats: 'Hot takes · Essays · Podcasts',
-    bg: '#E7F5FD', ink: '#052D69', accent: '#FD7B28', motif: 'quote',
+    bg: '#E7F5FD', ink: '#052D69', accent: '#0070B8', motif: 'quote',
   },
   {
     title: 'Behind the scenes',
@@ -50,7 +50,7 @@ export const PILLARS = [
     title: 'Proof',
     body: 'Show the work, the process and what changed. Proof turns attention into trust.',
     formats: 'Case notes · Demos · Wins',
-    bg: '#FFFFFF', ink: '#19183A', accent: '#FD7B28', motif: 'ticks',
+    bg: '#FFFFFF', ink: '#19183A', accent: '#0070B8', motif: 'ticks',
   },
 ];
 
@@ -59,31 +59,31 @@ export const PLATFORMS = [
     name: 'LinkedIn', icon: 'briefcase', role: 'Your boardroom',
     body: 'Thought leadership, founder stories and document posts that reach buyers, investors and future hires.',
     formats: ['Text posts', 'Documents', 'Newsletters'],
-    bg: '#052D69', ink: '#FFFFFF', accent: '#FD7B28',
+    bg: '#052D69', ink: '#FFFFFF', accent: '#0070B8',
   },
   {
     name: 'Instagram', icon: 'camera', role: 'Your living room',
     body: 'The human side: reels, carousels and stories that make people feel they know you.',
     formats: ['Reels', 'Carousels', 'Stories'],
-    bg: '#FD7B28', ink: '#19183A', accent: '#FFFFFF',
+    bg: '#0070B8', ink: '#FFFFFF', accent: '#19183A',
   },
   {
     name: 'YouTube', icon: 'play', role: 'Your stage',
     body: 'Long-form talks, explainers and shorts that keep working for years after you publish them.',
     formats: ['Long-form', 'Shorts', 'Series'],
-    bg: '#FFFFFF', ink: '#19183A', accent: '#FD7B28',
+    bg: '#FFFFFF', ink: '#19183A', accent: '#0070B8',
   },
   {
     name: 'X', icon: 'at', role: 'Your town square',
     body: 'Fast opinions and threads that put you in the middle of your industry’s conversation.',
     formats: ['Threads', 'Replies', 'Spaces'],
-    bg: '#19183A', ink: '#F6EFE2', accent: '#FD7B28',
+    bg: '#19183A', ink: '#FFFFFF', accent: '#0070B8',
   },
   {
     name: 'Podcast', icon: 'mic', role: 'Your fireside',
     body: 'Hosting or guesting. An hour of your thinking, then clipped into a month of content.',
     formats: ['Guest spots', 'Own show', 'Clips'],
-    bg: '#F6EFE2', ink: '#19183A', accent: '#052D69',
+    bg: '#FFFFFF', ink: '#19183A', accent: '#052D69',
   },
 ];
 
