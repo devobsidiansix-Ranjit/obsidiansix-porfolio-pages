@@ -94,12 +94,14 @@ export type PrintPiece = {
   artwork: ArtworkItem;
   client: string;
   format: string;
-  /** web: shown in a browser / platform frame; print: shown as a pinned paper proof */
-  medium: 'web' | 'print';
+  /** web: browser frame; print: pinned paper proof; billboard: an outdoor hoarding in a city scene */
+  medium: 'web' | 'print' | 'billboard';
   w: number;
   h: number;
   /** desktop columns on the 12-column board */
   span: 2 | 3 | 4 | 6 | 8 | 9;
+  /** billboard only: which billboard photo the design is installed on */
+  scene?: 'overpass' | 'frame-angled' | 'frame-front' | 'street';
 };
 
 const webPrint = cluster('web-print');
@@ -110,12 +112,13 @@ const piece = (
   medium: PrintPiece['medium'],
   w: number,
   h: number,
-  span: PrintPiece['span']
+  span: PrintPiece['span'],
+  scene?: PrintPiece['scene']
 ): PrintPiece => {
   const id = `web-print-${String(n).padStart(3, '0')}`;
   const artwork = webPrint.artworks.find((a) => a.id === id);
   if (!artwork) throw new Error(`Missing web & print piece: ${id}`);
-  return { artwork, client, format, medium, w, h, span };
+  return { artwork, client, format, medium, w, h, span, scene };
 };
 
 export const PRINT_CLUSTER = webPrint;
@@ -125,12 +128,12 @@ export const PRINT_PIECES: PrintPiece[] = [
   piece(1, 'AB Capital', 'Web banner', 'web', 1343, 703, 6),
   piece(3, 'Bhopal Inn', 'Poster', 'print', 1128, 1600, 3),
   piece(2, 'Bhopal Inn', 'Poster', 'print', 1280, 1600, 3),
-  piece(4, 'Business Expo, Khopoli', 'Facebook cover', 'web', 851, 315, 8),
+  piece(4, 'Business Expo, Khopoli', 'Facebook cover', 'billboard', 851, 315, 8, 'overpass'),
   piece(12, 'Euro Future Consulting', 'Web banner', 'web', 640, 360, 4),
-  piece(6, 'SHIM', 'Sponsor board', 'print', 1600, 960, 6),
-  piece(11, 'Tathyabaan', 'Standee', 'print', 667, 1600, 2),
-  piece(8, 'Pachmarhi Ayurveda', 'Product sticker', 'print', 709, 709, 4),
-  piece(7, 'Pachmarhi Ayurveda', 'Festival banner', 'print', 1600, 528, 9),
+  piece(6, 'SHIM', 'Sponsor board', 'billboard', 1600, 960, 6, 'frame-angled'),
+  piece(11, 'Tathyabaan', 'Standee', 'billboard', 667, 1600, 3, 'street'),
+  piece(8, 'Pachmarhi Ayurveda', 'Product sticker', 'print', 709, 709, 3),
+  piece(7, 'Pachmarhi Ayurveda', 'Festival banner', 'billboard', 1600, 528, 9, 'frame-front'),
   piece(9, 'SHIM', 'Event poster', 'print', 667, 823, 3),
   piece(5, 'Law college', 'Web banner', 'web', 1343, 703, 6),
   piece(10, 'SHIM', 'Admission banner', 'print', 1331, 796, 6),

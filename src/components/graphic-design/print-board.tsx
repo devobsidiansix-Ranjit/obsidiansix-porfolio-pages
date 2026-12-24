@@ -5,6 +5,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { PRINT_CLUSTER, PRINT_PIECES, type PrintPiece } from '@/lib/graphic-design-showcase';
 import type { WorkGalleryItem } from '@/components/graphic-design/works-gallery-3d';
+import BillboardScene from '@/components/graphic-design/billboard-scene';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -61,6 +62,8 @@ export default function PrintBoard({ onSelect }: Props) {
           <figure key={p.artwork.id} data-piece className={`col-span-1 ${span(p)}`}>
             {p.medium === 'web' ? (
               <BrowserFrame piece={p} onOpen={() => onSelect({ cluster: PRINT_CLUSTER, artwork: p.artwork })} />
+            ) : p.medium === 'billboard' ? (
+              <BillboardScene piece={p} onOpen={() => onSelect({ cluster: PRINT_CLUSTER, artwork: p.artwork })} />
             ) : (
               <PaperProof piece={p} onOpen={() => onSelect({ cluster: PRINT_CLUSTER, artwork: p.artwork })} />
             )}
