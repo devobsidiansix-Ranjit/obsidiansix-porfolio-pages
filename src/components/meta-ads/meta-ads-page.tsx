@@ -220,7 +220,7 @@ export default function MetaAdsPage() {
         // ---------- Preloader → hero intro ----------
         const hl = new SplitText(q('.ma-hl'), { type: 'chars', charsClass: 'ma-char' });
         splits.push(hl);
-        gsap.set(hl.chars, { yPercent: 120, scaleY: 1.6, opacity: 0, filter: 'blur(0px)', transformOrigin: '50% 100%' });
+        gsap.set(hl.chars, { yPercent: 120, scaleY: 1.6, opacity: 0, transformOrigin: '50% 100%' });
         gsap.set(q('.ma-hero-fade'), { y: 24, opacity: 0 });
         const intro = { v: 0 };
         const counter = { v: 0 };
@@ -254,10 +254,13 @@ export default function MetaAdsPage() {
             },
           })
             // headline letters fly past the camera like the cards do
+            // No blur filter: it is applied before the scale, so it grew into wide smears across the ad.
+            // Letters fade out quickly on their own ease while they keep flying outward.
             .to(hl.chars, {
-              scale: 3.4, opacity: 0, filter: 'blur(8px)', ease: 'power2.in', duration: 0.32,
+              scale: 2.2, ease: 'power2.in', duration: 0.32,
               x: (i) => (i - mid) * (small ? 18 : 46), yPercent: (i) => (i % 2 ? -40 : 40), stagger: { each: 0.008, from: 'center' },
             }, 0.02)
+            .to(hl.chars, { opacity: 0, ease: 'power1.in', duration: 0.16, stagger: { each: 0.008, from: 'center' } }, 0.04)
             .to(q('.ma-hero-out'), { opacity: 0, y: -20, ease: 'none', duration: 0.2 }, 0)
             .to(q('.ma-hero-speed'), { opacity: 1, duration: 0.1 }, 0.08)
             .to(q('.ma-hero-speed'), { opacity: 0, duration: 0.1 }, 0.5)
@@ -419,7 +422,11 @@ export default function MetaAdsPage() {
             tl.to(scr, { width: () => sh().w, height: () => sh().h, borderRadius: () => sh().r, duration: 1.2 }, at)
               .fromTo(layers[i], { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.7 }, at + 0.2)
               .to(layers[i - 1], { opacity: 0, scale: 1.08, duration: 0.5 }, at + 0.6);
-            if (i === 2) tl.to(scr, { rotationY: 360, duration: 1.2, transformPerspective: 1200 }, at); // Stories → Reels: same shape, flipped
+            // Stories → Reels: same shape, so a soft dip and settle marks the switch (a 3D flip read as a skewed smear)
+            if (i === 2) {
+              tl.to(scr, { scale: 0.93, duration: 0.6, ease: 'power2.inOut' }, at)
+                .to(scr, { scale: 1, duration: 0.6, ease: 'power2.out' }, at + 0.6);
+            }
             tl.fromTo(q(`.ma-ghost-${i - 1}`), { opacity: 0.7, scale: 1 }, { opacity: 0, scale: 1.25, duration: 1.4, ease: 'power2.out', immediateRender: false }, at);
           }
           tl.to({}, { duration: 1.2 });
@@ -946,7 +953,6 @@ export default function MetaAdsPage() {
                   <ArrowUpRight className="h-5 w-5 md:h-6 md:w-6" strokeWidth={2.25} />
                 </span>
               </a>
-              <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/50 md:text-[11px]">PDF · opens in a new tab</span>
             </div>
           </div>
         </section>
@@ -971,26 +977,26 @@ export default function MetaAdsPage() {
         <CaseStudies current="/meta-ads" />
 
         {/* 9 — CTA + footer */}
-        <section data-bg="#0070B8" className="ma-cta relative min-h-[100svh] overflow-hidden text-[#19183A]">
+        <section data-bg="#0070B8" className="ma-cta relative min-h-[100svh] overflow-hidden text-white">
           <div className="ma-cta-fill absolute inset-0 bg-brand-grad" style={{ clipPath: 'circle(0% at 50% 85%)' }} />
           <div className="relative flex min-h-[100svh] flex-col justify-between px-6 pb-8 pt-[18vh] md:px-10">
             <div>
-              <p className={`${label} text-[#19183A]/70`}>(08) Ready when you are</p>
+              <p className={`${label} text-white/70`}>(08) Ready when you are</p>
               <h2 className="ma-cta-title font-display text-[15vw] font-black uppercase leading-[0.86] tracking-[-0.05em] md:text-[10vw]">Let&apos;s run<br />your ads.</h2>
               <div className="mt-12 flex flex-col items-start gap-8 md:flex-row md:items-center md:justify-between">
-                <p className="max-w-md text-lg text-[#19183A]/80">Tell us what you sell and who buys it. We will reply within one working day with a first plan for your account.</p>
-                <a href={MAIL} data-magnetic data-cursor="Hello" className="flex h-40 w-40 items-center justify-center rounded-full bg-[#19183A] text-center text-base font-semibold text-white transition-colors hover:bg-brand-grad md:h-48 md:w-48 md:text-lg">
+                <p className="max-w-md text-lg text-white/85">Tell us what you sell and who buys it. We will reply within one working day with a first plan for your account.</p>
+                <a href={MAIL} data-magnetic data-cursor="Hello" className="flex h-40 w-40 items-center justify-center rounded-full bg-white text-center text-base font-semibold text-[#052D69] shadow-[0_24px_60px_-20px_rgba(5,45,105,0.8)] transition-colors hover:bg-[#19183A] hover:text-white md:h-48 md:w-48 md:text-lg">
                   Plan my<br />campaign →
                 </a>
               </div>
             </div>
-            <footer className="mt-20 flex flex-col gap-6 border-t border-[#19183A]/20 pt-6 text-sm text-[#19183A]/75 md:flex-row md:items-center md:justify-between">
+            <footer className="mt-20 flex flex-col gap-6 border-t border-white/25 pt-6 text-sm text-white/80 md:flex-row md:items-center md:justify-between">
               <span>© {new Date().getFullYear()} Obsidian Six</span>
               <div className="flex flex-wrap gap-x-6 gap-y-2">
-                {NAV.map((n) => <Link key={n.href} href={n.href} className="ma-navlink hover:text-[#19183A]">{n.label}</Link>)}
-                <a href="mailto:info@obsidiansix.com" className="ma-navlink hover:text-[#19183A]">info@obsidiansix.com</a>
+                {NAV.map((n) => <Link key={n.href} href={n.href} className="ma-navlink hover:text-white">{n.label}</Link>)}
+                <a href="mailto:info@obsidiansix.com" className="ma-navlink hover:text-white">info@obsidiansix.com</a>
               </div>
-              <button type="button" className="ma-navlink text-left hover:text-[#19183A]" onClick={() => goTo('.ma-hero')}>Back to top ↑</button>
+              <button type="button" className="ma-navlink text-left hover:text-white" onClick={() => goTo('.ma-hero')}>Back to top ↑</button>
             </footer>
           </div>
         </section>

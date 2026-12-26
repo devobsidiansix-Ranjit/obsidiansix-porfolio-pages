@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowUpRight, FileText } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -1044,16 +1044,6 @@ export default function GoogleAdsPage() {
               </div>
 
               <div className="relative flex flex-col items-start gap-5 md:items-center">
-                {/* the report as a file card */}
-                <div className="flex w-full max-w-sm items-center gap-4 rounded-2xl border border-[#19183A]/10 bg-[#FCEBE0]/60 p-4">
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-grad text-white">
-                    <FileText className="h-6 w-6" strokeWidth={2} />
-                  </span>
-                  <div className="min-w-0">
-                    <p className="truncate font-semibold">Google Ads × Obsidian Six</p>
-                    <p className="font-mono text-[11px] text-[#19183A]/55">PDF report · opens in a new tab</p>
-                  </div>
-                </div>
                 <a
                   href="https://obsidiansix.com/secure/GOOGLE_ADS_X_OBS.pdf"
                   target="_blank"
