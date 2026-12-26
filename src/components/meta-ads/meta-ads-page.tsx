@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { ArrowUpRight } from 'lucide-react';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -912,6 +913,40 @@ export default function MetaAdsPage() {
                   </div>
                 </div>
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 7b — Real data: the dashboard above is illustrative, this links to an actual report */}
+        <section data-bg="#19183A" className="ma-real relative overflow-hidden px-6 py-[16vh] text-white md:px-10">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(45%_70%_at_78%_50%,rgba(0,112,184,0.35),transparent_70%)]" />
+          <div className="relative mx-auto grid max-w-6xl gap-12 md:grid-cols-[1.3fr_1fr] md:items-center md:gap-16">
+            <div>
+              <p className={`${label} text-[#7cc4f2]`}>Real data</p>
+              <h2 className={`ma-split ${h2} max-w-[16ch] text-[9vw] md:text-[3.6vw]`}>
+                Want to read the <span className="text-[#7cc4f2]">real numbers?</span>
+              </h2>
+              <p className="ma-rise mt-6 max-w-md text-base leading-relaxed text-white/75 md:text-lg">
+                The report above uses example numbers. If you want to read real data from a live campaign, with the actual spend, results and cost per result, click the button and open the full report.
+              </p>
+            </div>
+            <div className="ma-rise flex flex-col items-start gap-4 md:items-center">
+              <a
+                href="https://obsidiansix.com/secure/Task-3.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-magnetic
+                data-cursor="Open"
+                className="group relative isolate inline-flex items-center gap-4 rounded-full bg-brand-grad py-2.5 pl-8 pr-2.5 text-lg font-semibold text-white shadow-[0_0_0_6px_rgba(0,112,184,0.25),0_24px_60px_-12px_rgba(0,112,184,0.85)] transition-transform duration-300 hover:scale-[1.04] md:py-3 md:pl-10 md:pr-3 md:text-xl"
+              >
+                {/* pulsing halo keeps the button highlighted */}
+                <span aria-hidden="true" className="ma-real-halo absolute inset-0 -z-10 rounded-full bg-[#0070B8]/50" />
+                Read the real report
+                <span aria-hidden="true" className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white text-[#052D69] transition-transform duration-300 group-hover:rotate-45 md:h-14 md:w-14">
+                  <ArrowUpRight className="h-5 w-5 md:h-6 md:w-6" strokeWidth={2.25} />
+                </span>
+              </a>
+              <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/50 md:text-[11px]">PDF · opens in a new tab</span>
             </div>
           </div>
         </section>

@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { ArrowUpRight, FileText } from 'lucide-react';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -320,12 +321,15 @@ export default function GoogleAdsPage() {
             onUpdate: (s) => terrain?.setProgress(s.progress),
           },
         })
-          .to(q('.ga-res'), {
+          // fromTo with an explicit start: this timeline is built while the intro still has the cards
+          // hidden (y: 40, opacity: 0), and a plain .to() at time 0 would record that hidden state as its
+          // start, so the first card vanished on the first scroll and never came back on the way up
+          .fromTo(q('.ga-res'), { y: 0, rotation: 0, xPercent: 0, opacity: 1 }, {
             y: (i) => innerHeight * (0.85 + i * 0.18), rotation: (i) => [-14, 11, -7][i] ?? 0, xPercent: (i) => [-12, 16, -4][i] ?? 0,
-            opacity: 0, ease: 'power2.in', duration: 3, stagger: 0.35,
+            opacity: 0, ease: 'power2.in', duration: 3, stagger: 0.35, immediateRender: false,
           }, 0)
-          .to(q('.ga-hl-wrap'), { yPercent: -35, opacity: 0, duration: 2.4, ease: 'power1.in' }, 0.2)
-          .to(q('.ga-hero-out'), { y: -24, opacity: 0, duration: 1.6 }, 0)
+          .fromTo(q('.ga-hl-wrap'), { yPercent: 0, opacity: 1 }, { yPercent: -35, opacity: 0, duration: 2.4, ease: 'power1.in', immediateRender: false }, 0.2)
+          .fromTo(q('.ga-hero-out'), { y: 0, opacity: 1 }, { y: -24, opacity: 0, duration: 1.6, immediateRender: false }, 0)
           .to(searchEl, {
             // offsetTop ignores transforms, so this is stable across refreshes
             y: () => -(searchEl.offsetTop - (innerWidth < 768 ? 72 : 84)),
@@ -1019,6 +1023,52 @@ export default function GoogleAdsPage() {
                     <p className="mt-5 border-t border-[#19183A]/10 pt-3 text-xs text-[#19183A]/65"><span className="font-semibold text-[#19183A]">Changed this week:</span> 14 negatives added, bids raised on two converting terms, new headline test live.</p>
                   </div>
                 </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 7b — Real data: the report above is an example layout, this links to an actual report */}
+        <section data-bg="#FCEBE0" className="ga-real relative px-5 pb-[16vh] text-[#19183A] md:px-10">
+          <div className="mx-auto max-w-6xl">
+            <div className="relative grid gap-10 overflow-hidden rounded-[2rem] bg-white p-6 shadow-[0_50px_100px_-50px_rgba(25,24,58,0.55)] md:grid-cols-[1.25fr_1fr] md:items-center md:gap-12 md:p-12">
+              <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-brand-light blur-2xl" />
+              <div className="relative">
+                <span className="mb-5 inline-block rounded-full border border-[#0070B8] bg-brand-light px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#19183A]">Real data · live account</span>
+                <h2 className={`ga-split max-w-[16ch] text-[9vw] md:text-[3.2vw] ${h2}`}>
+                  Want to read the <span className="font-serif font-normal italic tracking-[-0.02em] text-[#0070B8]">real numbers?</span>
+                </h2>
+                <p className="mt-5 max-w-md text-[#19183A]/70">
+                  The report above is an example layout. If you want to read real data from a live Google Ads account, with the actual spend, clicks, conversions and cost per conversion, click the button and open the full report.
+                </p>
+              </div>
+
+              <div className="relative flex flex-col items-start gap-5 md:items-center">
+                {/* the report as a file card */}
+                <div className="flex w-full max-w-sm items-center gap-4 rounded-2xl border border-[#19183A]/10 bg-[#FCEBE0]/60 p-4">
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-grad text-white">
+                    <FileText className="h-6 w-6" strokeWidth={2} />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="truncate font-semibold">Google Ads × Obsidian Six</p>
+                    <p className="font-mono text-[11px] text-[#19183A]/55">PDF report · opens in a new tab</p>
+                  </div>
+                </div>
+                <a
+                  href="https://obsidiansix.com/secure/GOOGLE_ADS_X_OBS.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-magnetic
+                  data-cursor="Open"
+                  className="group relative isolate inline-flex items-center gap-4 rounded-full bg-brand-grad py-2.5 pl-8 pr-2.5 text-lg font-semibold text-white shadow-[0_0_0_6px_rgba(0,112,184,0.18),0_24px_50px_-14px_rgba(0,112,184,0.8)] transition-transform duration-300 hover:scale-[1.04] md:py-3 md:pl-10 md:pr-3 md:text-xl"
+                >
+                  {/* pulsing halo keeps the button highlighted */}
+                  <span aria-hidden="true" className="ga-real-halo absolute inset-0 -z-10 rounded-full bg-[#0070B8]/50" />
+                  Read the real report
+                  <span aria-hidden="true" className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white text-[#052D69] transition-transform duration-300 group-hover:rotate-45 md:h-14 md:w-14">
+                    <ArrowUpRight className="h-5 w-5 md:h-6 md:w-6" strokeWidth={2.25} />
+                  </span>
+                </a>
               </div>
             </div>
           </div>
