@@ -47,8 +47,15 @@ export const AI_REELS: LocalReel[] = [
   local('ai', 8, 'AB Capital', 'Animated mascot explainer', 72.5),
   local('ai', 9, 'AI trend', 'Suit-up trend edit', 26.3),
   local('ai', 10, 'AB Capital', 'What your company misses', 68),
-  local('ai', 11, 'Pet care', 'Safe fruits for your dog', 47.4),
-  local('ai', 12, 'Pet care', 'Please don’t demolish my home', 46.4),
+  // From the Instagram links in the "Ai reels" sheet
+  local('ai', 11, 'SHIM', 'Diwali on campus', 23.6),
+  local('ai', 12, 'SHIM', 'Dussehra, good over evil', 37.8),
+  local('ai', 13, 'Bhavishya', 'The future of Bhopal', 62.3),
+  local('ai', 14, 'Bhavishya', 'Soorma Bhopali’s plot advice', 72),
+  local('ai', 15, 'Bhavishya', 'Gold, shares or property?', 67.1),
+  // The two longer, fully generated films from the AI VIDEOS folder
+  local('ai-videos', 1, 'Pet care', 'Safe fruits for your dog', 47.4),
+  local('ai-videos', 2, 'Pet care', 'Please don’t demolish my home', 46.4),
 ];
 
 /* ───────────── Talking head ───────────── */
@@ -100,6 +107,14 @@ export const GRAPHIC_MOTION_MORE: LocalReel[] = [
   local('graphic-motion', 11, 'SHIM', 'Govardhan Puja', 10.1),
   local('graphic-motion', 12, 'AB Capital', 'Expand your business to the UAE', 37.2),
   local('graphic-motion', 13, 'MoneyBiz', 'One bank question to ask first', 45.7),
+  local('graphic-motion', 14, 'SHIM', 'Before you enter the corporate world', 42.8),
+  local('graphic-motion', 15, 'AB Capital', 'Five years of AB Capital', 56.3),
+  local('graphic-motion', 16, 'MoneyBiz', 'Why does the bank ask so many questions?', 30.4),
+  local('graphic-motion', 17, 'MoneyBiz', 'Bank account rejected? Five reasons why', 32.8),
+  local('graphic-motion', 18, 'Masx Properties', 'Tilal Binghatti villas', 45.5),
+  local('graphic-motion', 19, 'Masx Properties', 'The Vault by Imtiaz', 21.4),
+  local('graphic-motion', 20, 'Euro Future', 'Business immigration to Europe', 31.1),
+  local('graphic-motion', 21, 'Euro Future', '5 reasons to study in Europe', 23.2),
 ];
 
 /* ───────────── Trending ───────────── */
@@ -113,6 +128,7 @@ export const TRENDING: LocalReel[] = [
   local('trending', 6, 'AB Capital', 'Moving your business forward', 13.7),
   local('trending', 7, 'AB Capital', 'Business, in style', 26.4),
   local('trending', 8, 'SHIM', 'Sochna band karo', 9.8),
+  local('trending', 9, 'SHIM', 'On stage at SHIM', 178.5),
 ];
 
 /* ───────────── YouTube ───────────── */
