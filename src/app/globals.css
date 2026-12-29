@@ -263,11 +263,6 @@ body::-webkit-scrollbar {
 }
 
 /* ---------- Website Development page ---------- */
-.wd-cursor-on,
-.wd-cursor-on * {
-  cursor: none !important;
-}
-
 /* Statement: each phrase is filled with ink from left to right as it scrolls past */
 .wd-ink {
   background-image: linear-gradient(90deg, #19183a 50%, rgba(25, 24, 58, 0.14) 50%);

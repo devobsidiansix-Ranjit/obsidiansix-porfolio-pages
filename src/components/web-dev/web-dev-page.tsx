@@ -15,6 +15,8 @@ import { createCardScene } from './scenes/card-scene';
 import { cardBack, formatCard, processCard, serviceTile } from './scenes/card-art';
 import { createServicesScene, servicesCardProgress } from './scenes/services-scene';
 import CaseStudies from '@/components/common/case-studies';
+import SitesSection from './sites-section';
+import LiquidPage from './liquid-page';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -28,7 +30,6 @@ const NAV = [
   { href: '/personal-branding', label: 'Personal branding' },
 ];
 const MAIL = 'mailto:info@obsidiansix.com?subject=New%20website%20project';
-const ORANGE = '#0070B8';
 
 type Lenis = { stop: () => void; start: () => void; scrollTo: (y: number | string | HTMLElement, o?: object) => void; targetScroll: number };
 const getLenis = () => (window as Window & { __lenis?: Lenis }).__lenis;
@@ -64,47 +65,6 @@ function Swap({ text, className = '' }: { text: string; className?: string }) {
 
 const SVC_BG = ['#FFFFFF', '#FFFFFF', '#E7F5FD', '#FCEBE0', '#FFFFFF', '#0070B8'];
 const PROC_BG = ['#FFFFFF', '#FCEBE0', '#E7F5FD', '#FFFFFF', '#A39CB8'];
-
-// Cursor: a small orange dot that swells into a labelled disc over [data-cursor] elements
-function Cursor() {
-  const ref = useRef<HTMLDivElement>(null);
-  const labelRef = useRef<HTMLSpanElement>(null);
-  useEffect(() => {
-    if (!window.matchMedia('(pointer: fine)').matches) return;
-    const el = ref.current!;
-    document.documentElement.classList.add('wd-cursor-on');
-    gsap.set(el, { xPercent: -50, yPercent: -50, opacity: 0 });
-    const x = gsap.quickTo(el, 'x', { duration: 0.35, ease: 'power3' });
-    const y = gsap.quickTo(el, 'y', { duration: 0.35, ease: 'power3' });
-    let label = '';
-    const move = (e: PointerEvent) => {
-      x(e.clientX);
-      y(e.clientY);
-      const t = (e.target as HTMLElement).closest?.('[data-cursor], a, button') as HTMLElement | null;
-      const next = t ? t.dataset.cursor ?? '·' : '';
-      if (next !== label) {
-        label = next;
-        if (labelRef.current) labelRef.current.textContent = next === '·' ? '' : next;
-        const size = next ? (next === '·' ? 44 : 92) : 12;
-        gsap.to(el, { width: size, height: size, backgroundColor: next === '·' ? 'rgba(0, 112, 184,0.3)' : ORANGE, duration: 0.45, ease: 'expo.out' });
-      }
-      gsap.to(el, { opacity: 1, duration: 0.3 });
-    };
-    const leave = () => gsap.to(el, { opacity: 0, duration: 0.3 });
-    window.addEventListener('pointermove', move, { passive: true });
-    document.addEventListener('pointerleave', leave);
-    return () => {
-      document.documentElement.classList.remove('wd-cursor-on');
-      window.removeEventListener('pointermove', move);
-      document.removeEventListener('pointerleave', leave);
-    };
-  }, []);
-  return (
-    <div ref={ref} aria-hidden className="pointer-events-none fixed left-0 top-0 z-[200] hidden h-3 w-3 items-center justify-center rounded-full bg-[#0070B8] text-[11px] font-semibold uppercase tracking-[0.14em] text-white [@media(pointer:fine)]:flex">
-      <span ref={labelRef} />
-    </div>
-  );
-}
 
 export default function WebDevPage() {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -484,7 +444,7 @@ export default function WebDevPage() {
 
   return (
     <div ref={rootRef} className="wd-root relative w-full overflow-x-clip bg-[#FCEBE0] font-poppins text-[#19183A]">
-      <Cursor />
+      <LiquidPage />
       <div ref={bgHost} aria-hidden className="pointer-events-none fixed inset-0 z-0" />
       <div ref={mediaHost} aria-hidden className="pointer-events-none fixed inset-0 z-[60]" />
 
@@ -536,7 +496,7 @@ export default function WebDevPage() {
           <span className="font-serif font-normal italic text-[#0070B8]">Website</span>
         </nav>
         <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm opacity-70">
-          {[['Services', '.wd-services'], ['Formats', '.wd-showcase'], ['Process', '.wd-proc'], ['Contact', '.wd-cta']].map(([l, s]) => (
+          {[['Our websites', '.wd-sites'], ['Services', '.wd-services'], ['Formats', '.wd-showcase'], ['Process', '.wd-proc'], ['Contact', '.wd-cta']].map(([l, s]) => (
             <button key={s} type="button" onClick={() => goTo(s)}>{l}</button>
           ))}
         </div>
@@ -574,7 +534,7 @@ export default function WebDevPage() {
         </section>
 
         {/* 2 — Statement */}
-        <section data-bg="#FCEBE0" data-pattern="1" className="wd-statement relative px-6 py-[22vh] md:px-10">
+        <section data-bg="#FCEBE0" className="wd-statement relative px-6 py-[22vh] md:px-10">
           <p className={`${label} text-[#052D69]`}>(01) What we do</p>
           <p className="text-[10vw] font-semibold leading-[1.1] tracking-[-0.045em] md:text-[6vw]">
             <span className="wd-ink">We design and build websites</span>{' '}
@@ -600,11 +560,14 @@ export default function WebDevPage() {
           </div>
         </section>
 
+        {/* Client websites: seamless rows, filtered by technology */}
+        <SitesSection label={label} />
+
         {/* 3 — Services: a camera journey past six cards, pinned */}
         <section data-bg="#052D69" data-pattern="2" className="wd-services relative h-[100svh] overflow-hidden text-white">
-          <div ref={svcMount} className="absolute inset-0" aria-hidden data-cursor="Drag" />
+          <div ref={svcMount} className="absolute inset-0" aria-hidden />
           <div className="wd-svc-head pointer-events-none relative z-10 px-6 pt-20 md:px-10 md:pt-28">
-            <p className={`${label} text-[#0070B8]`}>(02) Services</p>
+            <p className={`${label} text-[#0070B8]`}>(03) Services</p>
             <h2 className="wd-services-title max-w-[16ch] text-[9vw] font-semibold leading-[0.95] tracking-[-0.045em] md:text-[3.6vw]">
               {['Everything', 'a', 'modern', 'website'].map((w) => (
                 <span key={w} className="inline-block overflow-hidden pb-[0.08em] align-bottom"><span className="wd-word inline-block">{w}&nbsp;</span></span>
@@ -632,10 +595,10 @@ export default function WebDevPage() {
           <div className="wd-show-bg pointer-events-none absolute left-0 top-[58%] -translate-y-1/2 whitespace-nowrap text-[30vw] font-semibold leading-none tracking-[-0.06em] text-transparent [-webkit-text-stroke:1.5px_rgba(25,24,58,0.08)]">
             Every format · Every screen · Every format
           </div>
-          <div ref={fmtMount} className="absolute inset-x-0 bottom-0 top-[30%] md:top-[24%]" aria-hidden data-cursor="Format" />
+          <div ref={fmtMount} className="absolute inset-x-0 bottom-0 top-[30%] md:top-[24%]" aria-hidden />
           <div className="pointer-events-none relative z-10 flex flex-col gap-6 px-6 pt-24 md:flex-row md:items-end md:justify-between md:px-10 md:pt-24">
             <div>
-              <p className={`${label} text-[#052D69]`}>(03) Formats</p>
+              <p className={`${label} text-[#052D69]`}>(04) Formats</p>
               <h2 className="wd-split text-[9vw] font-semibold leading-[0.95] tracking-[-0.045em] md:text-[3.8vw]">
                 Built for every kind <span className="font-serif font-normal italic text-[#0070B8]">of business.</span>
               </h2>
@@ -653,14 +616,14 @@ export default function WebDevPage() {
         </section>
 
         {/* 5 — Performance: pinned, scrubbed with the scroll */}
-        <section data-bg="#FCEBE0" data-pattern="3" className="wd-perf relative flex h-[100svh] items-center overflow-hidden px-5 md:px-10">
+        <section data-bg="#FCEBE0" className="wd-perf relative flex h-[100svh] items-center overflow-hidden px-5 md:px-10">
           <div className="pointer-events-none absolute inset-0 flex items-center justify-center" aria-hidden>
             <span className="wd-perf-100 block select-none text-[62vw] font-semibold leading-none tracking-[-0.08em] text-transparent [-webkit-text-stroke:2px_rgba(12,206,107,0.24)] md:text-[40vw]">100</span>
           </div>
           <div className="wd-perf-inner relative mx-auto w-full max-w-6xl">
             <div className="mb-6 flex flex-col gap-3 md:mb-12 md:flex-row md:items-end md:justify-between md:gap-10">
               <div>
-                <p className={`${label} text-[#052D69]`}>(04) Performance</p>
+                <p className={`${label} text-[#052D69]`}>(05) Performance</p>
                 <h2 className="wd-perf-big text-[12vw] font-semibold leading-[0.95] tracking-[-0.05em] md:text-[6.4vw]">
                   Fast is a <span className="font-serif font-normal italic text-[#0070B8]">feature.</span>
                 </h2>
@@ -704,7 +667,7 @@ export default function WebDevPage() {
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_55%_at_65%_60%,rgba(8,109,221,0.32),transparent_70%)]" />
           <div ref={devicesMount} className="absolute inset-x-0 bottom-0 top-[34%] md:inset-y-0 md:left-[28%] md:right-0" aria-hidden />
           <div className="wd-resp-copy relative z-10 flex h-full max-w-md flex-col justify-start px-6 pt-24 md:justify-center md:px-10 md:pt-0">
-            <p className={`${label} text-[#0070B8]`}>(05) Responsive</p>
+            <p className={`${label} text-[#0070B8]`}>(06) Responsive</p>
             <h2 className="wd-split mb-5 text-[11vw] font-semibold leading-[0.92] tracking-[-0.045em] md:text-[4.6vw]">
               One site. <span className="font-serif font-normal italic text-[#A39CB8]">Every screen.</span>
             </h2>
@@ -721,10 +684,10 @@ export default function WebDevPage() {
         </section>
 
         {/* 7 — Process: a deck of step cards in depth */}
-        <section data-bg="#FCEBE0" data-pattern="1" className="wd-proc relative h-[100svh] overflow-hidden">
-          <div ref={procMount} className="absolute inset-x-0 bottom-0 top-[36%] md:inset-y-0 md:left-[34%] md:right-0" aria-hidden data-cursor="Step" />
+        <section data-bg="#FCEBE0" className="wd-proc relative h-[100svh] overflow-hidden">
+          <div ref={procMount} className="absolute inset-x-0 bottom-0 top-[36%] md:inset-y-0 md:left-[34%] md:right-0" aria-hidden />
           <div className="pointer-events-none relative z-10 flex h-full flex-col px-6 pt-24 md:w-[38%] md:justify-center md:px-10 md:pt-0">
-            <p className={`${label} text-[#052D69]`}>(06) Process</p>
+            <p className={`${label} text-[#052D69]`}>(07) Process</p>
             <h2 className="wd-split mb-6 text-[11vw] font-semibold leading-[0.92] tracking-[-0.045em] md:mb-8 md:text-[4.2vw]">
               Seven weeks, <span className="font-serif font-normal italic text-[#0070B8]">zero guesswork.</span>
             </h2>
@@ -748,7 +711,7 @@ export default function WebDevPage() {
         <section data-bg="#E7F5FD" data-pattern="2" className="wd-stack relative bg-brand-light overflow-hidden px-6 py-[16vh] md:px-10">
           <div className="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-2">
             <div className="wd-rise">
-              <p className={`${label} text-[#19183A]`}>(07) Stack</p>
+              <p className={`${label} text-[#19183A]`}>(08) Stack</p>
               <h2 className="wd-split mb-5 text-[11vw] font-semibold leading-[0.92] tracking-[-0.045em] md:text-[4.6vw]">
                 Modern tools. <span className="bg-brand-grad bg-clip-text font-serif font-normal italic text-transparent">No lock-in.</span>
               </h2>
@@ -775,11 +738,11 @@ export default function WebDevPage() {
         {/* 9 — CTA + footer */}
         <section data-bg="#052D69" data-pattern="2" className="wd-cta relative flex min-h-[100svh] flex-col justify-between px-6 pb-8 pt-[18vh] text-white md:px-10">
           <div>
-            <p className={`${label} text-[#0070B8]`}>(08) Have a project in mind?</p>
+            <p className={`${label} text-[#0070B8]`}>(09) Have a project in mind?</p>
             <h2 className="wd-cta-title text-[21vw] font-semibold leading-[0.85] tracking-[-0.06em] md:text-[14vw]">Let&apos;s build.</h2>
             <div className="mt-12 flex flex-col items-start gap-8 md:flex-row md:items-center md:justify-between">
               <p className="max-w-md text-lg text-white/75">Tell us about your project. You will get a reply within one working day with next steps and a rough timeline.</p>
-              <a href={MAIL} data-magnetic data-cursor="Hello" className="flex h-40 w-40 items-center justify-center rounded-full bg-brand-grad text-center text-base font-semibold text-white transition-colors hover:bg-white hover:bg-none hover:text-[#19183A] md:h-48 md:w-48 md:text-lg">
+              <a href={MAIL} data-magnetic className="flex h-40 w-40 items-center justify-center rounded-full bg-brand-grad text-center text-base font-semibold text-white transition-colors hover:bg-white hover:bg-none hover:text-[#19183A] md:h-48 md:w-48 md:text-lg">
                 Start a<br />project →
               </a>
             </div>
