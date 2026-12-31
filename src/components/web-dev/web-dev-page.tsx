@@ -16,7 +16,7 @@ import { cardBack, formatCard, processCard, serviceTile } from './scenes/card-ar
 import { createServicesScene, servicesCardProgress } from './scenes/services-scene';
 import CaseStudies from '@/components/common/case-studies';
 import SitesSection from './sites-section';
-import LiquidPage from './liquid-page';
+import WorkSection from './work-section';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -444,7 +444,6 @@ export default function WebDevPage() {
 
   return (
     <div ref={rootRef} className="wd-root relative w-full overflow-x-clip bg-[#FCEBE0] font-poppins text-[#19183A]">
-      <LiquidPage />
       <div ref={bgHost} aria-hidden className="pointer-events-none fixed inset-0 z-0" />
       <div ref={mediaHost} aria-hidden className="pointer-events-none fixed inset-0 z-[60]" />
 
@@ -496,7 +495,7 @@ export default function WebDevPage() {
           <span className="font-serif font-normal italic text-[#0070B8]">Website</span>
         </nav>
         <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm opacity-70">
-          {[['Our websites', '.wd-sites'], ['Services', '.wd-services'], ['Formats', '.wd-showcase'], ['Process', '.wd-proc'], ['Contact', '.wd-cta']].map(([l, s]) => (
+          {[['Our work', '.wd-work'], ['Services', '.wd-services'], ['Formats', '.wd-showcase'], ['Process', '.wd-proc'], ['Contact', '.wd-cta']].map(([l, s]) => (
             <button key={s} type="button" onClick={() => goTo(s)}>{l}</button>
           ))}
         </div>
@@ -560,7 +559,8 @@ export default function WebDevPage() {
           </div>
         </section>
 
-        {/* Client websites: seamless rows, filtered by technology */}
+        {/* Selected work: a scroll-driven showreel of five client sites, then every site in seamless rows */}
+        <WorkSection />
         <SitesSection label={label} />
 
         {/* 3 — Services: a camera journey past six cards, pinned */}

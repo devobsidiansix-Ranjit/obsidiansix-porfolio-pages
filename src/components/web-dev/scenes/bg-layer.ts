@@ -131,6 +131,7 @@ export function createBgLayer(host: HTMLElement, sections: HTMLElement[]) {
 
   let lastY = window.scrollY;
   let vel = 0;
+  const root = host.closest('.wd-root');
   const tick = (time: number, deltaMs: number) => {
     if (document.hidden) return;
     const dt = Math.min(deltaMs / 1000, 0.05) || 1 / 60;
@@ -144,6 +145,7 @@ export function createBgLayer(host: HTMLElement, sections: HTMLElement[]) {
     if (m.x < -9000) m.copy(target);
     else m.lerp(target, 1 - Math.exp(-dt * 6));
     for (let i = 0; i < n; i++) tops[i] = sections[i].getBoundingClientRect().top;
+    if (root?.classList.contains('wd-covered')) return; // fully hidden behind the selected work
     renderer.render(scene, camera);
   };
   gsap.ticker.add(tick);

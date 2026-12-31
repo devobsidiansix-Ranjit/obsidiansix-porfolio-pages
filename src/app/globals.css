@@ -319,6 +319,27 @@ body::-webkit-scrollbar {
   to { transform: none; opacity: 1; filter: none; }
 }
 
+/* The page header steps aside while a client site fills the screen */
+.wd-header {
+  transition: opacity 0.3s;
+}
+.wd-in-work .wd-header {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Selected work: soft colour bubbles drifting behind the skincare products */
+.wd-bub {
+  background: radial-gradient(circle at 32% 28%, #ffffffcc, transparent 42%), var(--bub, #6fb65b);
+  opacity: 0.6;
+  will-change: transform;
+  animation: wd-bub 8s ease-in-out infinite;
+}
+@keyframes wd-bub {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(2vw, -5vh, 0) scale(1.15); }
+}
+
 .wd-char {
   display: inline-block;
   will-change: transform;
