@@ -183,133 +183,35 @@ export function anatomyLayer(i: number) {
   return toTexture(c);
 }
 
-// ---------- Touchpoint mockups ----------
-export function cardFront() {
-  const { c, ctx } = make(1050, 600);
-  ctx.fillStyle = INK;
-  ctx.fillRect(0, 0, 1050, 600);
-  mark(ctx, 525, 270, 210, CREAM);
-  ctx.fillStyle = ORANGE;
-  ctx.font = `600 34px ${SANS}`;
-  ctx.textAlign = 'center';
-  ctx.fillText('Obsidian Six', 525, 470);
-  return toTexture(c);
+// ---------- Touchpoints: photos of client work ----------
+export function photo(name: string) {
+  const t = new THREE.TextureLoader().load(`/branding/${name}.webp`);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 8;
+  return t;
 }
 
-export function cardBack() {
-  const { c, ctx } = make(1050, 600);
-  ctx.fillStyle = ORANGE;
-  ctx.fillRect(0, 0, 1050, 600);
-  ctx.fillStyle = INK;
-  ctx.font = `700 56px ${SANS}`;
-  ctx.fillText('Your Name', 80, 170);
-  ctx.font = `400 34px ${SANS}`;
-  ctx.fillText('Founder', 80, 225);
-  ctx.font = `500 30px ${MONO}`;
-  ctx.fillText('info@obsidiansix.com', 80, 470);
-  ctx.fillText('obsidiansix.com', 80, 520);
-  mark(ctx, 900, 140, 90, INK);
-  return toTexture(c);
-}
-
-export function boxFace(kind: 'front' | 'side' | 'top') {
-  const { c, ctx } = make(800, 800);
-  if (kind === 'front') {
-    ctx.fillStyle = ORANGE;
-    ctx.fillRect(0, 0, 800, 800);
-    mark(ctx, 400, 360, 280, INK);
-    ctx.fillStyle = INK;
-    ctx.font = `600 40px ${SANS}`;
-    ctx.textAlign = 'center';
-    ctx.fillText('Made with intent', 400, 640);
-  } else if (kind === 'side') {
-    ctx.fillStyle = INK;
-    ctx.fillRect(0, 0, 800, 800);
-    ctx.font = `900 74px ${DISPLAY}`;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    for (let r = 0; r < 7; r++) {
-      for (let k = 0; k < 5; k++) {
-        ctx.fillStyle = (r + k) % 3 === 0 ? ORANGE : 'rgba(255, 255, 255,0.16)';
-        ctx.fillText('O6', 80 + k * 160 + (r % 2) * 80, 60 + r * 115);
-      }
-    }
-  } else {
-    ctx.fillStyle = CREAM;
-    ctx.fillRect(0, 0, 800, 800);
-    ctx.strokeStyle = INK;
-    ctx.lineWidth = 6;
-    ctx.strokeRect(60, 60, 680, 680);
-    mark(ctx, 400, 400, 200, INK);
-  }
-  return toTexture(c);
-}
-
-export function phoneScreen() {
+// A phone screen showing one post, with the same post enlarged and dimmed behind it
+export function postScreen(name: string) {
   const { c, ctx } = make(540, 1120);
-  const g = ctx.createLinearGradient(0, 0, 0, 1120);
-  g.addColorStop(0, NAVY);
-  g.addColorStop(1, INK);
-  ctx.fillStyle = g;
+  ctx.fillStyle = INK;
   ctx.fillRect(0, 0, 540, 1120);
-  ctx.fillStyle = 'rgba(231,245,253,0.7)';
-  ctx.font = `600 24px ${SANS}`;
-  ctx.fillText('9:41', 40, 60);
-  mark(ctx, 270, 420, 170, CREAM);
-  ctx.fillStyle = ORANGE;
-  ctx.beginPath();
-  ctx.arc(270, 420, 150, -Math.PI * 0.2, Math.PI * 0.55);
-  ctx.lineWidth = 10;
-  ctx.strokeStyle = ORANGE;
-  ctx.stroke();
-  ctx.fillStyle = CREAM;
-  ctx.font = `700 44px ${SANS}`;
-  ctx.textAlign = 'center';
-  ctx.fillText('Welcome in.', 270, 680);
-  ctx.fillStyle = 'rgba(255, 255, 255,0.6)';
-  ctx.font = `400 26px ${SANS}`;
-  ctx.fillText('Same brand, every screen.', 270, 730);
-  ctx.fillStyle = ORANGE;
-  ctx.beginPath();
-  ctx.roundRect(70, 920, 400, 96, 48);
-  ctx.fill();
-  ctx.fillStyle = INK;
-  ctx.font = `700 30px ${SANS}`;
-  ctx.fillText('Get started', 270, 980);
-  return toTexture(c);
-}
-
-export function toteFace() {
-  const { c, ctx } = make(800, 900);
-  ctx.fillStyle = CREAM;
-  ctx.fillRect(0, 0, 800, 900);
-  ctx.fillStyle = 'rgba(25,24,58,0.05)';
-  for (let k = 0; k < 900; k += 6) ctx.fillRect(0, k, 800, 2); // canvas weave
-  mark(ctx, 400, 400, 300, INK);
-  ctx.fillStyle = ORANGE;
-  ctx.font = `italic 400 64px ${SERIF}`;
-  ctx.textAlign = 'center';
-  ctx.fillText('carry it well', 400, 660);
-  return toTexture(c);
-}
-
-export function signFace() {
-  const { c, ctx } = make(800, 800);
-  ctx.fillStyle = ORANGE;
-  ctx.beginPath();
-  ctx.arc(400, 400, 400, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.strokeStyle = INK;
-  ctx.lineWidth = 10;
-  ctx.beginPath();
-  ctx.arc(400, 400, 350, 0, Math.PI * 2);
-  ctx.stroke();
-  mark(ctx, 400, 390, 260, INK);
-  ctx.fillStyle = INK;
-  ctx.font = `600 38px ${SANS}`;
-  ctx.textAlign = 'center';
-  ctx.fillText('OPEN DAILY', 400, 600);
-  return toTexture(c);
+  const t = toTexture(c);
+  const im = new Image();
+  im.onload = () => {
+    const h = (540 * im.height) / im.width;
+    const s = 1120 / im.height;
+    ctx.drawImage(im, (540 - im.width * s) / 2, 0, im.width * s, 1120);
+    ctx.fillStyle = 'rgba(25,24,58,0.78)';
+    ctx.fillRect(0, 0, 540, 1120);
+    ctx.drawImage(im, 0, (1120 - h) / 2, 540, h);
+    ctx.fillStyle = CREAM;
+    ctx.font = `600 24px ${SANS}`;
+    ctx.fillText('9:41', 40, 60);
+    t.needsUpdate = true;
+  };
+  im.src = `/branding/${name}.webp`;
+  return t;
 }
 
 // Soft contact shadow for objects standing on the turntable

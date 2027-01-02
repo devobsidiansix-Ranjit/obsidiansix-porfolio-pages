@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lead desk demo</title>
+<meta name="claude:search" content="A working demo of a sales enquiry app with sample leads. Visitors send a new enquiry, log calls, move leads through a pipeline and see overdue follow-ups. White screens with a black side menu and blue buttons.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#15161c">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiBmaWxsPSIjMTUxNjFjIi8+PHBhdGggZD0iTTMyIDEwbDE5IDExdjIyTDMyIDU0IDEzIDQzVjIxeiIgZmlsbD0iIzI0NTdmZiIvPjxwYXRoIGQ9Ik0zMiAxMGwxOSAxMS0xOSAxMS0xOS0xMXoiIGZpbGw9IiM3ZjlkZmYiLz48cGF0aCBkPSJNMzIgMzJsMTktMTF2MjJMMzIgNTR6IiBmaWxsPSIjMTYzYmMwIi8+PC9zdmc+Cg==" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700;800&family=Red+Hat+Text:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--ink:#15161c;--soft:#5b5f6e;--line:#dfe1e8;--bg:#fff;--wash:#f4f5f8;--act:#2457ff;--act-d:#163bc0;--late:#c8102e;--late-w:#fdecef;--hot:#b45309;--hot-w:#fff1dc;--ok:#0b7a4b;--ok-w:#e3f5ec;--nav:#15161c;
+--h:'Red Hat Display',system-ui,sans-serif;--b:'Red Hat Text',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--b);overflow-x:hidden}
+h1,h2,h3{font-family:var(--h);line-height:1.15;margin:0}
+h1{font-size:clamp(26px,3.4vw,34px);font-weight:800}h2{font-size:20px;font-weight:700}h3{font-size:16px;font-weight:700}
+p{margin:0}a{color:var(--act)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #7f9dff;outline-offset:2px}
+.boot{padding:40vh 24px 0;text-align:center;color:var(--soft)}
+.shell{display:grid;grid-template-columns:212px minmax(0,1fr);min-height:100%}
+.rail{background:var(--nav);color:#fff;padding:20px 12px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}
+.brand{display:flex;gap:10px;align-items:center;font:700 16px var(--h);padding:0 8px 18px}.brand img{width:30px;height:30px}
+.rail a.nav{display:flex;justify-content:space-between;align-items:center;color:#c9ccd8;text-decoration:none;padding:10px 12px;border-radius:8px;min-height:44px;font-weight:500}
+.rail a.nav:hover{background:#23252f}.rail a.nav.on{background:#fff;color:var(--ink)}
+.count{background:var(--late);color:#fff;border-radius:99px;font-size:13px;font-weight:600;padding:0 8px;min-width:24px;text-align:center}
+.who{margin-top:auto;padding:12px 8px 0;font-size:14px;color:#c9ccd8;display:grid;gap:4px}.who button{background:none;border:0;padding:6px 0;text-align:left;color:#fff;text-decoration:underline}
+main{padding:28px clamp(16px,3vw,40px) 64px;max-width:1320px;width:100%}
+.head{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;justify-content:space-between;margin-bottom:24px}.head p{color:var(--soft);margin-top:4px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:9px 14px;min-height:44px;font-weight:600;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;justify-content:center}
+.btn:hover{border-color:var(--ink)}.btn.main{background:var(--act);border-color:var(--act);color:#fff}.btn.main:hover{background:var(--act-d)}.btn.danger{color:var(--late)}.btn[disabled]{opacity:.55;cursor:default}
+.link{background:none;border:0;padding:8px 0;color:var(--act);font-weight:600;text-decoration:underline}
+section{margin-bottom:36px}section>h2{margin-bottom:12px}
+.sub{color:var(--soft);font-size:14px}
+.tag{display:inline-block;font-size:13px;font-weight:600;border-radius:5px;padding:1px 8px;background:var(--wash);color:var(--ink);white-space:nowrap}
+.tag.hot{background:var(--hot-w);color:var(--hot)}.tag.late{background:var(--late-w);color:var(--late)}.tag.ok{background:var(--ok-w);color:var(--ok)}
+.late-t{color:var(--late);font-weight:600}
+.banner{background:var(--late);color:#fff;border-radius:10px;padding:14px 18px;margin-bottom:12px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}.banner b{font-family:var(--h);font-size:18px;display:block}.banner .btn{border:0}.banner .x{background:none;border:0;color:#fff;text-decoration:underline;min-height:44px}
+.items{border-top:1px solid var(--line)}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 20px;padding:16px 0;border-bottom:1px solid var(--line)}
+.item h3 a{color:inherit;text-decoration:none}.item h3 a:hover{text-decoration:underline}
+.item .do{font-weight:600;margin-top:2px}.item .ctx{color:var(--soft);font-size:15px;margin-top:4px;overflow-wrap:anywhere}
+.item>.row{align-self:center;justify-content:flex-end}
+.group{display:flex;gap:10px;align-items:baseline;margin-bottom:10px}
+.empty{background:var(--wash);border-radius:10px;padding:24px;color:var(--soft)}.empty b{color:var(--ink);display:block;font-family:var(--h);font-size:18px}
+.figs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-block:2px solid var(--ink);margin-bottom:36px}
+.fig{padding:16px 14px;border-left:1px solid var(--line);text-decoration:none;color:inherit}.fig:first-child{border-left:0;padding-left:0}
+a.fig:hover{background:var(--wash)}.fig b{display:block;font:800 38px/1 var(--h)}.fig span{font-size:14px;color:var(--soft);display:block;margin-top:6px}.fig.bad b{color:var(--late)}
+.two{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:0 48px}
+.bar{display:grid;grid-template-columns:104px minmax(0,1fr) minmax(110px,auto);gap:12px;align-items:center;padding:6px 0;text-decoration:none;color:inherit;min-height:36px}
+.bar i{display:block;height:20px;background:var(--act);border-radius:3px;min-width:3px}.bar.zero i{background:var(--line)}.bar span:last-child{font-size:14px;color:var(--soft);text-align:right}.bar span:last-child b{color:var(--ink);font-size:16px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}th{text-align:left;font-weight:600;color:var(--soft);font-size:14px;padding:8px 14px 8px 0;border-bottom:1px solid var(--ink);vertical-align:bottom}td{padding:11px 14px 11px 0;border-bottom:1px solid var(--line);vertical-align:top}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(232px,1fr);gap:12px;overflow-x:auto;padding-bottom:12px}
+.col{background:var(--wash);border-radius:10px;padding:12px;align-self:start}.col header{display:flex;justify-content:space-between;margin-bottom:10px;font:700 15px var(--h)}
+.card{display:block;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;margin-bottom:8px;text-decoration:none;color:inherit;font-size:14px}.card:hover{border-color:var(--ink)}.card b{font:700 15px/1.3 var(--h);display:block;margin-bottom:4px;overflow-wrap:anywhere}.card .foot{display:flex;flex-wrap:wrap;gap:4px 8px;margin-top:8px;color:var(--soft)}.card.late{border-left:4px solid var(--late)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}.filters select,.filters input{width:auto;flex:0 1 170px}
+.steps{display:flex;gap:4px;margin:20px 0 24px;overflow-x:auto;padding-bottom:4px}.steps span{flex:1 0 84px;border-top:5px solid var(--line);padding-top:6px;font-size:14px;color:var(--soft)}.steps .past{border-color:var(--ink);color:var(--ink)}.steps .now{border-color:var(--act);color:var(--act);font-weight:600}
+.lead{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:0 48px}
+.next{background:var(--ink);color:#fff;border-radius:12px;padding:20px;margin-bottom:28px}.next h2{color:#fff;margin-bottom:8px}.next li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;padding:10px 0;border-top:1px solid #3a3d4a}.next ul{list-style:none;margin:0 0 14px;padding:0}.next .late-t{color:#ff9aa9}.next .btn{color:var(--ink);border-color:#fff}.next .btn.main{color:#fff;border-color:var(--act)}.next .link{color:#aebfff}.next .sub{color:#c9ccd8}
+.log{list-style:none;margin:0;padding:0}.log li{padding:12px 0 12px 16px;border-left:3px solid var(--act);margin-bottom:8px}.log li.sys{border-color:var(--line);padding-block:4px;color:var(--soft);font-size:15px}.log p{overflow-wrap:anywhere;white-space:pre-line}
+dl{display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px 12px;margin:0;font-size:15px}dt{color:var(--soft)}dd{margin:0;overflow-wrap:anywhere}
+.checks label{display:flex;gap:10px;align-items:center;padding:8px 0;min-height:44px}.checks input{width:20px;height:20px}
+dialog{border:0;border-radius:14px;padding:0;width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);box-shadow:0 20px 60px #15161c55}#dlg-title:focus{outline:0}dialog::backdrop{background:#15161c99}
+form{padding:24px;display:grid;gap:16px}form h2{padding-right:44px}
+label.f,fieldset{display:grid;gap:6px;font-weight:600;font-size:15px;border:0;padding:0;margin:0}legend{padding:0;margin-bottom:6px}label.f small,.hint{font-weight:400;color:var(--soft);font-size:14px}
+input:not([type=checkbox]):not([type=radio]),select,textarea{width:100%;border:1px solid #a9adba;border-radius:8px;padding:9px 12px;min-height:44px;background:#fff;font-size:16px;font-weight:400}textarea{min-height:76px;resize:vertical}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}
+.pick{display:flex;flex-wrap:wrap;gap:8px}.pick label{position:relative}.pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}.pick span{display:block;border:1px solid #a9adba;border-radius:8px;padding:9px 14px;min-height:44px;font-weight:500}.pick input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}.pick input:focus-visible+span{outline:3px solid #7f9dff;outline-offset:2px}
+.box{background:var(--wash);border-radius:10px;padding:16px;display:grid;gap:14px}
+.err{color:var(--late);font-weight:600}.err:empty{display:none}
+.x{position:absolute}form>.close{position:absolute;right:12px;top:14px;background:none;border:0;font-size:26px;line-height:1;width:44px;height:44px}.banner .x{position:static}
+.login{min-height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.login .art{background:var(--ink);color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(24px,5vw,64px);overflow:hidden;position:relative}.login .art h1{font-size:clamp(32px,4.4vw,56px);max-width:11ch;position:relative;z-index:1}.login .art img{position:absolute;width:72%;right:-16%;bottom:-12%}.login form{align-self:center;max-width:420px;width:100%;margin:auto}
+#toast{position:fixed;left:50%;bottom:88px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:8px;padding:12px 18px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:calc(100vw - 32px);z-index:9}#toast.on{opacity:1}
+.top{display:none}
+@media(max-width:1000px){.lead,.two{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(3,minmax(0,1fr))}.fig:nth-child(4){border-left:0;padding-left:0}.fig:nth-child(n+4){border-top:1px solid var(--line)}}
+@media(max-width:760px){.shell{display:block}.rail{position:fixed;inset:auto 0 0;height:auto;flex-direction:row;padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:5;gap:2px}.brand,.who{display:none}.rail a.nav{flex:1;flex-direction:column;justify-content:center;padding:4px;font-size:13px;position:relative}.rail .count{position:absolute;top:0;right:8%;font-size:13px;padding:0 6px;min-width:20px}main{padding:18px 16px 110px}.top{display:flex;justify-content:flex-end;gap:16px;font-size:14px;color:var(--soft);align-items:center;margin-bottom:6px}
+.item{grid-template-columns:minmax(0,1fr)}.item>.row{justify-content:flex-start}.login{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}.login .art{padding:28px 24px;gap:28px}.login .art img{width:34%;right:-4%;bottom:-20%}.login .art h1{font-size:28px;max-width:14ch}.fig b{font-size:30px}.fig{padding:12px 10px}
+.stack thead{display:none}.stack tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}.stack td{display:grid;grid-template-columns:130px minmax(0,1fr);border:0;padding:3px 0;text-align:left!important}.stack td::before{content:attr(data-l);color:var(--soft)}.board{grid-auto-columns:82%}}
+@media(max-width:420px){.pair{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:92px minmax(0,1fr) minmax(84px,auto)}}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+
+/* demo shell */
+#demobar{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:center;padding:6px 12px;background:#e9edff;color:#15161c;font-size:14px}
+#demobar select{width:auto;min-height:36px;padding:4px 8px;border:1px solid #b9c4f5;border-radius:8px;background:#fff}
+#demobar button{min-height:36px;padding:4px 14px;border:0;border-radius:8px;background:#2457ff;color:#fff;font-weight:600}
+</style>
+</head>
+<body>
+<div id="demobar"></div>
+<div id="app"><p class="boot">Loading your leads…</p></div>
+<dialog id="dlg" aria-labelledby="dlg-title"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const app = $('#app'), dlg = $('#dlg');
+const STAGE = { new: 'New lead', connected: 'Connected', qualified: 'Qualified', meeting: 'Meeting', proposal: 'Proposal', negotiation: 'Negotiation', won: 'Won', billing: 'Billing', paid: 'Paid', nurture: 'Nurture', lost: 'Lost' };
+const OPEN = ['new', 'connected', 'qualified', 'meeting', 'proposal', 'negotiation', 'won', 'billing'];
+const SOURCE = { ad: 'Ad campaign', website: 'Website', direct: 'Direct to the founder', referral: 'Referral', research: 'Research' };
+const KIND = { call: 'Call', whatsapp: 'WhatsApp', email: 'Email', dm: 'DM', meeting: 'Meeting' };
+const RESULT = { no_answer: 'No answer', sent: 'Message sent', spoke: 'Spoke', replied: 'They replied', meeting_done: 'Meeting done' };
+const TASKS = { followup: 'Follow up', meeting: 'Meeting', email: 'Send an email', portfolio: 'Send portfolio', proposal: 'Send the proposal', price: 'Send the price', invoice: 'Send the invoice', payment: 'Collect the payment', decide: 'Decision needed', other: 'Something else' };
+const DAY = 864e5;
+let HASH = '#/dashboard';
+const setHash = (h, quiet) => { HASH = h; if (!quiet) moved(); };
+let S = null, version = 0, details = {}, view = { who: '', source: '', campaign: '', interest: '', find: '', closed: false }, today = { who: '' };
+
+// ---------- small helpers ----------
+const toast = t => { const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('on'), 3200); };
+const user = id => S.users.find(u => u.id === id);
+const first = id => (user(id)?.name ?? 'Nobody').split(' ')[0];
+const lead = id => S.leads.find(l => l.id === id);
+const tasksOf = id => S.tasks.filter(t => t.lead_id === id);
+const nextOf = id => tasksOf(id)[0];
+const isOpen = l => OPEN.includes(l.stage);
+const now = () => Date.now();
+const startOfDay = (t = now()) => new Date(t).setHours(0, 0, 0, 0);
+const SIGN = { INR: '₹', AED: 'AED ', USD: '$', GBP: '£', EUR: '€' };
+const cash = (n, c = 'INR') => (SIGN[c] ?? c + ' ') + Number(n).toLocaleString(c === 'INR' ? 'en-IN' : 'en-US');
+const sums = list => { const m = {}; for (const [v, c] of list) if (v) m[c] = (m[c] || 0) + v; return Object.entries(m).map(([c, v]) => cash(v, c)).join(' + '); };
+const clock = d => new Date(d).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' });
+const date = d => new Date(d).toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' });
+function due(d) {
+  const t = +new Date(d), gap = Math.round((startOfDay(t) - startOfDay()) / DAY);
+  if (t < now()) { const m = Math.round((now() - t) / 6e4); return gap === 0 ? (m < 60 ? `${Math.max(m, 1)} min late` : `${Math.round(m / 60)} h late`) : `${-gap} ${gap === -1 ? 'day' : 'days'} late`; }
+  if (gap === 0) return `Today, ${clock(d)}`;
+  if (gap === 1) return `Tomorrow, ${clock(d)}`;
+  return `${date(d)}, ${clock(d)}`;
+}
+function since(d) {
+  if (!d) return 'never';
+  const m = Math.round((now() - new Date(d)) / 6e4), g = Math.round((startOfDay() - startOfDay(+new Date(d))) / DAY);
+  if (m < 60) return m < 2 ? 'just now' : `${m} min ago`;
+  return g === 0 ? `today, ${clock(d)}` : g === 1 ? 'yesterday' : `${g} days ago`;
+}
+const late = t => new Date(t.due_at) < now();
+const cold = l => isOpen(l) && l.stage !== 'new' && now() - new Date(l.last_touch_at ?? l.created_at) > S.settings.coldDays * DAY;
+const from = l => l.campaign || SOURCE[l.source];
+const heat = l => l.interest ? `<span class="tag ${l.interest === 'hot' ? 'hot' : ''}">${{ hot: 'Hot', warm: 'Warm', cold: 'Not keen' }[l.interest]}</span>` : '';
+const isoDay = (t = now()) => { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+const localInput = t => `${isoDay(t)}T${String(new Date(t).getHours()).padStart(2, '0')}:${String(new Date(t).getMinutes()).padStart(2, '0')}`;
+function at(days, hour) { const d = new Date(startOfDay() + days * DAY + 36e5); d.setHours(hour, 0, 0, 0); if (d.getDay() === 0) d.setDate(d.getDate() + 1); return +d; }
+const soon = () => { const d = new Date(now() + 2 * 36e5); d.setMinutes(0, 0, 0); return d.getHours() >= S.settings.hours.end || d.getHours() < S.settings.hours.start ? at(d.getHours() < S.settings.hours.start ? 0 : 1, S.settings.hours.start) : +d; };
+const tel = l => l.phone ? `tel:${l.phone.replace(/[^\d+]/g, '')}` : '';
+function wa(l) { let d = (l.phone ?? '').replace(/\D/g, ''); if (!d) return ''; if (d.length === 10) d = '91' + d; else if (d.length === 11 && d[0] === '0') d = '91' + d.slice(1); return `https://wa.me/${d}`; }
+const web = u => /^https?:\/\//i.test(u) ? u : `https://${u}`;
+const unpaidOf = id => S.invoices.find(i => i.lead_id === id && !i.paid_at);
+const reach = l => l.phone ? `<a class="btn" href="${esc(tel(l))}">Call</a><a class="btn" href="${esc(wa(l))}" target="_blank" rel="noopener">WhatsApp</a>` : l.email ? `<a class="btn" href="mailto:${esc(l.email)}">Email</a>` : '';
+
+// ---------- frame ----------
+async function load() {
+  S = await api('state');
+  details = {};
+}
+async function refresh() { await load(); draw(); }
+const route = () => HASH.replace(/^#\/?/, '').split('/');
+function shell(on, html) {
+  const mine = S.tasks.filter(t => t.owner_id === S.me.id && late(t)).length, nav = (id, name, n) => `<a class="nav ${on === id ? 'on' : ''}" ${on === id ? 'aria-current="page"' : ''} href="#/${id}">${name}${n ? `<span class="count" title="${n} overdue">${n}</span>` : ''}</a>`;
+  const boss = S.me.role === 'admin';
+  const alerts = S.notes.filter(n => n.urgent && !n.read_at).slice(0, 3).map(n => `<div class="banner" role="alert"><div><b>${esc(n.title)}</b>${esc(n.body)} <span>${since(n.created_at)}</span></div><div class="row"><button class="x" data-do="seen" data-id="${n.id}">Dismiss</button>${n.lead_id ? `<a class="btn" data-do="open-note" data-id="${n.id}" href="#/lead/${n.lead_id}">Open lead</a>` : ''}</div></div>`).join('');
+  app.innerHTML = `<div class="shell"><nav class="rail" aria-label="Main"><div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiBmaWxsPSIjMTUxNjFjIi8+PHBhdGggZD0iTTMyIDEwbDE5IDExdjIyTDMyIDU0IDEzIDQzVjIxeiIgZmlsbD0iIzI0NTdmZiIvPjxwYXRoIGQ9Ik0zMiAxMGwxOSAxMS0xOSAxMS0xOS0xMXoiIGZpbGw9IiM3ZjlkZmYiLz48cGF0aCBkPSJNMzIgMzJsMTktMTF2MjJMMzIgNTR6IiBmaWxsPSIjMTYzYmMwIi8+PC9zdmc+Cg==" alt="">Lead desk</div>
+    ${nav('today', 'Today', mine)}${nav('dashboard', 'Dashboard')}${nav('pipeline', 'Pipeline')}${nav('issues', 'Issues')}${boss ? nav('settings', 'Settings') : ''}
+    <div class="who">${esc(S.me.name)}<button data-do="alerts">Turn on phone alerts</button></div></nav>
+    <main><div class="top"><span>${esc(S.me.name)}</span><button class="link" data-do="alerts">Alerts</button></div>${alerts}${html}</main></div>`;
+}
+const head = (t, sub, extra = '') => `<div class="head"><div><h1>${t}</h1>${sub ? `<p>${sub}</p>` : ''}</div><div class="row">${extra}<button class="btn main" data-do="add">Add lead</button></div></div>`;
+function draw() {
+  const [r, id] = route();
+  if (r === 'join') return join(id);
+  if (!S) return login();
+  const keep = document.activeElement?.id, pos = document.activeElement?.selectionStart;
+  if (r === 'lead') drawLead(Number(id));
+  else ({ today: drawToday, dashboard: drawDash, pipeline: drawPipe, issues: drawIssues, settings: S.me.role === 'admin' ? drawSettings : drawToday }[r] ?? (S.me.role === 'admin' ? drawDash : drawToday))();
+  if (keep && $('#' + keep)) { $('#' + keep).focus(); try { $('#' + keep).setSelectionRange(pos, pos); } catch { /* not a text box */ } }
+}
+const peoplePick = (id, val, all) => `<select id="${id}" aria-label="Person"><option value="">${all}</option>${S.users.filter(u => u.active).map(u => `<option value="${u.id}" ${String(val) === String(u.id) ? 'selected' : ''}>${esc(u.name)}</option>`).join('')}</select>`;
+
+// ---------- Today ----------
+function taskItem(t) {
+  const l = lead(t.lead_id); if (!l) return '';
+  const talk = l.last_note ? `Last contact ${since(l.last_touch_at)}: ${esc(l.last_note)}` : l.purpose ? `Enquiry: ${esc(l.purpose)}` : 'No conversation yet.';
+  const isTalk = ['first_contact', 'followup', 'meeting', 'decide', 'payment'].includes(t.kind);
+  const title = t.kind === 'meeting' && late(t) ? `${esc(t.title)}. Is it done? Add notes and the next step.` : esc(t.title);
+  return `<div class="item"><div><h3><a href="#/lead/${l.id}">${esc(l.company)}</a></h3><p class="do">${title}</p>
+    <p class="ctx">${talk}</p><p class="row" style="margin-top:8px"><span class="tag ${late(t) ? 'late' : ''}">${due(t.due_at)}</span>${heat(l)}<span class="tag">${esc(from(l))}</span>${l.value ? `<span class="tag">Proposed ${cash(l.value, l.currency)}</span>` : ''}${l.tries > 1 ? `<span class="tag late">Not replying: ${l.tries} tries</span>` : ''}${today.who !== String(S.me.id) ? `<span class="sub">${esc(first(t.owner_id))}</span>` : ''}</p></div>
+    <div class="row">${isTalk ? reach(l) : ''}<button class="btn" data-do="delay" data-id="${t.id}">Delay</button>${isTalk ? `<button class="btn ${t.kind === 'payment' && unpaidOf(l.id) ? '' : 'main'}" data-do="log" data-lead="${l.id}" data-task="${t.id}">Log it</button>${t.kind === 'payment' && unpaidOf(l.id) ? `<button class="btn main" data-do="paid" data-id="${unpaidOf(l.id).id}">Paid</button>` : ''}` : t.kind === 'proposal' ? `<button class="btn main" data-do="stage" data-lead="${l.id}" data-to="proposal">Proposal sent</button>` : t.kind === 'invoice' ? `<button class="btn main" data-do="stage" data-lead="${l.id}" data-to="billing">Invoice sent</button>` : `<button class="btn main" data-do="done" data-id="${t.id}">Done</button>`}</div></div>`;
+}
+function drawToday() {
+  if (today.who === '') today.who = String(S.me.id);
+  const who = today.who === 'all' ? null : Number(today.who), list = S.tasks.filter(t => lead(t.lead_id) && (!who || t.owner_id === who));
+  const end = startOfDay() + DAY, call = list.filter(t => t.kind === 'first_contact' && lead(t.lead_id).source !== 'research');
+  const rest = list.filter(t => !call.includes(t)), over = rest.filter(late), day = rest.filter(t => !late(t) && new Date(t.due_at) < end), later = rest.filter(t => +new Date(t.due_at) >= end && +new Date(t.due_at) < end + 7 * DAY);
+  const shown = new Set([...call, ...over, ...day].map(t => t.lead_id)), quiet = S.leads.filter(l => cold(l) && !shown.has(l.id) && (!who || l.owner_id === who));
+  const group = (name, items, html) => items.length ? `<section><div class="group"><h2>${name}</h2><span class="sub">${items.length}</span></div><div class="items">${html ?? items.map(taskItem).join('')}</div></section>` : '';
+  const n = call.length + over.length + day.length;
+  shell('today', head('Today', n ? `${n} ${n === 1 ? 'thing' : 'things'} to do${over.length ? `, ${over.length} overdue` : ''}` : new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' }),
+    `<select id="today-who" aria-label="Whose list" style="width:auto">${S.users.filter(u => u.active).map(u => `<option value="${u.id}" ${String(u.id) === today.who ? 'selected' : ''}>${u.id === S.me.id ? 'My list' : esc(u.name)}</option>`).join('')}<option value="all" ${today.who === 'all' ? 'selected' : ''}>Everyone</option></select>`)
+    + (n + quiet.length ? '' : `<div class="empty"><b>Nothing is waiting for you.</b>New leads and follow-ups will appear here.</div><br>`)
+    + group('New leads: call now', call) + group('Overdue', over) + group('Due today', day)
+    + group('Going cold', quiet, quiet.map(l => `<div class="item"><div><h3><a href="#/lead/${l.id}">${esc(l.company)}</a></h3><p class="do">No contact for ${Math.floor((now() - new Date(l.last_touch_at ?? l.created_at)) / DAY)} days</p><p class="ctx">${l.last_note ? `Last spoke about: ${esc(l.last_note)}` : ''}</p></div><div class="row">${reach(l)}<button class="btn main" data-do="log" data-lead="${l.id}">Log it</button></div></div>`).join(''))
+    + group('Next 7 days', later));
+}
+
+// ---------- Dashboard ----------
+function drawDash() {
+  const open = S.leads.filter(isOpen), wait = open.filter(l => !l.first_touch_at && l.source !== 'research'), over = S.tasks.filter(late), quiet = open.filter(cold), hot = open.filter(l => l.interest === 'hot');
+  const unpaid = S.invoices.filter(i => !i.paid_at), worth = sums(open.filter(l => l.value).map(l => [l.value, l.currency]));
+  const fig = (n, t, href, bad) => `<a class="fig ${bad && n ? 'bad' : ''}" href="${href}"><b>${n}</b><span>${t}</span></a>`;
+  const max = Math.max(1, ...OPEN.map(s => open.filter(l => l.stage === s).length));
+  const mineNow = S.tasks.filter(t => t.owner_id === S.me.id && +new Date(t.due_at) < startOfDay() + DAY);
+  const camps = {}; for (const l of S.leads) (camps[from(l)] ??= []).push(l);
+  const reached = (l, s) => l.stage === 'paid' || (isOpen(l) && OPEN.indexOf(l.stage) >= OPEN.indexOf(s)), props = new Set(S.proposals.map(p => p.lead_id));
+  const month = now() - 30 * DAY, inb = S.leads.filter(l => l.source !== 'research' && +new Date(l.created_at) > month && (l.first_touch_at || new Date(l.first_due_at) < now())), quick = inb.filter(l => l.first_touch_at && new Date(l.first_touch_at) <= new Date(l.first_due_at));
+  const sent = S.proposals.filter(p => p.met_at && +new Date(p.sent_at) > month), fast = sent.filter(p => new Date(p.sent_at) - new Date(p.met_at) <= 2 * DAY);
+  const pc = (a, b) => b.length ? `${Math.round(a.length / b.length * 100)}% <span class="sub">(${a.length} of ${b.length})</span>` : '<span class="sub">No data yet</span>';
+  const meetings = S.activity.reduce((n, a) => n + a.meetings, 0), why = {}; for (const i of S.issues) (why[i.reason] ??= []).push(i);
+  shell('dashboard', head('Dashboard', worth ? `Open deals worth ${worth}` : 'All open leads at a glance')
+    + `<div class="figs">${fig(open.length, 'in the pipeline', '#/pipeline')}${fig(wait.length, 'waiting for a first call', '#/pipeline/new', 1)}${fig(hot.length, 'hot leads', '#/pipeline/hot')}${fig(over.length, 'overdue tasks', '#/today/all', 1)}${fig(quiet.length, `quiet for ${S.settings.coldDays}+ days`, '#/pipeline/cold', 1)}${fig(unpaid.length, unpaid.length ? `unpaid: ${esc(sums(unpaid.map(i => [i.amount, i.currency])))}` : 'unpaid invoices', '#/pipeline/billing', unpaid.some(i => i.due_on < isoDay()))}</div>
+    ${S.me.role === 'admin' && mineNow.length ? `<section><h2>Waiting for you</h2><div class="items">${mineNow.map(taskItem).join('')}</div></section>` : ''}
+    <div class="two"><section><h2>Pipeline by stage</h2>${OPEN.map(s => { const x = open.filter(l => l.stage === s); return `<a class="bar ${x.length ? '' : 'zero'}" href="#/pipeline"><span>${STAGE[s]}</span><i style="width:${x.length / max * 100}%"></i><span><b>${x.length}</b> ${esc(sums(x.map(l => [l.value, l.currency])))}</span></a>`; }).join('')}</section>
+    <section><h2>What keeps slowing us down</h2>${Object.keys(why).length ? `<table><thead><tr><th>Reason</th><th class="n">Times</th><th class="n">Still open</th></tr></thead><tbody>${Object.entries(why).sort((a, b) => b[1].length - a[1].length).slice(0, 6).map(([r, x]) => `<tr><td><a href="#/issues">${esc(r)}</a></td><td class="n">${x.length}</td><td class="n">${x.filter(i => !i.solved_at).length}</td></tr>`).join('')}</tbody></table>` : '<div class="empty"><b>No delays logged.</b>When a task is delayed, its reason shows here.</div>'}</section></div>
+    <section><h2>Who is handling what</h2><table class="stack"><thead><tr><th>Person</th><th class="n">Open leads</th><th class="n">Overdue</th><th>Last contact with a lead</th><th class="n">Contacts, 7 days</th><th class="n">Meetings, 7 days</th></tr></thead><tbody>${S.users.filter(u => u.active).map(u => { const a = S.activity.find(x => x.id === u.id) ?? {}, o = over.filter(t => t.owner_id === u.id).length; return `<tr><td data-l="Person"><b>${esc(u.name)}</b></td><td class="n" data-l="Open leads">${open.filter(l => l.owner_id === u.id).length}</td><td class="n ${o ? 'late-t' : ''}" data-l="Overdue">${o}</td><td data-l="Last contact">${since(a.last_at)}</td><td class="n" data-l="Contacts, 7 days">${a.contacts ?? 0}</td><td class="n" data-l="Meetings, 7 days">${a.meetings ?? 0}</td></tr>`; }).join('')}</tbody></table></section>
+    <section><h2>Leads by campaign and source</h2><table class="stack"><thead><tr><th>Source</th><th class="n">Leads</th><th class="n">Spoke</th><th class="n">Meetings</th><th class="n">Proposals</th><th class="n">Won</th><th class="n">Received</th></tr></thead><tbody>${Object.entries(camps).sort((a, b) => b[1].length - a[1].length).map(([c, x]) => `<tr><td data-l="Source">${esc(c)}</td><td class="n" data-l="Leads">${x.length}</td><td class="n" data-l="Spoke">${x.filter(l => l.last_spoke_at).length}</td><td class="n" data-l="Meetings">${x.filter(l => reached(l, 'meeting')).length}</td><td class="n" data-l="Proposals">${x.filter(l => props.has(l.id)).length}</td><td class="n" data-l="Won">${x.filter(l => reached(l, 'won')).length}</td><td class="n" data-l="Received">${esc(sums(S.invoices.filter(i => i.paid_at && x.some(l => l.id === i.lead_id)).map(i => [i.amount, i.currency]))) || '0'}</td></tr>`).join('')}</tbody></table></section>
+    <section><h2>Weekly review</h2><table><tbody><tr><td>Inbound leads contacted within ${S.settings.inboundMinutes} working minutes, last 30 days</td><td class="n">${pc(quick, inb)}</td></tr><tr><td>Proposals sent within 48 hours of the meeting, last 30 days</td><td class="n">${pc(fast, sent)}</td></tr><tr><td>Meetings held, last 7 days</td><td class="n">${meetings}</td></tr><tr><td>Open leads with no contact for ${S.settings.coldDays} days</td><td class="n">${quiet.length}</td></tr></tbody></table></section>`);
+}
+
+// ---------- Pipeline ----------
+function drawPipe() {
+  const quick = route()[1], camps = [...new Set(S.leads.map(l => l.campaign).filter(Boolean))].sort();
+  const text = view.find.trim().toLowerCase(), opt = (v, o) => Object.entries(o).map(([k, n]) => `<option value="${esc(k)}" ${v === k ? 'selected' : ''}>${esc(n)}</option>`).join('');
+  const hit = l => (!view.who || l.owner_id === Number(view.who)) && (!view.source || l.source === view.source) && (!view.campaign || l.campaign === view.campaign) && (!view.interest || l.interest === view.interest)
+    && (!text || [l.company, l.contact, l.phone, l.email, l.city].some(x => x?.toLowerCase().includes(text))) && (quick !== 'hot' || l.interest === 'hot') && (quick !== 'cold' || cold(l)) && (quick !== 'billing' || l.stage === 'billing') && (quick !== 'new' || (!l.first_touch_at && l.source !== 'research'));
+  const list = S.leads.filter(hit), stages = view.closed ? ['paid', 'nurture', 'lost'] : OPEN;
+  const name = { hot: 'Hot leads', cold: 'Leads going cold', billing: 'Billing', new: 'Waiting for a first call' }[quick] ?? 'Pipeline', n = list.filter(l => stages.includes(l.stage)).length;
+  shell('pipeline', head(name, `${n} ${view.closed ? 'closed or paused' : 'open'} ${n === 1 ? 'lead' : 'leads'}${quick ? ' · <a href="#/pipeline">Show all</a>' : ''}`)
+    + `<div class="filters"><input id="p-find" type="search" placeholder="Name, phone or city" aria-label="Search leads" value="${esc(view.find)}">${peoplePick('p-who', view.who, 'Everyone')}<select id="p-source" aria-label="Source"><option value="">All sources</option>${opt(view.source, SOURCE)}</select>${camps.length ? `<select id="p-campaign" aria-label="Campaign"><option value="">All campaigns</option>${opt(view.campaign, Object.fromEntries(camps.map(c => [c, c])))}</select>` : ''}<select id="p-interest" aria-label="Interest"><option value="">Any interest</option>${opt(view.interest, { hot: 'Hot', warm: 'Warm', cold: 'Not keen' })}</select><button class="btn" data-do="closed">${view.closed ? 'Show open leads' : 'Show paid, nurture, lost'}</button></div>
+    <div class="board">${stages.map(s => { const x = list.filter(l => l.stage === s).sort((a, b) => new Date(nextOf(a.id)?.due_at ?? 8e15) - new Date(nextOf(b.id)?.due_at ?? 8e15)); return `<div class="col"><header><span>${STAGE[s]}</span><span>${x.length}</span></header>${x.slice(0, 100).map(l => { const t = nextOf(l.id), L = t && late(t); return `<a class="card ${L ? 'late' : ''}" href="#/lead/${l.id}"><b>${esc(l.company)}</b>${l.value ? `<div>${cash(l.value, l.currency)}${l.billing === 'monthly' ? ' a month' : ''}</div>` : ''}<div>${t ? `${esc(t.title)}<br><span class="${L ? 'late-t' : 'sub'}">${due(t.due_at)}</span>` : esc(l.lost_reason ?? '')}</div><div class="foot">${heat(l)}<span>${esc(first(l.owner_id))}</span><span>Contact: ${since(l.last_touch_at)}</span></div></a>`; }).join('')}${x.length > 100 ? `<p class="sub">${x.length - 100} more. Use search to find them.</p>` : x.length ? '' : '<p class="sub">None</p>'}</div>`; }).join('')}</div>`);
+}
+
+// ---------- Lead page ----------
+async function drawLead(id) {
+  const l = lead(id);
+  if (!l) return shell('', head('Lead not found', 'It may have been deleted.'));
+  const d = details[id], tasks = tasksOf(id), i = OPEN.indexOf(l.stage), inv = S.invoices.filter(x => x.lead_id === id), iss = S.issues.filter(x => x.lead_id === id && !x.solved_at);
+  const forward = { new: [], connected: ['qualified'], qualified: ['proposal'], meeting: ['proposal'], proposal: ['negotiation', 'won'], negotiation: ['won', 'proposal'], won: ['billing'], billing: ['billing'], paid: ['billing'], nurture: ['connected'], lost: ['connected'] }[l.stage];
+  const verb = { qualified: 'Mark qualified', proposal: l.stage === 'negotiation' ? 'Send a new proposal' : 'Add the proposal', negotiation: 'They want to negotiate', won: 'Mark won', billing: l.stage === 'won' ? 'Add the invoice' : 'Add another invoice', connected: 'Reopen this lead' };
+  const yes = [l.q_need, l.q_budget, l.q_decider, l.q_timing].filter(Boolean).length;
+  const row = (k, v) => v ? `<dt>${k}</dt><dd>${v}</dd>` : '';
+  shell('pipeline', `<div class="head"><div><h1>${esc(l.company)}</h1><p>${esc([l.contact, l.city, from(l)].filter(Boolean).join(' · '))}</p></div><div class="row">${reach(l)}<button class="btn main" data-do="log" data-lead="${id}">Log contact</button></div></div>
+    ${i >= 0 || l.stage === 'paid' ? `<div class="steps">${[...OPEN, 'paid'].map((s, n) => { const c = l.stage === 'paid' ? 8 : i; return `<span class="${n < c ? 'past' : n === c ? 'now' : ''}" ${n === c ? 'aria-current="step"' : ''}>${STAGE[s]}</span>`; }).join('')}</div>` : `<p style="margin:0 0 20px"><span class="tag ${l.stage === 'lost' ? 'late' : ''}">${STAGE[l.stage]}</span> ${esc(l.lost_reason ?? '')}</p>`}
+    <div class="lead"><div>
+    ${tasks.length || i >= 0 ? `<div class="next"><h2>What happens next</h2><ul>${tasks.map(t => `<li><div><b>${esc(t.title)}</b><br><span class="${late(t) ? 'late-t' : 'sub'}">${due(t.due_at)}</span> <span class="sub">· ${esc(first(t.owner_id))}</span></div><div class="row"><button class="btn" data-do="delay" data-id="${t.id}">Delay</button><button class="btn" data-do="${t.kind === 'payment' && unpaidOf(id) ? 'paid' : t.kind === 'proposal' || t.kind === 'invoice' ? 'stage' : ['first_contact', 'meeting', 'followup'].includes(t.kind) ? 'log' : 'done'}" data-id="${t.kind === 'payment' && unpaidOf(id) ? unpaidOf(id).id : t.id}" data-task="${t.id}" data-lead="${id}" data-to="${t.kind === 'proposal' ? 'proposal' : 'billing'}">Done</button></div></li>`).join('')}</ul>
+      <div class="row">${forward.map((s, n) => `<button class="btn ${n ? '' : 'main'}" data-do="stage" data-lead="${id}" data-to="${s}">${verb[s]}</button>`).join('')}<button class="link" data-do="task" data-lead="${id}">Add a task</button></div></div>` : `<p style="margin-bottom:24px">${forward.map(s => `<button class="btn main" data-do="stage" data-lead="${id}" data-to="${s}">${verb[s]}</button>`).join('')}</p>`}
+    <section><h2>Conversation so far</h2>${d ? `<ul class="log">${d.activities.map(a => a.kind === 'system' ? `<li class="sys">${a.result === 'stage' ? `Moved to ${esc(a.note.replace(/^[a-z]+/, s => STAGE[s] ?? s))}` : a.result === 'done' ? `Done: ${esc(a.note)}` : a.result === 'delayed' ? `Delayed: ${esc(a.note)}` : esc(a.note)} · ${a.user_id ? esc(first(a.user_id)) + ', ' : ''}${since(a.created_at)}</li>`
+      : `<li><b>${KIND[a.kind]}: ${RESULT[a.result]?.toLowerCase()}</b> <span class="sub">${esc(first(a.user_id))}, ${date(a.created_at)}, ${clock(a.created_at)}</span>${a.note ? `<p>${esc(a.note)}</p>` : ''}</li>`).join('')}</ul>` : '<p class="sub">Loading…</p>'}</section></div>
+    <aside><section><h2>Details</h2><dl>${row('Interest', heat(l) || 'Not set')}${row('Handled by', esc(user(l.owner_id)?.name))}${row('Phone', esc(l.phone))}${row('Email', l.email && `<a href="mailto:${esc(l.email)}">${esc(l.email)}</a>`)}${row('Website', l.website && `<a href="${esc(web(l.website))}" target="_blank" rel="noopener noreferrer">${esc(l.website)}</a>`)}${row('Source', esc(SOURCE[l.source]))}${row('Campaign', esc(l.campaign))}${row('Segment', esc(l.segment))}${row('Needs', esc(l.purpose))}${row('Last spoke', since(l.last_spoke_at))}${row('Last tried', since(l.last_touch_at))}</dl><button class="link" data-do="edit" data-lead="${id}">Edit details</button></section>
+    <section><h2>Good fit? ${yes} of 4</h2><div class="checks">${[['q_need', 'They have a real need'], ['q_budget', 'They can pay ₹50,000 a month, or a project in lakhs'], ['q_decider', 'We talk to the decision maker'], ['q_timing', 'They want to start soon']].map(([k, t]) => `<label><input type="checkbox" id="${k}" data-do="fit" data-lead="${id}" ${l[k] ? 'checked' : ''}>${t}</label>`).join('')}</div></section>
+    ${d?.proposals.length ? `<section><h2>Proposals</h2>${d.proposals.map(p => `<p style="margin-bottom:10px"><b>${cash(p.amount, p.currency)}${p.billing === 'monthly' ? ' a month' : ''}</b> ${p.status === 'accepted' ? '<span class="tag ok">Accepted</span>' : ''}<br>${esc(p.services)}<br><span class="sub">Sent ${date(p.sent_at)}${p.expires_on ? `, valid until ${date(p.expires_on + 'T12:00')}` : ''}</span>${p.link ? `<br><a href="${esc(p.link)}" target="_blank" rel="noopener noreferrer">Open the file</a>` : ''}</p>`).join('')}</section>` : ''}
+    ${inv.length ? `<section><h2>Invoices</h2>${inv.map(x => `<p style="margin-bottom:10px"><b>${cash(x.amount, x.currency)}</b> ${x.paid_at ? '<span class="tag ok">Paid</span>' : x.due_on < isoDay() ? '<span class="tag late">Payment late</span>' : '<span class="tag">Pending</span>'}<br><span class="sub">${esc(x.number ?? '')} due ${date(x.due_on + 'T12:00')}</span>${x.paid_at ? '' : `<br><button class="link" data-do="paid" data-id="${x.id}">Mark as paid</button>`}</p>`).join('')}</section>` : ''}
+    ${iss.length ? `<section><h2>Held up by</h2>${iss.map(x => `<p style="margin-bottom:8px"><b>${esc(x.reason)}</b><br><span class="sub">${esc(x.note)}</span><br><button class="link" data-do="solve" data-id="${x.id}">Solved</button></p>`).join('')}</section>` : ''}
+    <section><h2>More</h2><div class="row"><button class="btn" data-do="issue" data-lead="${id}">Report a problem</button>${l.stage !== 'nurture' && l.stage !== 'paid' ? `<button class="btn" data-do="stage" data-lead="${id}" data-to="nurture">Pause for later</button>` : ''}${l.stage !== 'lost' && l.stage !== 'paid' ? `<button class="btn danger" data-do="stage" data-lead="${id}" data-to="lost">Mark lost</button>` : ''}${S.me.role === 'admin' ? `<button class="btn danger" data-do="delete" data-lead="${id}">Delete</button>` : ''}</div></section></aside></div>`);
+  if (!d) { try { details[id] = await api('leads/' + id); if (route()[0] === 'lead' && Number(route()[1]) === id && S) drawLead(id); } catch (e) { toast(e.message); } }
+}
+
+// ---------- Issues and settings ----------
+function drawIssues() {
+  const m = {}; for (const i of S.issues) (m[i.reason] ??= []).push(i);
+  const list = Object.entries(m).sort((a, b) => b[1].filter(i => !i.solved_at).length - a[1].filter(i => !i.solved_at).length || b[1].length - a[1].length);
+  shell('issues', head('Issues', 'What is holding leads up, and what keeps coming back') + (list.length ? list.map(([r, x]) => { const o = x.filter(i => !i.solved_at); return `<section><div class="head" style="margin-bottom:8px"><h2>${esc(r)} <span class="sub">${x.length} ${x.length === 1 ? 'time' : 'times'}, ${o.length} open</span></h2>${o.length > 1 ? `<button class="btn" data-do="solve-all" data-reason="${esc(r)}">Mark all solved</button>` : ''}</div><div class="items">${o.map(i => `<div class="item"><div><h3><a href="#/lead/${i.lead_id}">${esc(lead(i.lead_id)?.company)}</a></h3><p class="ctx">${esc(i.note)}</p><p class="sub">${esc(first(i.raised_by))}, ${since(i.raised_at)}</p></div><div class="row"><button class="btn" data-do="solve" data-id="${i.id}">Solved</button></div></div>`).join('') || '<p class="sub" style="padding:12px 0">All solved.</p>'}</div></section>`; }).join('') : '<div class="empty"><b>No problems reported.</b>When someone delays a task, they choose a reason, and it shows here.</div>'));
+}
+function drawSettings() {
+  const s = S.settings, samples = S.leads.filter(l => l.is_sample).length, num = (id, v, t) => `<label class="f">${t}<input id="${id}" name="${id}" type="number" value="${v}" required></label>`;
+  shell('settings', head('Settings', 'Logins and rules. Only you can see this page.')
+    + `<section><h2>Team logins</h2><table class="stack"><thead><tr><th>Name</th><th>Email</th><th>Status</th><th></th></tr></thead><tbody>${S.users.map(u => `<tr><td data-l="Name"><b>${esc(u.name)}</b></td><td data-l="Email" style="overflow-wrap:anywhere">${esc(u.email)}</td><td data-l="Status">${!u.active ? 'Turned off' : u.joined ? '<span class="tag ok">Can log in</span>' : '<span class="tag">Not joined yet</span>'}</td><td data-l=""><div class="row">${u.active ? `<button class="btn" data-do="link" data-id="${u.id}">${u.joined ? 'New password link' : 'Get login link'}</button>` : ''}${u.id !== S.me.id ? `<button class="btn" data-do="active" data-id="${u.id}" data-on="${u.active ? '' : 1}">${u.active ? 'Turn off' : 'Turn on'}</button>` : ''}</div></td></tr>`).join('')}</tbody></table><p style="margin-top:12px"><button class="btn" data-do="invite">Add a person</button></p></section>
+    <section style="max-width:640px"><h2>Rules</h2><form data-form="settings" style="padding:0"><div class="pair"><label class="f">New inbound leads go to${peoplePick('inboundOwner', s.inboundOwner, 'Choose').replace('<select ', '<select name="inboundOwner" required ')}</label><label class="f">Backup if nobody calls${peoplePick('backup', s.backup, 'Choose').replace('<select ', '<select name="backup" required ')}</label>${num('inboundMinutes', s.inboundMinutes, 'Minutes to first call')}${num('coldDays', s.coldDays, 'Days before a lead is going cold')}${num('start', s.hours.start, 'Work starts (hour, 0 to 23)')}${num('end', s.hours.end, 'Work ends (hour, 0 to 23)')}</div><p class="err" role="alert"></p><div><button class="btn main">Save rules</button></div></form></section>
+    <section><h2>Data</h2><div class="row"><p class="sub">In the live app you can download all leads here.</p></div></section>`);
+}
+
+// ---------- dialogs ----------
+let submit = null;
+function form(title, inner, btn, fn, hint = '') {
+  dlg.innerHTML = `<form><button type="button" class="close" data-do="close" aria-label="Close">×</button><h2 id="dlg-title" tabindex="-1" autofocus>${title}</h2>${hint ? `<p class="hint">${hint}</p>` : ''}${inner}<p class="err" role="alert"></p><div class="row"><button class="btn main">${btn}</button><button type="button" class="btn" data-do="close">Cancel</button></div></form>`;
+  submit = fn;
+  if (!dlg.open) dlg.showModal();
+  dlg.scrollTop = 0;
+}
+const data = f => Object.fromEntries(new FormData(f));
+const pick = (name, o, val, req = true) => `<div class="pick">${Object.entries(o).map(([k, t]) => `<label><input type="radio" name="${name}" value="${esc(k)}" ${val === k ? 'checked' : ''} ${req ? 'required' : ''}><span>${esc(t)}</span></label>`).join('')}</div>`;
+const field = (name, label, attr = '', small = '') => `<label class="f">${label}${small ? `<small>${small}</small>` : ''}<input id="f-${name}" name="${name}" ${attr}></label>`;
+const area = (name, label, attr = '', small = '') => `<label class="f">${label}${small ? `<small>${small}</small>` : ''}<textarea id="f-${name}" name="${name}" ${attr}></textarea></label>`;
+const people = (name, val, label) => `<label class="f">${label}<select id="f-${name}" name="${name}">${S.users.filter(u => u.active).map(u => `<option value="${u.id}" ${u.id === val ? 'selected' : ''}>${esc(u.name)}</option>`).join('')}</select></label>`;
+const curs = v => `<label class="f">Currency<select id="f-currency" name="currency">${['INR', 'AED', 'USD', 'GBP', 'EUR'].map(c => `<option ${c === v ? 'selected' : ''}>${c}</option>`).join('')}</select></label>`;
+const NEXT_WORDS = { followup: 'Call them again', meeting: 'Meeting with Asha', email: 'Send the details by email', portfolio: 'Send the portfolio', proposal: 'Send the proposal', price: 'Send the price', decide: 'Decide on the offer', other: '' };
+function nextBox(l, kind = 'followup', when = at(2, S.settings.hours.start), req = true) {
+  return `<div class="box" id="next"><label class="f">Next step${req ? '' : ' (optional)'}<select id="f-n_kind" name="n_kind">${req ? '' : '<option value="">None</option>'}${Object.keys(NEXT_WORDS).map(k => `<option value="${k}" ${k === kind ? 'selected' : ''}>${TASKS[k]}</option>`).join('')}</select></label>
+    ${field('n_title', 'In a few words', `maxlength="200" value="${esc(NEXT_WORDS[kind] ?? '')}"`)}
+    <label class="f">When<div class="row">${[['In 2 hours', soon()], ['Tomorrow', at(1, S.settings.hours.start)], ['In 3 days', at(3, S.settings.hours.start)], ['In a week', at(7, S.settings.hours.start)]].map(([t, v]) => `<button type="button" class="btn" data-do="set-when" data-v="${localInput(v)}">${t}</button>`).join('')}</div><input id="f-n_due" name="n_due" type="datetime-local" value="${localInput(when)}"></label>
+    ${people('n_owner', l.owner_id, 'Who does it')}</div>`;
+}
+const readNext = f => f.n_kind ? { kind: f.n_kind, title: f.n_title, due_at: f.n_due ? new Date(f.n_due).toISOString() : '', owner_id: Number(f.n_owner) } : undefined;
+const saved = async (msg, go) => { dlg.close(); if (go) setHash(go, true); await refresh(); toast(msg); };
+
+const act = {
+  close: () => dlg.close(),
+  'set-when': e => { $('#f-n_due').value = e.dataset.v; },
+  add() {
+    const boss = S.me.role === 'admin';
+    form('Add a lead', `${field('company', 'Company or name', 'required maxlength="200"')}<div class="pair">${field('contact', 'Contact person', 'maxlength="120"')}${field('phone', 'Phone or WhatsApp', 'type="tel" maxlength="60"')}</div>${area('purpose', 'What do they want?', 'maxlength="2000"')}
+      <fieldset><legend>Where did they come from?</legend>${pick('source', { direct: 'Direct to the founder', referral: 'Referral', ad: 'Ad', website: 'Website', research: 'Research' }, boss ? 'direct' : null)}</fieldset>${people('owner_id', S.settings.inboundOwner ?? S.me.id, 'Who should call them?')}
+      <details><summary>More details</summary><div class="pair" style="margin-top:12px">${field('email', 'Email', 'type="email"')}${field('website', 'Website', 'maxlength="300"')}${field('city', 'City')}${field('campaign', 'Campaign')}</div></details>`, 'Add lead', async f => {
+      const r = await api('leads', { ...f, owner_id: Number(f.owner_id) });
+      await saved(`Lead added. ${first(Number(f.owner_id))} has been told.`, `#/lead/${r.id}`);
+    });
+  },
+  edit(e) {
+    const l = lead(+e.dataset.lead), v = k => `value="${esc(l[k] ?? '')}"`;
+    form('Edit details', `${field('company', 'Company or name', `required ${v('company')}`)}<div class="pair">${field('contact', 'Contact person', v('contact'))}${field('phone', 'Phone or WhatsApp', `type="tel" ${v('phone')}`)}${field('email', 'Email', `type="email" ${v('email')}`)}${field('website', 'Website', v('website'))}${field('city', 'City', v('city'))}${field('campaign', 'Campaign', v('campaign'))}${field('segment', 'Segment', v('segment'))}<label class="f">Source<select id="f-source" name="source">${Object.entries(SOURCE).map(([k, t]) => `<option value="${k}" ${k === l.source ? 'selected' : ''}>${t}</option>`).join('')}</select></label></div>
+      ${area('purpose', 'What do they want?').replace('</textarea>', `${esc(l.purpose)}</textarea>`)}${people('owner_id', l.owner_id, 'Handled by')}<fieldset><legend>Interest</legend>${pick('interest', { hot: 'Hot', warm: 'Warm', cold: 'Not keen' }, l.interest, false)}</fieldset>`, 'Save', async f => { await api(`leads/${l.id}`, { ...f, owner_id: Number(f.owner_id) }); await saved('Saved.'); });
+  },
+  log(e) {
+    const l = lead(+e.dataset.lead), t = S.tasks.find(x => x.id === +e.dataset.task) ?? tasksOf(l.id).find(x => ['first_contact', 'followup'].includes(x.kind) && +new Date(x.due_at) < startOfDay() + DAY), meet = t?.kind === 'meeting', left = tasksOf(l.id).filter(x => x.id !== t?.id && x.kind !== 'first_contact' && !(x.auto && l.stage === 'new'));
+    const keep = left.length > 0;
+    form(`Log contact: ${esc(l.company)}`, `<fieldset><legend>How?</legend>${pick('kind', KIND, meet ? 'meeting' : 'call')}</fieldset><fieldset><legend>What happened?</legend>${pick('result', RESULT, meet ? 'meeting_done' : null)}</fieldset>
+      ${area('note', 'What was said?', 'maxlength="2000"', 'One line is enough. The next person reads this before calling.')}<fieldset><legend>How interested are they?</legend>${pick('interest', { hot: 'Hot', warm: 'Warm', cold: 'Not keen' }, l.interest, false)}</fieldset>
+      ${keep ? `<p class="hint">Already planned: ${esc(left[0].title)}, ${due(left[0].due_at)}.</p>` : ''}${nextBox(l, keep ? '' : meet ? 'proposal' : 'followup', meet ? at(2, 17) : undefined, !keep)}
+      <details><summary>They are not interested, or it is the wrong time</summary><div class="box" style="margin-top:10px"><fieldset><legend>Close this lead instead</legend>${pick('end', { '': 'Keep it open', nurture: 'Try again in 30 days', lost: 'Lost' }, '', false)}</fieldset>${field('reason', 'If lost, why?', 'maxlength="200" list="lost-why"')}<datalist id="lost-why"><option>Price too high<option>Too big or too small<option>No need<option>Chose another agency<option>Bad timing<option>Wrong number</datalist></div></details>`, 'Save', async f => {
+      const b = { kind: f.kind, result: f.result, note: f.note, interest: f.interest, task_id: t?.id };
+      if (f.end) b.end = { stage: f.end, reason: f.reason }; else b.next = readNext(f);
+      await api(`leads/${l.id}/log`, b); await saved('Saved. The next step is set.');
+    });
+  },
+  done(e) {
+    const t = S.tasks.find(x => x.id === +e.dataset.id), l = lead(t.lead_id), more = tasksOf(l.id).length > 1;
+    form(`Done: ${esc(t.title)}`, `${area('note', 'Anything to note? (optional)')}${nextBox(l, more ? '' : 'followup', at(3, S.settings.hours.start), !more)}`, 'Mark done', async f => { await api(`tasks/${t.id}/done`, { note: f.note, next: readNext(f) }); await saved('Done.'); }, esc(l.company));
+  },
+  delay(e) {
+    const t = S.tasks.find(x => x.id === +e.dataset.id), l = lead(t.lead_id);
+    form(`Delay: ${esc(t.title)}`, `<fieldset><legend>What is holding it up?</legend>${pick('reason', Object.fromEntries(S.reasons.map(r => [r, r])))}</fieldset>${field('note', 'More detail (optional)', 'maxlength="500"')}${field('due', 'New date', `type="datetime-local" required value="${localInput(at(1, S.settings.hours.start))}"`)}`, 'Save new date', async f => { await api(`tasks/${t.id}/delay`, { reason: f.reason, note: f.note, due_at: new Date(f.due).toISOString() }); await saved('Moved. The reason is on the Issues page.'); }, esc(l.company));
+  },
+  task(e) { const l = lead(+e.dataset.lead); form('Add a task', nextBox(l), 'Add task', async f => { await api(`leads/${l.id}/task`, readNext(f)); await saved('Task added.'); }, esc(l.company)); },
+  issue(e) { const l = lead(+e.dataset.lead); form('Report a problem', `<fieldset><legend>What is holding this lead up?</legend>${pick('reason', Object.fromEntries(S.reasons.map(r => [r, r])))}</fieldset>${field('note', 'More detail (optional)', 'maxlength="500"')}`, 'Report', async f => { await api(`leads/${l.id}/issue`, f); await saved('Reported.'); }, esc(l.company)); },
+  stage(e) {
+    const l = lead(+e.dataset.lead), to = e.dataset.to, send = async (b, m) => { await api(`leads/${l.id}/stage`, { stage: to, ...b }); await saved(m); };
+    const Q = [['q_need', 'They have a real need'], ['q_budget', 'They can pay ₹50,000 a month, or a project in lakhs'], ['q_decider', 'We talk to the decision maker'], ['q_timing', 'They want to start soon']];
+    const miss = Q.some(([k]) => !l[k]), fit = miss ? `<fieldset class="checks"><legend>Confirm all four</legend>${Q.map(([k, t]) => `<label><input type="checkbox" name="${k}" ${l[k] ? 'checked' : ''}>${t}</label>`).join('')}</fieldset>` : '';
+    const fitOf = f => miss ? Object.fromEntries(Q.map(([k]) => [k, f[k] === 'on'])) : {};
+    const forms = {
+      qualified: () => form('Mark qualified', fit + `<p class="hint">Next, the app will remind ${esc(first(l.owner_id))} to book a meeting.</p>`, 'Mark qualified', f => send(fitOf(f), 'Qualified. Now book the meeting.')),
+      proposal: () => form('Add the proposal', `${fit}<div class="pair">${field('amount', 'Amount', 'required inputmode="decimal"')}${curs(l.currency)}</div><fieldset><legend>Payment</legend>${pick('billing', { monthly: 'Every month', 'one-off': 'One time' }, l.billing)}</fieldset>${field('services', 'What is included?', 'maxlength="500"')}<div class="pair">${field('sent_on', 'Sent on', `type="date" required value="${isoDay()}" max="${isoDay()}"`)}${field('expires_on', 'Valid until', `type="date" value="${isoDay(now() + 14 * DAY)}"`)}</div>${field('link', 'Link to the file (optional)', 'type="url" placeholder="https://"')}`, 'Save proposal', f => send({ ...f, ...fitOf(f) }, 'Saved. Follow-ups are set for day 3 and day 7.')),
+      negotiation: () => form('They want to negotiate', `${fit}${area('note', 'What are they asking for?', 'required')}${nextBox(l, 'decide', at(1, 17))}`, 'Save', f => send({ note: f.note, next: readNext(f), ...fitOf(f) }, 'Saved.')),
+      won: () => form('Mark won', `${fit}${area('note', 'What was agreed? (optional)')}<p class="hint">Next, the app will remind ${esc(first(l.owner_id))} to send the invoice within 24 hours.</p>`, 'Mark won', f => send({ note: f.note, ...fitOf(f) }, 'Won. Now send the invoice.')),
+      billing: () => form('Add the invoice', `<div class="pair">${field('amount', 'Amount', `required inputmode="decimal" value="${l.value ?? ''}"`)}${curs(l.currency)}${field('sent_on', 'Sent on', `type="date" required value="${isoDay()}"`)}${field('due_on', 'Payment due by', `type="date" required value="${isoDay(now() + 7 * DAY)}"`)}</div>${field('number', 'Invoice number (optional)')}`, 'Save invoice', f => send(f, 'Saved. You will be reminded on the due date.')),
+      nurture: () => form('Pause for later', `${field('until', 'Try again on', `type="date" required value="${isoDay(now() + 30 * DAY)}" min="${isoDay(now() + DAY)}"`)}${area('note', 'Why? (optional)')}`, 'Pause', f => send(f, 'Paused. It will come back on that date.')),
+      lost: () => form('Mark lost', `<fieldset><legend>Why?</legend>${pick('reason', Object.fromEntries(['Price too high', 'No need', 'Too big or too small', 'Chose another agency', 'Never replied', 'Bad timing'].map(r => [r, r])))}</fieldset>${area('note', 'More detail (optional)')}`, 'Mark lost', f => send(f, 'Closed.')),
+      connected: () => form('Reopen this lead', nextBox(l), 'Reopen', f => send({ next: readNext(f) }, 'Reopened.')),
+    };
+    forms[to]();
+  },
+  async paid(e) { const x = S.invoices.find(i => i.id === +e.dataset.id); form('Mark as paid', `<p>${cash(x.amount, x.currency)} received from ${esc(lead(x.lead_id).company)}?</p>`, 'Yes, paid', async () => { await api(`invoices/${x.id}/paid`, {}); await saved('Payment recorded.'); }); },
+  async solve(e) { await api(`issues/${e.dataset.id}/solve`, {}); await refresh(); toast('Solved.'); },
+  async 'solve-all'(e) { await api('issues/solve', { reason: e.dataset.reason }); await refresh(); toast('All solved.'); },
+  async seen(e) { await api('notes/read', { id: +e.dataset.id }); await refresh(); },
+  'open-note'(e) { api('notes/read', { id: +e.dataset.id }).then(refresh).catch(() => {}); return true; },
+  closed() { view.closed = !view.closed; draw(); },
+  delete(e) { const l = lead(+e.dataset.lead); form('Delete this lead?', `<p>${esc(l.company)} and its whole history will be removed. This can't be undone.</p>`, 'Delete', async () => { await api(`leads/${l.id}/delete`, {}); await saved('Deleted.', '#/pipeline'); }, 'If they said no, use Mark lost instead so the reason is kept.'); },
+  clear() { form('Remove the sample leads?', '<p>This removes every lead marked as a sample. Your real leads stay.</p>', 'Remove samples', async () => { await api('samples/delete', {}); await saved('Sample leads removed.'); }); },
+  async link(e) { showLink(user(+e.dataset.id).name, (await api(`users/${e.dataset.id}/link`, {})).path); },
+  invite() { form('Add a person', field('name', 'Name', 'required') + field('email', 'Email', 'type="email" required'), 'Create login link', async f => { const r = await api('users', f); await load(); draw(); showLink(f.name, r.path); }); },
+  async active(e) { await api(`users/${e.dataset.id}/active`, { active: !!e.dataset.on }); await refresh(); },
+  async copy() { const v = $('#f-link').value; try { await navigator.clipboard.writeText(v); toast('Copied.'); } catch { $('#f-link').select(); } },
+  alerts() { toast('In the live app this turns on alerts for your phone.'); },
+};
+function showLink(name, path) {
+  form(`Login link for ${esc(name)}`, `${field('link', 'Send this to them privately', `readonly value="${esc(location.origin + path)}"`, 'It works once and expires in 7 days. Anyone with the link can set the password.')}<div><button type="button" class="btn" data-do="copy">Copy link</button></div>`, 'Done', async () => dlg.close());
+}
+
+const login = () => {}, join = () => {};
+const pageForms = {
+  async settings(f) { await api('settings', f); await refresh(); toast('Rules saved.'); },
+};
+
+// ---------- events ----------
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-do]');
+  if (!b || b.type === 'checkbox') return;
+  if (b.dataset.do === 'open-note') return void act['open-note'](b);
+  e.preventDefault();
+  try { await act[b.dataset.do](b); } catch (x) { toast(x.message); }
+});
+document.addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.target, btn = f.querySelector('.btn.main') ?? f.querySelector('button'), err = f.querySelector('.err'), kind = f.dataset.form;
+  if (err) err.textContent = '';
+  if (btn) btn.disabled = true;
+  try { await (kind ? pageForms[kind](data(f), f) : submit(data(f))); }
+  catch (x) {
+    if (err?.isConnected) { err.textContent = x.message; if (x.same) { const a = document.createElement('a'); a.href = `#/lead/${x.same.id}`; a.textContent = ' Open it'; a.onclick = () => dlg.close(); err.append(a); } err.scrollIntoView({ block: 'nearest' }); } else toast(x.message);
+  } finally { if (btn) btn.disabled = false; }
+});
+document.addEventListener('change', async e => {
+  const t = e.target;
+  if (t.dataset.do === 'fit') { try { await api(`leads/${t.dataset.lead}`, { [t.id]: t.checked }); await refresh(); } catch (x) { toast(x.message); draw(); } return; }
+  if (t.id === 'today-who') { today.who = t.value; return drawToday(); }
+  if (t.id === 'f-n_kind') { $('#f-n_title').value = NEXT_WORDS[t.value] ?? ''; return; }
+  if (t.name === 'result' && dlg.open && $('#f-n_kind')) {
+    const k = $('#f-n_kind'); if (!k.value) return;
+    const to = t.value === 'meeting_done' ? ['proposal', at(2, 17)] : t.value === 'no_answer' ? ['followup', soon()] : ['followup', at(2, S.settings.hours.start)];
+    k.value = to[0]; $('#f-n_title').value = t.value === 'no_answer' ? 'Call again' : NEXT_WORDS[to[0]]; $('#f-n_due').value = localInput(to[1]); return;
+  }
+  const m = { 'p-who': 'who', 'p-source': 'source', 'p-campaign': 'campaign', 'p-interest': 'interest' }[t.id];
+  if (m) { view[m] = t.value; drawPipe(); }
+});
+let typing;
+document.addEventListener('input', e => { if (e.target.id === 'p-find') { view.find = e.target.value; clearTimeout(typing); typing = setTimeout(draw, 200); } });
+function moved() { if (dlg.open) dlg.close(); if (S && route()[0] === 'today' && route()[1] === 'all') today.who = 'all'; draw(); window.scrollTo(0, 0); }
+
+/* Demo back end: the live app's lead rules, run in the browser on made-up data. Nothing is saved. */
+const MIN = 6e4, HR = 36e5;
+class Fail extends Error { constructor(s, m, x) { super(m); Object.assign(this, { status: s, ...x }); } }
+const B = { n: 0, v: 1, me: 1, users: [], leads: [], tasks: [], acts: [], props: [], inv: [], issues: [], notes: [], set: { hours: { start: 11, end: 19 }, inboundMinutes: 15, coldDays: 7, inboundOwner: 2, backup: 3 } };
+const nid = () => ++B.n, iso = t => new Date(t).toISOString();
+const REASONS = ['Portfolio not ready', 'Price not decided', 'Waiting for the founder', 'No matching case study', 'Team busy', 'Waiting for the client', 'Other'];
+const O8 = ['new', 'connected', 'qualified', 'meeting', 'proposal', 'negotiation', 'won', 'billing'], INB = ['ad', 'website', 'direct', 'referral'];
+const mid = (t, d, h) => { const x = new Date(t); x.setHours(0, 0, 0, 0); x.setDate(x.getDate() + d); if (x.getDay() === 0) x.setDate(x.getDate() + 1); x.setHours(h); return +x; };
+function workMinutes(t, left) {
+  const { start, end } = B.set.hours;
+  for (let g = 0; g < 40; g++) {
+    const d = new Date(t), o = new Date(t).setHours(start, 0, 0, 0), c = new Date(t).setHours(end, 0, 0, 0), nx = () => { const x = new Date(o); x.setDate(x.getDate() + 1); return +x; };
+    if (d.getDay() === 0 || t >= c) { t = nx(); continue; }
+    if (t < o) t = o;
+    if (left * MIN <= c - t) return t + left * MIN;
+    left -= (c - t) / MIN; t = nx();
+  }
+  return t;
+}
+const need = (v, w) => { const s = String(v ?? '').trim(); if (!s) throw new Fail(422, `Please add ${w}.`); return s; };
+const text = v => String(v ?? '').trim() || null;
+const num = v => { const n = Number(String(v ?? '').replace(/[,\s]/g, '')); if (!(n > 0)) throw new Fail(422, 'Please enter the amount as a number.'); return n; };
+const when = (v, w) => { const t = +new Date(v); if (!v || isNaN(t)) throw new Fail(422, `Please choose ${w}.`); return t; };
+const L = id => { const l = B.leads.find(x => x.id === id); if (!l) throw new Fail(404, 'That lead no longer exists.'); return l; };
+const act_ = (lead_id, user_id, kind, result, note, t = Date.now()) => B.acts.push({ id: nid(), lead_id, user_id, kind, result, note, created_at: iso(t) });
+const task = (lead_id, owner_id, title, kind, due, auto = false) => B.tasks.push({ id: nid(), lead_id, owner_id, title, kind, due_at: iso(due), auto });
+const drop = (id, f = () => true) => { B.tasks = B.tasks.filter(t => !(t.lead_id === id && f(t))); };
+const key = p => { const d = (p ?? '').replace(/\D/g, ''); return d.length >= 7 ? d.slice(-9) : null; };
+const same = (b, not) => B.leads.find(l => l.id !== not && ((key(b.phone) && key(l.phone) === key(b.phone)) || (text(b.email) && l.email === text(b.email).toLowerCase()) || l.company.toLowerCase() === String(b.company || b.contact || '').trim().toLowerCase()));
+const note = (user_id, lead_id, title, body, urgent) => B.notes.unshift({ id: nid(), user_id, lead_id, title, body, urgent: !!urgent, created_at: iso(Date.now()), read_at: null });
+const addNext = (l, n) => task(l.id, Number(n.owner_id) || l.owner_id, need(n.title, 'the next step'), n.kind || 'followup', when(n.due_at, 'a date for the next step'));
+const rule = l => { if ([...O8, 'nurture'].includes(l.stage) && !B.tasks.some(t => t.lead_id === l.id)) throw new Fail(422, 'Add the next step and its date before saving, so this lead is not forgotten.', { code: 'next_required' }); };
+const go = (l, s) => { l.stage = s; l.stage_at = iso(Date.now()); };
+
+function createLead(b, user) {
+  const company = text(b.company) ?? text(b.contact); if (!company) throw new Fail(422, 'Please add a company or a name.');
+  const dup = same(b); if (dup) throw new Fail(409, `${dup.company} is already in the app.`, { same: { id: dup.id, company: dup.company } });
+  const inb = INB.includes(b.source), t = Date.now(), owner = Number(b.owner_id) || B.set.inboundOwner, due = inb ? workMinutes(t, B.set.inboundMinutes) : mid(t, 2, B.set.hours.end);
+  const l = { id: nid(), company, contact: text(b.contact), phone: text(b.phone), email: text(b.email)?.toLowerCase() ?? null, website: text(b.website), city: text(b.city), segment: text(b.segment), source: b.source, campaign: text(b.campaign), purpose: text(b.purpose), stage: 'new', interest: b.interest || null, owner_id: owner, value: null, currency: 'INR', billing: 'monthly', q_need: false, q_budget: false, q_decider: false, q_timing: false, lost_reason: null, stage_at: iso(t), first_due_at: iso(due), first_touch_at: null, last_touch_at: null, last_spoke_at: null, tries: 0, is_sample: false, created_at: iso(t) };
+  B.leads.push(l); act_(l.id, user, 'system', 'created', `Lead added.${l.purpose ? ' ' + l.purpose : ''}`);
+  task(l.id, owner, inb ? 'Call now: new lead' : 'Make first contact', 'first_contact', due);
+  if (inb) { note(owner, l.id, `New lead: ${company}`, `From ${l.campaign || { ad: 'an ad', website: 'the website', direct: 'the founder', referral: 'a referral' }[l.source]}. Connect with them now.`, true); }
+  return l;
+}
+function setStage(l, b, me) {
+  const to = b.stage, t = Date.now(), H = B.set.hours.start, day = s => { if (!s) throw new Fail(422, 'Please choose the date.'); return s; };
+  if (['qualified', 'proposal', 'negotiation', 'won'].includes(to)) {
+    const q = ['q_need', 'q_budget', 'q_decider', 'q_timing'];
+    if (q.some(k => !(b[k] === undefined ? l[k] : b[k] === true))) throw new Fail(422, 'Confirm all four answers first: need, budget, decision maker and timing.', { code: 'qualify' });
+    q.forEach(k => { l[k] = true; });
+  }
+  const amount = ['proposal', 'billing'].includes(to) ? num(b.amount) : 0, why = to === 'lost' ? need(b.reason, 'why this lead was lost') : null;
+  if (to === 'paid' && !B.inv.some(i => i.lead_id === l.id)) throw new Fail(422, 'Add the invoice before marking it as paid.');
+  drop(l.id, x => x.auto); let extra = '';
+  if (to === 'qualified' && !b.next) task(l.id, l.owner_id, 'Book a meeting', 'followup', mid(t, 2, H), true);
+  if (to === 'proposal') {
+    const sent = b.sent_on ? +new Date(b.sent_on + 'T12:00') : t;
+    B.props.push({ id: nid(), lead_id: l.id, services: text(b.services), amount, currency: b.currency, billing: b.billing, sent_at: iso(sent), expires_on: b.expires_on || null, link: text(b.link), status: 'sent' });
+    Object.assign(l, { value: amount, currency: b.currency, billing: b.billing }); drop(l.id, x => x.kind === 'proposal');
+    task(l.id, l.owner_id, 'Follow up on the proposal (day 3)', 'followup', mid(sent, 3, H), true); task(l.id, l.owner_id, 'Follow up on the proposal (day 7)', 'followup', mid(sent, 7, H), true); task(l.id, 1, 'No decision yet: make a new offer or close it', 'decide', mid(sent, 8, H), true);
+    extra = `: ${b.currency} ${amount.toLocaleString('en-IN')} ${b.billing}`;
+  }
+  if (to === 'negotiation' && !b.next) task(l.id, l.owner_id, 'Check in on the offer', 'followup', mid(t, 3, H), true);
+  if (to === 'won') { const p = B.props.filter(x => x.lead_id === l.id).pop(); if (p) p.status = 'accepted'; task(l.id, l.owner_id, 'Send the invoice', 'invoice', t + DAY, true); }
+  if (to === 'billing') {
+    if (day(b.due_on) < day(b.sent_on)) throw new Fail(422, 'The due date is before the invoice date.');
+    B.inv.push({ id: nid(), lead_id: l.id, number: text(b.number), amount, currency: b.currency, sent_on: b.sent_on, due_on: b.due_on, paid_at: null }); drop(l.id, x => x.kind === 'invoice');
+    B.inv.filter(i => i.lead_id === l.id && !i.paid_at).forEach(i => task(l.id, l.owner_id, `Collect the payment${i.number ? ` for invoice ${i.number}` : ''}`, 'payment', +new Date(i.due_on + 'T00:00') + H * HR, true));
+    extra = `: ${b.currency} ${amount.toLocaleString('en-IN')}`;
+  }
+  if (to === 'paid' || to === 'lost' || to === 'nurture') drop(l.id);
+  if (to === 'nurture') task(l.id, l.owner_id, 'Try them again', 'followup', b.until ? +new Date(b.until + 'T00:00') + H * HR : mid(t, 30, H), true);
+  if (why) extra = `: ${why}`;
+  if (b.next && !['paid', 'lost', 'nurture'].includes(to)) addNext(l, b.next);
+  go(l, to); l.lost_reason = why; act_(l.id, me, 'system', 'stage', `${to}${extra}${text(b.note) ? '. ' + b.note : ''}`); rule(l);
+}
+function logContact(l, b, me) {
+  const spoke = ['spoke', 'replied', 'meeting_done'].includes(b.result), n = spoke ? need(b.note, 'one line on what was said') : text(b.note), t = iso(Date.now());
+  if (!KIND[b.kind] || !RESULT[b.result]) throw new Fail(422, 'Choose how you contacted them and what happened.');
+  act_(l.id, me, b.kind, b.result, n); l.first_touch_at ??= t; l.last_touch_at = t; if (spoke) { l.last_spoke_at = t; l.tries = 0; } else l.tries++; if (b.interest) l.interest = b.interest;
+  drop(l.id, x => x.kind === 'first_contact' || x.id === Number(b.task_id));
+  if (b.end) return setStage(l, b.end, me);
+  if (b.next) addNext(l, b.next);
+  const at = [...O8, 'paid'].indexOf(l.stage); let to = null;
+  if (b.result === 'meeting_done' || b.next?.kind === 'meeting') { if (at < 3) to = 'meeting'; } else if (spoke && at < 1) to = 'connected';
+  if (to) { go(l, to); l.lost_reason = null; act_(l.id, me, 'system', 'stage', to); drop(l.id, x => x.auto); }
+  rule(l);
+}
+/* every change is all or nothing, like the live database */
+const tx = fn => { const copy = structuredClone(B); try { const r = fn(); B.v++; return r; } catch (e) { Object.assign(B, copy); throw e; } };
+
+async function api(path, x) {
+  const [a, b1, c] = path.split('/'), id = Number(b1) || 0, me = B.me, ok = { ok: true };
+  if (x === undefined) {
+    if (a === 'leads') return structuredClone({ activities: B.acts.filter(y => y.lead_id === id).sort((p, q) => q.created_at.localeCompare(p.created_at) || q.id - p.id), proposals: B.props.filter(y => y.lead_id === id).reverse() });
+    const wk = iso(Date.now() - 7 * DAY);
+    return structuredClone({ me: B.users.find(u => u.id === me), users: B.users, tasks: [...B.tasks].sort((p, q) => p.due_at.localeCompare(q.due_at)), issues: [...B.issues].sort((p, q) => q.raised_at.localeCompare(p.raised_at)), invoices: B.inv, settings: B.set, reasons: REASONS, vapid: '', notes: B.notes.filter(n => n.user_id === me || n.demo),
+      leads: [...B.leads].sort((p, q) => q.created_at.localeCompare(p.created_at)).map(l => { const n = B.acts.filter(y => y.lead_id === l.id && y.kind !== 'system' && y.note).sort((p, q) => q.created_at.localeCompare(p.created_at))[0]; return { ...l, last_note: n?.note ?? null, last_kind: n?.kind, last_by: n?.user_id }; }),
+      activity: B.users.map(u => { const m = B.acts.filter(y => y.user_id === u.id && y.kind !== 'system'), r = m.filter(y => y.created_at > wk); return { id: u.id, last_at: m.map(y => y.created_at).sort().pop() ?? null, contacts: r.length, meetings: r.filter(y => y.result === 'meeting_done').length }; }),
+      proposals: B.props.map(p => ({ lead_id: p.lead_id, sent_at: p.sent_at, status: p.status, met_at: B.acts.filter(y => y.lead_id === p.lead_id && y.result === 'meeting_done' && y.created_at <= p.sent_at).map(y => y.created_at).sort().pop() ?? null })) });
+  }
+  return tx(() => {
+    if (a === 'leads' && !b1) return { id: createLead(x, me).id };
+    if (a === 'leads') {
+      const l = L(id);
+      if (!c) {
+        const m = { ...l, ...x }; if (!text(m.company)) throw new Fail(422, 'Please add a company or a name.'); const d = same(m, id); if (d) throw new Fail(409, `These details already belong to ${d.company}.`, { same: { id: d.id } });
+        const old = l.owner_id, owner = Number(x.owner_id) || old; for (const k of Object.keys(x)) if (k in l && k !== 'id') l[k] = typeof x[k] === 'string' ? text(x[k]) : x[k]; l.owner_id = owner;
+        if (owner !== old) { B.tasks.forEach(t => { if (t.lead_id === id && t.owner_id === old) t.owner_id = owner; }); act_(id, me, 'system', 'assigned', `Given to ${B.users.find(u => u.id === owner).name}`); }
+      }
+      if (c === 'log') logContact(l, x, me); if (c === 'stage') setStage(l, x, me); if (c === 'task') addNext(l, x);
+      if (c === 'issue') B.issues.push({ id: nid(), lead_id: id, reason: need(x.reason, 'a reason'), note: text(x.note), raised_by: me, raised_at: iso(Date.now()), solved_at: null });
+      if (c === 'delete') for (const k of ['tasks', 'acts', 'props', 'inv', 'issues', 'notes', 'leads']) B[k] = B[k].filter(y => (k === 'leads' ? y.id : y.lead_id) !== id);
+      return ok;
+    }
+    if (a === 'tasks') {
+      const t = B.tasks.find(y => y.id === id); if (!t) throw new Fail(404, 'That task is already closed.'); const l = L(t.lead_id);
+      if (c === 'done') { if (t.kind === 'first_contact') throw new Fail(422, 'Log the call or message instead, so the team can see what happened.'); drop(l.id, y => y.id === id); act_(l.id, me, 'system', 'done', `${t.title}${text(x.note) ? '. ' + x.note : ''}`); if (x.next) addNext(l, x.next); rule(l); }
+      if (c === 'delay') { const d = when(x.due_at, 'the new date'); if (d < Date.now()) throw new Fail(422, 'The new date must be in the future.'); const r = need(x.reason, 'the reason for the delay'); t.due_at = iso(d); B.issues.push({ id: nid(), lead_id: l.id, reason: r, note: text(x.note) ?? t.title, raised_by: me, raised_at: iso(Date.now()), solved_at: null }); act_(l.id, me, 'system', 'delayed', `${t.title}. ${r}${text(x.note) ? ': ' + x.note : ''}`); }
+      return ok;
+    }
+    if (a === 'invoices') { const i = B.inv.find(y => y.id === id), l = L(i.lead_id); i.paid_at = iso(Date.now()); act_(l.id, me, 'system', 'paid', `Payment received: ${i.currency} ${i.amount.toLocaleString('en-IN')}`); if (l.stage === 'billing') { if (!B.inv.some(y => y.lead_id === l.id && !y.paid_at)) setStage(l, { stage: 'paid' }, me); else drop(l.id, y => y.kind === 'payment' && y.title.includes(i.number ?? '\0')); } return ok; }
+    if (a === 'issues') { B.issues.forEach(i => { if (!i.solved_at && (b1 === 'solve' ? i.reason === x.reason : i.id === id)) i.solved_at = iso(Date.now()); }); return ok; }
+    if (a === 'notes') { B.notes.forEach(n => { if (!x.id || n.id === x.id) n.read_at ??= iso(Date.now()); }); return ok; }
+    if (a === 'settings') { const s = Number(x.start), e = Number(x.end); if (!(e > s)) throw new Fail(422, 'The end hour must be after the start hour.'); B.set = { hours: { start: s, end: e }, inboundMinutes: Number(x.inboundMinutes), coldDays: Number(x.coldDays), inboundOwner: Number(x.inboundOwner), backup: Number(x.backup) }; return ok; }
+    if (a === 'users' && c === 'active') { B.users.find(u => u.id === id).active = !!x.active; return ok; }
+    throw new Fail(422, 'That part is switched off in this demo.');
+  });
+}
+
+/* made-up team and leads; phone numbers are from the range reserved for fiction */
+function seed() {
+  B.users = [['Asha Verma', 'admin'], ['Neha Kulkarni', 'member'], ['Karan Sethi', 'member']].map(([name, role], i) => ({ id: i + 1, name, email: name.split(' ')[0].toLowerCase() + '@example.com', role, active: true, joined: true })); B.n = 10;
+  const A = 1, M = 2, V = 3, t0 = Date.now(), ago = d => t0 - d * DAY, q4 = { q_need: true, q_budget: true, q_decider: true, q_timing: true };
+  let p = 100;
+  const add = o => {
+    const l = { id: nid(), contact: null, phone: `+1 202 555 0${++p}`, email: null, website: null, city: null, segment: null, source: 'ad', campaign: null, purpose: null, stage: 'new', interest: null, owner_id: M, value: null, currency: 'INR', billing: 'monthly', q_need: false, q_budget: false, q_decider: false, q_timing: false, lost_reason: null, tries: 0, is_sample: true, created_at: iso(ago(o.age)), stage_at: iso(ago(o.at ?? o.age)), ...o.lead };
+    const log = o.log ?? [], sp = log.filter(x => ['spoke', 'replied', 'meeting_done'].includes(x[3])), T = x => x ? iso(ago(x[0])) : null;
+    Object.assign(l, { first_touch_at: T(log[0]), last_touch_at: T(log[log.length - 1]), last_spoke_at: T(sp[sp.length - 1]), first_due_at: iso(ago(o.age) + (o.late ? .25 : 20) * HR) });
+    B.leads.push(l); act_(l.id, null, 'system', 'created', `Lead added. ${l.purpose ?? ''}`, ago(o.age)); log.forEach(([d, w, k, r, n]) => act_(l.id, w, k, r, n, ago(d)));
+    (o.tasks ?? []).forEach(([a, k, d, w]) => task(l.id, w ?? l.owner_id, a, k, d));
+    if (o.prop) B.props.push({ id: nid(), lead_id: l.id, services: o.prop[0], amount: l.value, currency: l.currency, billing: l.billing, sent_at: iso(ago(o.prop[1])), expires_on: isoDay(t0 + 10 * DAY), link: null, status: o.prop[2] ?? 'sent' });
+    if (o.inv) B.inv.push({ id: nid(), lead_id: l.id, number: o.inv[0], amount: l.value, currency: l.currency, sent_on: isoDay(ago(o.inv[1])), due_on: isoDay(ago(o.inv[2])), paid_at: o.inv[3] != null ? iso(ago(o.inv[3])) : null });
+    (o.issues ?? []).forEach(([r, n, d, s]) => B.issues.push({ id: nid(), lead_id: l.id, reason: r, note: n, raised_by: l.owner_id, raised_at: iso(ago(d)), solved_at: s ? iso(ago(s)) : null }));
+    return l;
+  };
+  const hot = add({ age: .004, lead: { company: 'Coral Bay Business Setup', contact: 'Imran Qureshi', city: 'Sharjah', campaign: 'Campaign A', purpose: 'Wants more enquiries for company formation.', interest: 'hot' }, tasks: [['Call now: new lead', 'first_contact', t0 + 9 * MIN]] });
+  note(M, hot.id, 'New lead: Coral Bay Business Setup', 'From Campaign A. Connect with them now.', true); B.notes[0].demo = true;
+  add({ age: .3, late: true, lead: { company: 'Lotus Skin Clinic', contact: 'Dr. Nisha Shah', city: 'Mumbai', source: 'website', purpose: 'Asked for a new website and Instagram ads.', tries: 1 }, log: [[.1, M, 'call', 'no_answer', null]], tasks: [['Call again', 'followup', t0 - HR]] });
+  add({ age: 11, at: 9, lead: { company: 'Greenfield Pet Foods', contact: 'Arjun Rao', city: 'Pune', campaign: 'Campaign B', stage: 'connected', interest: 'warm', q_need: true, purpose: 'Sells in 40 stores and wants to sell online.' }, log: [[9, M, 'call', 'spoke', 'Interested in Meta ads. Asked to see work for a similar brand.']], tasks: [['Send the pet food portfolio', 'portfolio', ago(6)]], issues: [['Portfolio not ready', 'No online store portfolio to share', 6]] });
+  add({ age: 5, at: 3, lead: { company: 'Juniper Home Decor', contact: 'Ritika Bansal', city: 'Jaipur', campaign: 'Campaign B', stage: 'connected', interest: 'warm', q_need: true, purpose: 'Needs product photos and a catalogue site.' }, log: [[4.9, M, 'whatsapp', 'sent', null], [3, M, 'call', 'spoke', 'Wants to start after the sale season. Asked for rough pricing.']], tasks: [['Send the price', 'price', mid(t0, 1, 12)]] });
+  add({ age: 6, at: 2, lead: { company: 'Northstar Overseas Education', contact: 'Priya Nair', city: 'Kochi', source: 'referral', stage: 'qualified', interest: 'hot', ...q4, purpose: 'Needs student leads before the next intake.' }, log: [[5.8, M, 'call', 'spoke', 'Budget is about 75,000 a month. The founder decides.']], tasks: [['Book a meeting with Asha', 'followup', mid(t0, 1, 11)]] });
+  add({ age: 8, at: 1, lead: { company: 'Amber Tea Company', contact: 'Karan Gill', city: 'Ludhiana', source: 'direct', stage: 'meeting', interest: 'hot', ...q4, purpose: 'Messaged the founder on WhatsApp about organic social.' }, log: [[7.9, M, 'whatsapp', 'replied', 'Shared their Instagram and asked for a call.'], [1, A, 'meeting', 'meeting_done', 'Wants reels and performance ads. Asked for two options.']], tasks: [['Send the proposal', 'proposal', mid(t0, 1, 17), V]], issues: [['Price not decided', 'Two package prices needed', 1]] });
+  add({ age: 15, at: 4, lead: { company: 'Harbour Accountants', contact: 'Omar Khalid', city: 'Ajman', campaign: 'Campaign A', stage: 'proposal', interest: 'warm', owner_id: V, value: 3500, currency: 'AED', ...q4, tries: 2, purpose: 'Wants a stronger LinkedIn and Google presence.' }, log: [[14.9, V, 'call', 'spoke', 'Current agency is slow to reply.'], [5.5, A, 'meeting', 'meeting_done', 'Liked the audit. Wants a monthly plan.'], [3, V, 'whatsapp', 'sent', 'Shared the proposal.'], [1, V, 'call', 'no_answer', null]], prop: ['Organic social and Google ads', 4], tasks: [['Follow up on the proposal (day 3)', 'followup', ago(1)], ['Follow up on the proposal (day 7)', 'followup', mid(t0, 3, 11)]] });
+  add({ age: 20, at: 3, lead: { company: 'Brickline Interiors', contact: 'Sneha Joshi', city: 'Mumbai', campaign: 'Campaign C', stage: 'negotiation', interest: 'hot', value: 180000, billing: 'one-off', ...q4, purpose: 'Website rebuild with a lead form.' }, log: [[19.9, M, 'call', 'spoke', 'Website is five years old.'], [10, A, 'meeting', 'meeting_done', 'Agreed on scope. Price felt high.'], [3, M, 'call', 'spoke', 'Will sign if we split the payment in two.']], prop: ['Website rebuild', 9], tasks: [['Decide: allow two payments?', 'decide', t0 + 2 * HR, A]], issues: [['Waiting for the founder', 'Needs a yes on split payment', 3], ['Price not decided', 'Scope changed after the meeting', 9, 8]] });
+  add({ age: 24, at: 1, lead: { company: 'Fernhill Yoga Studio', contact: 'Maya Iyer', city: 'Bengaluru', source: 'website', stage: 'won', interest: 'hot', owner_id: V, value: 60000, ...q4, purpose: 'Booking website and monthly ads.' }, log: [[23.9, V, 'call', 'spoke', 'Wants online class bookings.'], [15, A, 'meeting', 'meeting_done', 'Agreed on a three month start.'], [1, V, 'call', 'spoke', 'Said yes. Wants to begin next week.']], prop: ['Booking website and ads', 14, 'accepted'], tasks: [['Send the invoice', 'invoice', t0 + 5 * HR]] });
+  add({ age: 32, at: 9, lead: { company: 'Skyline Visa Services', contact: 'Fatima Noor', city: 'Ras Al Khaimah', source: 'referral', stage: 'billing', interest: 'hot', value: 4000, currency: 'AED', ...q4, purpose: 'Meta ads for visa packages.' }, log: [[31.9, V, 'call', 'spoke', 'Came through an existing client.'], [22, A, 'meeting', 'meeting_done', 'Ready to start.'], [5, V, 'email', 'sent', 'Invoice sent.']], prop: ['Paid social', 21, 'accepted'], inv: ['S-101', 9, 2], tasks: [['Collect the payment for invoice S-101', 'payment', ago(2), V]] });
+  add({ age: 45, at: 6, lead: { company: 'Blue Kite Travels', contact: 'Sameer Anand', city: 'Goa', campaign: 'Campaign A', stage: 'paid', interest: 'hot', owner_id: V, value: 90000, billing: 'one-off', ...q4, purpose: 'Holiday package landing page.' }, log: [[44.9, V, 'call', 'spoke', 'Needs it before the season.'], [38, A, 'meeting', 'meeting_done', 'Scope agreed.'], [6, V, 'call', 'spoke', 'Confirmed the payment.']], prop: ['Landing page', 37, 'accepted'], inv: ['S-098', 20, 8, 6] });
+  add({ age: 28, at: 12, lead: { company: 'Oakline Furniture', contact: 'Vivek Malhotra', city: 'Delhi', campaign: 'Campaign C', stage: 'lost', lost_reason: 'Chose another agency', interest: 'warm', purpose: 'Instagram management.' }, log: [[27.5, M, 'call', 'spoke', 'Comparing three agencies.'], [12, M, 'call', 'spoke', 'Went with a local team.']] });
+  B.me = 1;
+}
+seed();
+
+/* one more enquiry on demand, to show what the app does by itself */
+const COMING = [['Palm Grove Dental', 'Dr. Anita Rao', 'Nashik', 'website', null, 'Needs more appointment requests from Google.'], ['Silverline Movers', 'Rakesh Jha', 'Hyderabad', 'ad', 'Campaign B', 'Wants daily enquiries for house shifting.'], ['Tidewater Foods', 'Leena Thomas', 'Chennai', 'referral', null, 'Launching a snack brand and needs a website.']];
+let came = 0;
+async function arrive() {
+  const c = COMING[came++ % COMING.length], n = came > COMING.length ? ` ${came}` : '';
+  tx(() => { createLead({ company: c[0] + n, contact: c[1], city: c[2], source: c[3], campaign: c[4], purpose: c[5], phone: `+1 202 555 0${150 + came}`, interest: 'hot' }, null); B.notes[0].demo = true; });
+  await refresh(); window.scrollTo(0, 0); toast('The enquiry is assigned, timed and on the call list.');
+}
+const people3 = () => { $('#demobar').innerHTML = `<span>Demo, sample data</span><label>View as <select id="as">${B.users.map(u => `<option value="${u.id}" ${u.id === B.me ? 'selected' : ''}>${esc(u.name.split(' ')[0])}, ${u.role === 'admin' ? 'founder' : 'sales'}</option>`).join('')}</select></label><button id="arrive">Send a new enquiry</button>`; };
+document.addEventListener('change', async e => { if (e.target.id !== 'as') return; B.me = Number(e.target.value); today.who = ''; setHash(B.me === 1 ? '#/dashboard' : '#/today', true); await refresh(); });
+document.addEventListener('click', e => {
+  if (e.target.id === 'arrive') return void arrive();
+  const a = e.target.closest('a[href]'); if (!a) return; const h = a.getAttribute('href');
+  if (h.startsWith('#/')) { e.preventDefault(); setHash(h); }
+  else { e.preventDefault(); toast(/^tel:/.test(h) ? 'In the live app this starts the call.' : /wa\.me/.test(h) ? 'In the live app this opens WhatsApp with the lead.' : /^mailto:/.test(h) ? 'In the live app this opens an email.' : 'Switched off in this demo.'); }
+});
+
+people3();
+load().then(draw);
+setInterval(() => { if (!document.hidden && !dlg.open && ['today', 'dashboard'].includes(route()[0]) && !document.activeElement?.matches('select,input')) refresh(); }, 30000);
+
+}</script>
+</body>
+</html>

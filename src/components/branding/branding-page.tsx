@@ -6,89 +6,45 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
 import './branding.css';
-import { ANATOMY, FAMILIES, GLYPHS, MAIL, MANIFESTO, NAV, PROCESS, SWATCHES, TOUCHPOINTS } from './branding-data';
-import { createForgeScene } from './scenes/forge-scene';
+import { ANATOMY, FAMILIES, GLYPHS, HERO_RING, HERO_TUNNEL, MAIL, MANIFESTO, NAV, PROCESS, SWATCHES, TOUCHPOINTS } from './branding-data';
+import { createSixScene } from './scenes/six-scene';
 import { createAnatomyScene } from './scenes/anatomy-scene';
 import { createTouchScene } from './scenes/touch-scene';
+import BrandingWork from './work';
+import { Cursor, Swap } from './ui';
+import Reader from './work/reader';
+import { FLYER_ROWS, PROJECTS, type Piece } from './work/work-data';
 import CaseStudies from '@/components/common/case-studies';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
-const ORANGE = '#0070B8';
-
 type Lenis = { stop: () => void; start: () => void; scrollTo: (y: number | string | HTMLElement, o?: object) => void };
 const getLenis = () => (window as Window & { __lenis?: Lenis }).__lenis;
 
-// Text that re-animates letter by letter whenever it changes
-function Swap({ text, className = '' }: { text: string; className?: string }) {
-  let n = 0;
-  return (
-    <span className={`block overflow-hidden pb-[0.12em] ${className}`} aria-live="polite">
-      <span key={text} className="block">
-        {text.split(' ').map((w, wi) => (
-          <span key={wi} className="inline-block whitespace-nowrap">
-            {w.split('').map((ch) => (
-              <span key={n} className="br-swap-ch inline-block" style={{ animationDelay: `${n++ * 18}ms` }}>{ch}</span>
-            ))}
-            {' '}
-          </span>
-        ))}
-      </span>
-    </span>
-  );
+// Everything we made for the client behind a piece on the hero ring, opened at that piece
+function heroWork(i: number): { title: string; pieces: Piece[]; start: number } {
+  const { src, open } = HERO_RING[i];
+  const project = PROJECTS.find((p) => p.id === open);
+  const pieces = project
+    ? [...project.art.map(({ src: s, label }) => ({ src: s, label })), ...project.more]
+    : FLYER_ROWS.find((r) => r.title === open)!.pieces;
+  return { title: project?.name ?? open, pieces, start: Math.max(0, pieces.findIndex((p) => p.src === src)) };
 }
 
-// Cursor: a ring that trails the pointer and fills with a label over [data-cursor] elements
-function Cursor() {
-  const ref = useRef<HTMLDivElement>(null);
-  const labelRef = useRef<HTMLSpanElement>(null);
-  useEffect(() => {
-    if (!window.matchMedia('(pointer: fine)').matches) return;
-    const el = ref.current!;
-    document.documentElement.classList.add('br-cursor-on');
-    gsap.set(el, { xPercent: -50, yPercent: -50, opacity: 0 });
-    const x = gsap.quickTo(el, 'x', { duration: 0.4, ease: 'power3' });
-    const y = gsap.quickTo(el, 'y', { duration: 0.4, ease: 'power3' });
-    let label = '';
-    const move = (e: PointerEvent) => {
-      x(e.clientX);
-      y(e.clientY);
-      const t = (e.target as HTMLElement).closest?.('[data-cursor], a, button') as HTMLElement | null;
-      const next = t ? t.dataset.cursor ?? '·' : '';
-      if (next !== label) {
-        label = next;
-        if (labelRef.current) labelRef.current.textContent = next === '·' ? '' : next;
-        const size = next ? (next === '·' ? 46 : 96) : 18;
-        gsap.to(el, {
-          width: size, height: size,
-          backgroundColor: next && next !== '·' ? ORANGE : 'rgba(0, 112, 184,0)',
-          borderColor: next && next !== '·' ? 'rgba(0, 112, 184,0)' : ORANGE,
-          duration: 0.45, ease: 'expo.out',
-        });
-      }
-      gsap.to(el, { opacity: 1, duration: 0.3 });
-    };
-    const leave = () => gsap.to(el, { opacity: 0, duration: 0.3 });
-    window.addEventListener('pointermove', move, { passive: true });
-    document.addEventListener('pointerleave', leave);
-    return () => {
-      document.documentElement.classList.remove('br-cursor-on');
-      window.removeEventListener('pointermove', move);
-      document.removeEventListener('pointerleave', leave);
-    };
-  }, []);
-  return (
-    <div ref={ref} aria-hidden className="pointer-events-none fixed left-0 top-0 z-[200] hidden h-[18px] w-[18px] items-center justify-center rounded-full border-[1.5px] border-[#0070B8] font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-white [@media(pointer:fine)]:flex">
-      <span ref={labelRef} />
-    </div>
-  );
-}
+// A headline word split into letters; they thin out under the cursor (see the hero effect)
+const Letters = ({ text }: { text: string }) => (
+  <span className="br-hl-in block" aria-label={text}>
+    {text.split('').map((c, i) => <span key={i} className="br-wch" aria-hidden>{c}</span>)}
+  </span>
+);
 
 const mix = (a: string, b: string, t: number) => gsap.utils.interpolate(a, b, t) as string;
 
 export default function BrandingPage() {
   const rootRef = useRef<HTMLDivElement>(null);
-  const forgeMount = useRef<HTMLDivElement>(null);
+  const sixMount = useRef<HTMLDivElement>(null);
+  const pieceLabel = useRef<HTMLDivElement>(null);
+  const sixScene = useRef<ReturnType<typeof createSixScene>>(null);
   const anatomyMount = useRef<HTMLDivElement>(null);
   const touchMount = useRef<HTMLDivElement>(null);
   const procTrack = useRef<HTMLDivElement>(null);
@@ -98,6 +54,8 @@ export default function BrandingPage() {
   const [layer, setLayer] = useState(-1);
   const [family, setFamily] = useState(0);
   const [touch, setTouch] = useState(0);
+  const [piece, setPiece] = useState(-1);
+  const [view, setView] = useState<ReturnType<typeof heroWork> | null>(null);
 
   useLayoutEffect(() => {
     const root = rootRef.current!;
@@ -125,17 +83,26 @@ export default function BrandingPage() {
       ctx = gsap.context(() => {
         const q = gsap.utils.selector(root);
 
-        // ================= 1 · Hero: the brand forge =================
+        // ================= 1 · Hero: work circling an obsidian 6 =================
         let capTl: gsap.core.Timeline | null = null;
-        const forge = forgeMount.current
-          ? createForgeScene(forgeMount.current, {
+        const six = sixMount.current
+          ? createSixScene(sixMount.current, {
             reduced,
-            onFrame: (p) => capTl?.progress(gsap.utils.clamp(0, 1, (p - 0.72) / 0.16)),
+            ring: HERO_RING,
+            tunnel: HERO_TUNNEL,
+            label: pieceLabel.current,
+            onFocus: setPiece,
+            onOpen: (i) => setView(heroWork(i)),
+            onFrame: (p) => capTl?.progress(gsap.utils.clamp(0, 1, (p - 0.84) / 0.12)),
           })
           : null;
-        if (forge) scenes.push(forge);
+        sixScene.current = six;
+        if (six) scenes.push(six);
+        const cinematic = !!six && !reduced;
+        // The flight ends inside the 6, on the colour the next section starts with
+        if (cinematic) (root.querySelector('.br-hero') as HTMLElement).dataset.bgEnd = '#19183A';
 
-        // Intro: the ink curtain lifts, particles stream in, headline lines rise out of their masks
+        // Intro: the ink curtain lifts, the 6 spins up, work fans out around it, headline rises
         gsap.set(q('.br-hl-in'), { yPercent: 115, rotate: 4 });
         gsap.set(q('.br-hero-fade'), { y: 24, opacity: 0 });
         const intro = { v: reduced ? 1 : 0 };
@@ -143,7 +110,7 @@ export default function BrandingPage() {
           .to(q('.br-curtain-t'), { yPercent: -100, duration: reduced ? 0.01 : 1.1, ease: 'expo.inOut' }, 0.15)
           .to(q('.br-curtain-b'), { yPercent: 100, duration: reduced ? 0.01 : 1.1, ease: 'expo.inOut' }, 0.15)
           .to(q('.br-curtain-mark'), { scale: 0.6, opacity: 0, duration: 0.6, ease: 'power3.in' }, 0)
-          .to(intro, { v: 1, duration: reduced ? 0.01 : 2.6, onUpdate: () => forge?.setIntro(intro.v) }, 0.5)
+          .to(intro, { v: 1, duration: reduced ? 0.01 : 2.4, ease: 'power2.out', onUpdate: () => six?.setIntro(intro.v) }, 0.45)
           .to(q('.br-hl-in'), { yPercent: 0, rotate: 0, duration: 1.4, stagger: 0.1 }, 0.75)
           .to(q('.br-hero-fade'), { y: 0, opacity: 1, duration: 1, stagger: 0.08 }, 1.05)
           .add(() => {
@@ -152,28 +119,81 @@ export default function BrandingPage() {
             gsap.set(q('.br-curtain'), { display: 'none' });
           }, 1.1);
 
-        // Pinned forge: the headline leaves line by line as the particles gather into the mark,
-        // a figure caption marks the finished monogram, then the burst clears the centre for the
-        // caption (synced to the scene's smoothed progress so it never sits on top of the mark).
-        gsap.set(q('.br-cap-line'), { yPercent: 115 });
-        capTl = gsap.timeline({ paused: true })
-          .to(q('.br-cap-line'), { yPercent: 0, stagger: 0.14, duration: 0.7, ease: 'power3.out' }, 0)
-          .fromTo(q('.br-cap'), { scale: 0.9, letterSpacing: '0.04em' }, { scale: 1, letterSpacing: '-0.02em', duration: 1, ease: 'power2.out' }, 0);
-        gsap.timeline({
-          scrollTrigger: {
-            trigger: '.br-hero', start: 'top top', end: '+=220%', pin: true, scrub: true,
-            onUpdate: (s) => forge?.setProgress(s.progress),
-          },
-        })
-          .to(q('.br-hl-in'), { yPercent: -135, rotate: 0, opacity: 0, stagger: 0.06, ease: 'power2.in', duration: 0.3 }, 0.04)
-          .to(q('.br-hero-out'), { y: -24, opacity: 0, ease: 'none', duration: 0.25 }, 0.02)
-          .fromTo(q('.br-fig'), { opacity: 0, y: 16 }, { opacity: 1, y: 0, ease: 'power2.out', duration: 0.12 }, 0.46)
-          .to(q('.br-fig'), { opacity: 0, y: -10, ease: 'power2.in', duration: 0.08 }, 0.64)
-          .to({}, { duration: 0.28 }, 0.72);
-        gsap.fromTo(q('.br-cap'), { y: 0, opacity: 1 }, {
-          y: () => -innerHeight * 0.15, opacity: 0, ease: 'power1.in', immediateRender: false,
-          scrollTrigger: { trigger: '.br-manifesto', start: 'top bottom', end: 'top 35%', scrub: true },
-        });
+        // Pinned flight: headline leaves, "Look closer." flanks the 6, then the camera goes through it.
+        // The closing caption is synced to the scene's smoothed progress so it never covers a piece.
+        if (cinematic) {
+          gsap.set(q('.br-cap-line'), { yPercent: 115 });
+          capTl = gsap.timeline({ paused: true })
+            .to(q('.br-cap-line'), { yPercent: 0, stagger: 0.14, duration: 0.7, ease: 'power3.out' }, 0)
+            .fromTo(q('.br-cap'), { scale: 0.9 }, { scale: 1, duration: 1, ease: 'power2.out' }, 0);
+          // Wrappers, not .br-hl-in / .br-hero-fade, so a scroll during the intro cannot fight it
+          gsap.timeline({
+            scrollTrigger: {
+              trigger: '.br-hero', start: 'top top', end: '+=340%', pin: true, scrub: true,
+              onUpdate: (s) => six?.setProgress(s.progress),
+            },
+          })
+            .to(q('.br-hl-line'), { yPercent: -60, opacity: 0, stagger: 0.025, ease: 'power2.in', duration: 0.11 }, 0.01)
+            .to(q('.br-hero-out'), { y: -24, autoAlpha: 0, ease: 'none', duration: 0.09 }, 0.01)
+            .fromTo(q('.br-look-a'), { x: 60, y: 0, opacity: 0 }, { x: 0, opacity: 1, ease: 'power2.out', duration: 0.1 }, 0.22)
+            .fromTo(q('.br-look-b'), { x: -60, y: 0, opacity: 0 }, { x: 0, opacity: 1, ease: 'power2.out', duration: 0.1 }, 0.25)
+            .to(q('.br-look-a'), { x: () => -innerWidth * 0.3, opacity: 0, ease: 'power2.in', duration: 0.1 }, 0.42)
+            .to(q('.br-look-b'), { x: () => innerWidth * 0.3, opacity: 0, ease: 'power2.in', duration: 0.1 }, 0.42)
+            .to({}, { duration: 0.48 }, 0.52);
+          gsap.fromTo(q('.br-cap'), { y: 0, opacity: 1 }, {
+            y: () => -innerHeight * 0.15, opacity: 0, ease: 'power1.in', immediateRender: false,
+            scrollTrigger: { trigger: '.br-manifesto', start: 'top bottom', end: 'top 35%', scrub: true },
+          });
+        } else {
+          gsap.set(q('.br-cap'), { display: 'none' });
+        }
+
+        // Headline letters lose weight near the cursor and fill back in as it leaves
+        if (fine && !reduced) {
+          const hero = root.querySelector('.br-hero') as HTMLElement;
+          const letters = q('.br-wch').map((el) => ({ el: el as HTMLElement, x: 0, y: 0, w: 900 }));
+          const mouse = { x: -9999, y: -9999 };
+          const measure = () => {
+            const box = hero.getBoundingClientRect();
+            letters.forEach((l) => {
+              const r = l.el.getBoundingClientRect();
+              l.x = r.left + r.width / 2 - box.left;
+              l.y = r.top + r.height / 2 - box.top;
+            });
+          };
+          let measured = false;
+          const onMove = (e: PointerEvent) => {
+            if (intro.v < 1 || scrollY > innerHeight * 0.3) {
+              mouse.x = -9999;
+              return;
+            }
+            if (!measured) {
+              measured = true;
+              measure();
+            }
+            mouse.x = e.clientX;
+            mouse.y = e.clientY;
+          };
+          const onResize = () => (measured = false);
+          const tick = () => {
+            const reach = innerWidth * 0.13;
+            letters.forEach((l) => {
+              const near = gsap.utils.clamp(0, 1, 1 - Math.hypot(mouse.x - l.x, mouse.y - l.y) / reach);
+              const want = 900 - near * near * (3 - 2 * near) * 680;
+              if (Math.abs(want - l.w) < 1) return;
+              l.w += (want - l.w) * 0.14;
+              l.el.style.fontVariationSettings = `"wght" ${l.w.toFixed(0)}`;
+            });
+          };
+          window.addEventListener('pointermove', onMove, { passive: true });
+          window.addEventListener('resize', onResize);
+          gsap.ticker.add(tick);
+          cleanups.push(() => {
+            window.removeEventListener('pointermove', onMove);
+            window.removeEventListener('resize', onResize);
+            gsap.ticker.remove(tick);
+          });
+        }
 
         // ================= 2 · Manifesto: liquid fills rising inside outlined words =================
         {
@@ -440,7 +460,6 @@ export default function BrandingPage() {
         // next one's as the next section climbs from the bottom of the screen to the middle.
         {
           const secs = q('[data-bg]');
-          const cap = root.querySelector('.br-cap') as HTMLElement | null;
           let lastBg = '';
           const update = () => {
             const vh = innerHeight;
@@ -458,8 +477,6 @@ export default function BrandingPage() {
               lastBg = col;
               root.style.backgroundColor = col;
             }
-            forge?.setDark(cur === 0 ? t : 1);
-            if (cap) cap.style.color = cur === 0 ? mix('#19183A', '#FFFFFF', t) : '#FFFFFF';
           };
           ScrollTrigger.create({ start: 0, end: 'max', onUpdate: update, onRefresh: update });
           update();
@@ -547,12 +564,12 @@ export default function BrandingPage() {
     <div ref={rootRef} className="br-root relative w-full overflow-x-clip bg-[#FCEBE0] font-sans text-[#19183A]">
       <Cursor />
 
-      {/* Intro curtain: two ink halves part to reveal the forge */}
+      {/* Intro curtain: two ink halves part to reveal the 6 */}
       <div className="br-curtain pointer-events-none fixed inset-0 z-[150]" aria-hidden>
         <div className="br-curtain-t absolute inset-x-0 top-0 h-1/2 bg-[#19183A]" />
         <div className="br-curtain-b absolute inset-x-0 bottom-0 h-1/2 bg-[#19183A]" />
         <div className="br-curtain-mark absolute inset-0 flex items-center justify-center font-display text-[18vw] font-black leading-none text-[#FFFFFF] md:text-[9vw]">
-          O<span className="text-[#0070B8]">6</span>
+          O<span className="text-[#4FB2EA]">6</span>
         </div>
       </div>
 
@@ -580,55 +597,66 @@ export default function BrandingPage() {
           {NAV.map((n) => (
             <Link key={n.href} href={n.href} onClick={() => setMenuOpen(false)}>{n.label}</Link>
           ))}
-          <span className="font-serif font-normal italic text-[#0070B8]">Branding</span>
+          <span className="font-serif font-normal italic text-[#4FB2EA]">Branding</span>
         </nav>
         <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm opacity-70">
-          {[['Anatomy', '.br-anatomy'], ['Colour', '.br-colour'], ['Process', '.br-process'], ['Contact', '.br-cta']].map(([l, s]) => (
+          {[['Projects', '.br-projects'], ['Company profiles', '.br-profiles'], ['Magazines', '.br-mags'], ['Flyers', '.br-flyers'], ['Process', '.br-process'], ['Contact', '.br-cta']].map(([l, s]) => (
             <button key={s} type="button" onClick={() => goTo(s)}>{l}</button>
           ))}
         </div>
       </div>
 
       <main className="relative z-[1]">
-        {/* 1 — Hero: brand forge */}
+        {/* 1 — Hero: client work circling an obsidian 6 */}
         <section data-bg="#FCEBE0" className="br-hero relative h-[100svh] overflow-hidden">
-          <div ref={forgeMount} className="absolute inset-0" aria-hidden data-cursor="Push" />
-          <div className="br-hero-out pointer-events-none absolute inset-x-0 top-20 z-10 flex items-start justify-between px-5 md:top-24 md:px-10">
-            <p className={`br-hero-fade ${label} flex items-center gap-3 text-[#052D69]`}>
-              <span className="h-2 w-2 rounded-full bg-brand-grad" /> Brand identity studio
-            </p>
-            <p className={`br-hero-fade ${label} hidden text-right text-[#052D69] md:block`}>Strategy · Identity · Systems</p>
+          <div className="absolute inset-0 bg-brand-hero" aria-hidden />
+          <div ref={sixMount} className="absolute inset-0 touch-pan-y select-none" aria-hidden data-cursor="" />
+          <div ref={pieceLabel} className="br-piece pointer-events-none absolute left-0 top-0 z-20 whitespace-nowrap rounded-full bg-[#19183A] px-4 py-2 text-sm text-white opacity-0" aria-hidden>
+            {piece >= 0 && <><span className="font-semibold">{HERO_RING[piece].client}</span><span className="ml-2 text-white/70">{HERO_RING[piece].label}</span></>}
           </div>
-          <div className="pointer-events-none relative z-10 flex h-full flex-col justify-end px-5 pb-8 md:px-10 md:pb-12">
-            <h1 className="font-display text-[15vw] font-black uppercase leading-[0.9] tracking-[-0.04em] md:text-[8.4vw]">
-              <span className="block overflow-hidden pb-[0.04em]"><span className="br-hl-in block">Brands</span></span>
-              <span className="block overflow-hidden pb-[0.04em]"><span className="br-hl-in block">people</span></span>
-              <span className="block overflow-hidden pb-[0.06em]">
+          <div className="pointer-events-none relative z-10 flex h-full flex-col justify-end px-5 pb-7 md:px-10 md:pb-7">
+            <h1 className="font-display text-[14.5vw] font-black uppercase leading-[0.9] tracking-[-0.04em] md:text-[min(8vw,15vh)]">
+              <span className="br-hl-line block overflow-hidden pb-[0.04em]"><Letters text="Brands" /></span>
+              <span className="br-hl-line block overflow-hidden pb-[0.04em]"><Letters text="people" /></span>
+              <span className="br-hl-line block overflow-hidden pb-[0.06em]">
                 <span className="br-hl-in block font-serif font-normal normal-case italic tracking-[-0.03em] text-[#0070B8]">remember.</span>
               </span>
             </h1>
-            <div className="br-hero-out mt-6 flex flex-col gap-5 md:mt-8 md:flex-row md:items-end md:justify-between">
-              <p className="br-hero-fade max-w-md text-base leading-relaxed text-[#19183A]/75 md:text-lg">
+            <div className="br-hero-out mt-5 flex flex-col gap-5 md:mt-6 md:max-w-[38vw]">
+              <p className="br-hero-fade max-w-md text-base leading-relaxed text-[#19183A]/80 md:text-lg">
                 We shape scattered ideas into one clear identity: a strategy, a mark and a system that hold together everywhere.
               </p>
-              <div className={`br-hero-fade ${label} !mb-0 hidden items-center gap-3 text-[#052D69] md:flex`}>
-                <span className="relative block h-12 w-px overflow-hidden bg-[#052D69]/20"><span className="br-scroll-line absolute inset-0 bg-brand-grad" /></span>
-                Scroll to forge
+              <div className="br-hero-fade">
+                <button type="button" data-magnetic onClick={() => goTo('.br-kit')} className="pointer-events-auto w-fit rounded-full bg-[#19183A] px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#0070B8]">See the projects</button>
               </div>
             </div>
+            <ul className="br-hero-out br-index pointer-events-auto mt-8 hidden justify-between border-t border-[#19183A]/20 pt-3 lg:flex" aria-label="Clients" onPointerLeave={() => sixScene.current?.ask(-1)}>
+              {HERO_RING.map((c, i) => (
+                <li key={c.client} className="br-hero-fade">
+                  <button
+                    type="button" data-on={piece === i || undefined}
+                    onPointerEnter={() => sixScene.current?.ask(i)} onFocus={(e) => e.currentTarget.matches(':focus-visible') && sixScene.current?.ask(i)} onBlur={() => sixScene.current?.ask(-1)}
+                    onClick={() => setView(heroWork(i))}
+                  >
+                    {c.client}
+                  </button>
+                </li>
+              ))}
+            </ul>
           </div>
-          <p className={`br-fig ${label} pointer-events-none absolute inset-x-0 bottom-[14%] z-10 text-center text-[#052D69] opacity-0 md:bottom-[16%]`}>
-            Fig. 01 — Noise, given a shape
+          <p className="pointer-events-none absolute inset-0 z-10 font-serif text-[15vw] italic leading-none text-[#0070B8] md:text-[4.2vw]">
+            <span className="br-look-a absolute inset-x-0 top-[27%] text-center opacity-0 md:inset-x-auto md:right-[66.5%] md:top-1/2 md:-mt-[0.55em]">Look</span>{' '}
+            <span className="br-look-b absolute inset-x-0 bottom-[29%] text-center opacity-0 md:inset-x-auto md:bottom-auto md:left-[66.5%] md:top-1/2 md:-mt-[0.55em]">closer.</span>
           </p>
-          <div className="br-cap pointer-events-none absolute inset-x-0 top-1/2 z-10 -translate-y-1/2 px-5 text-center font-display text-[10vw] font-black uppercase leading-[1] md:text-[6vw]">
+          <div className="br-cap pointer-events-none absolute inset-x-0 top-1/2 z-10 -translate-y-1/2 px-5 text-center font-display text-[10vw] font-black uppercase leading-[1] tracking-[-0.03em] text-white md:text-[6vw]">
             <span className="block overflow-hidden pb-[0.06em]"><span className="br-cap-line block">Noise in.</span></span>
-            <span className="block overflow-hidden pb-[0.08em]"><span className="br-cap-line block font-serif font-normal normal-case italic text-[#0070B8]">Character out.</span></span>
+            <span className="block overflow-hidden pb-[0.08em]"><span className="br-cap-line block font-serif font-normal normal-case italic text-[#4FB2EA]">Character out.</span></span>
           </div>
         </section>
 
         {/* 2 — Manifesto */}
         <section data-bg="#19183A" className="br-manifesto relative px-5 py-[20vh] text-[#FFFFFF] md:px-10">
-          <p className={`${label} text-[#0070B8]`}>(01) What we believe</p>
+          <p className={`${label} text-[#4FB2EA]`}>(01) What we believe</p>
           <p className="br-manifesto-text font-display text-[9.4vw] font-black uppercase leading-[1.06] tracking-[-0.03em] md:text-[5.4vw]">
             {MANIFESTO.map((m, i) => (
               <span key={i}>
@@ -646,7 +674,7 @@ export default function BrandingPage() {
               ['System', 'Guidelines, templates and assets so the brand stays consistent as you grow.'],
             ].map(([t, b], i) => (
               <div key={t} className="br-pillar border-t border-[#FFFFFF]/15 pt-6">
-                <span className="font-mono text-xs text-[#0070B8]">0{i + 1}</span>
+                <span className="font-mono text-xs text-[#4FB2EA]">0{i + 1}</span>
                 <h3 className="mb-2 mt-3 text-2xl font-bold">{t}</h3>
                 <p className="text-[#FFFFFF]/65">{b}</p>
               </div>
@@ -729,9 +757,9 @@ export default function BrandingPage() {
         <section data-bg="#19183A" className="br-typewrap relative text-[#FFFFFF]">
           <div className="br-type relative flex h-[100svh] flex-col overflow-hidden px-5 pt-20 md:flex-row md:items-center md:px-10 md:pt-0">
             <div className="relative z-10 md:w-[34%]">
-              <p className={`${label} text-[#0070B8]`}>(04) Typography</p>
+              <p className={`${label} text-[#4FB2EA]`}>(04) Typography</p>
               <h2 className="br-split mb-6 font-display text-[9vw] font-black uppercase leading-[0.95] tracking-[-0.03em] md:text-[3.4vw]">
-                Type with a <span className="font-serif font-normal normal-case italic text-[#0070B8]">point of view.</span>
+                Type with a <span className="font-serif font-normal normal-case italic text-[#4FB2EA]">point of view.</span>
               </h2>
               <div className="flex items-end gap-6 border-t border-[#FFFFFF]/15 pt-4">
                 <div className="min-w-0 flex-1">
@@ -747,7 +775,7 @@ export default function BrandingPage() {
               <div className="br-vel relative h-[46vw] w-full overflow-hidden md:h-[30vw]" style={{ transformOrigin: '50% 60%' }}>
                 <div className="br-roll absolute inset-x-0 top-0" style={{ height: `${FAMILIES.length * 100}%` }}>
                   {FAMILIES.map((f, i) => (
-                    <div key={f.name} className={`flex items-center justify-center leading-none ${f.cls} ${i % 2 ? 'text-[#0070B8]' : 'text-[#FFFFFF]'}`} style={{ height: `${100 / FAMILIES.length}%` }}>
+                    <div key={f.name} className={`flex items-center justify-center leading-none ${f.cls} ${i % 2 ? 'text-[#4FB2EA]' : 'text-[#FFFFFF]'}`} style={{ height: `${100 / FAMILIES.length}%` }}>
                       <span className="text-[40vw] leading-[0.8] tracking-[-0.04em] md:text-[24vw]">Aa</span>
                     </div>
                   ))}
@@ -793,27 +821,31 @@ export default function BrandingPage() {
           <ul className="sr-only">{TOUCHPOINTS.map((t) => <li key={t.title}>{t.title}: {t.body}</li>)}</ul>
         </section>
 
-        {/* 7 — Process: a self-drawing path through five steps */}
+        {/* 7 — The real work: kit, projects, profiles, magazines, flyers, profile setup */}
+        <BrandingWork />
+        {view && <Reader {...view} onClose={() => setView(null)} />}
+
+        {/* 8 — Process: a self-drawing path through five steps */}
         <section data-bg="#052D69" className="br-process relative px-5 pb-[18vh] pt-[18vh] text-white md:px-10">
           <div className="mb-16 md:mb-10 md:text-center">
-            <p className={`${label} text-[#0070B8]`}>(06) Process</p>
+            <p className={`${label} text-[#4FB2EA]`}>(12) Process</p>
             <h2 className="br-split mx-auto max-w-4xl font-display text-[9vw] font-black uppercase leading-[0.95] tracking-[-0.03em] md:text-[4.6vw]">
-              From noise <span className="font-serif font-normal normal-case italic text-[#0070B8]">to name.</span>
+              From noise <span className="font-serif font-normal normal-case italic text-[#4FB2EA]">to name.</span>
             </h2>
           </div>
           <div ref={procTrack} className="relative h-[230vh] md:h-[260vh]">
             <svg ref={procSvg} className="pointer-events-none absolute inset-0 h-full w-full overflow-visible" aria-hidden>
-              <path ref={procPath} fill="none" stroke="#0070B8" strokeWidth="3" strokeLinecap="round" />
+              <path ref={procPath} fill="none" stroke="#4FB2EA" strokeWidth="3" strokeLinecap="round" />
             </svg>
             <div className="br-pdot pointer-events-none absolute left-0 top-0 z-10 h-5 w-5 rounded-full bg-brand-grad shadow-[0_0_0_8px_rgba(0, 112, 184,0.2)]" aria-hidden />
             {PROCESS.map((s, i) => (
               <div key={s.title}>
-                <div className="br-node absolute z-[5] h-4 w-4 rounded-full border-2 border-[#0070B8] bg-[#052D69]" aria-hidden />
+                <div className="br-node absolute z-[5] h-4 w-4 rounded-full border-2 border-[#4FB2EA] bg-[#052D69]" aria-hidden />
                 <div
                   className={`br-step absolute left-14 right-0 md:w-[36%] ${i % 2 ? 'md:left-auto md:right-[32%] md:text-right' : 'md:left-[32%] md:right-auto'}`}
                   style={{ top: `${((i + 0.5) / PROCESS.length) * 100}%`, marginTop: '-1.6rem' }}
                 >
-                  <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#0070B8]">Step 0{i + 1} · {s.out}</span>
+                  <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#4FB2EA]">Step 0{i + 1} · {s.out}</span>
                   <h3 className="mt-2 font-display text-[9vw] font-black uppercase leading-none md:text-[3.4vw]">{s.title}</h3>
                   <p className={`mt-3 max-w-sm text-white/70 ${i % 2 ? 'md:ml-auto' : ''}`}>{s.body}</p>
                 </div>
@@ -824,10 +856,10 @@ export default function BrandingPage() {
 
         <CaseStudies current="/branding" />
 
-        {/* 8 — CTA + footer */}
-        <section data-bg="#0070B8" className="br-cta relative flex min-h-[100svh] flex-col justify-between overflow-hidden px-5 pb-8 pt-[18vh] md:px-10">
+        {/* 9 — CTA + footer */}
+        <section data-bg="#FCEBE0" className="br-cta relative flex min-h-[100svh] flex-col justify-between overflow-hidden px-5 pb-8 pt-[18vh] md:px-10">
           <div>
-            <p className={`${label} text-[#19183A]`}>(07) Ready when you are</p>
+            <p className={`${label} text-[#19183A]`}>(13) Ready when you are</p>
             <h2 className="br-cta-title font-display text-[13.5vw] font-black uppercase leading-[0.88] tracking-[-0.04em] md:text-[9.4vw]">
               Let&apos;s build your brand.
             </h2>

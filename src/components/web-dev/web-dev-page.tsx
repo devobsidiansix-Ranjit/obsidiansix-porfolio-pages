@@ -28,6 +28,7 @@ const NAV = [
   { href: '/meta-ads', label: 'Meta ads' },
   { href: '/google-ads', label: 'Google ads' },
   { href: '/personal-branding', label: 'Personal branding' },
+  { href: '/ai-automation', label: 'AI' },
 ];
 const MAIL = 'mailto:info@obsidiansix.com?subject=New%20website%20project';
 

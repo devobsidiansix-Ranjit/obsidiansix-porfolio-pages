@@ -1,9 +1,9 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { createStage, damp, smooth } from './stage';
-import { boxFace, cardBack, cardFront, phoneScreen, shadowTexture, signFace, toteFace } from './art';
+import { photo, postScreen, shadowTexture } from './art';
 
-// Touchpoints: one identity applied to five real objects standing on a turntable.
+// Touchpoints: five pieces of real client work standing on a turntable.
 // Scroll turns the table so each object swings to the front, grows and turns to face you.
 
 export function createTouchScene(mount: HTMLElement, opts: { reduced: boolean; onActive?: (i: number) => void }) {
@@ -64,16 +64,19 @@ export function createTouchScene(mount: HTMLElement, opts: { reduced: boolean; o
   const std = (map: THREE.Texture | null, color = '#ffffff', rough = 0.55) =>
     new THREE.MeshStandardMaterial({ map, color, roughness: rough, metalness: 0, envMapIntensity: 0.55 });
   const inkMat = std(null, '#19183A', 0.4);
-  const orangeMat = std(null, '#0070B8', 0.5);
-  const creamMat = std(null, '#EDE4D3', 0.8);
+  const paper = std(null, '#F4F1EA', 0.8);
+  // A flat printed piece: paper edges, artwork front and back
+  const slab = (w: number, h: number, d: number, front: THREE.Material, back: THREE.Material) =>
+    new THREE.Mesh(new THREE.BoxGeometry(w, h, d), [paper, paper, paper, paper, front, back]);
 
   const builders: (() => THREE.Object3D)[] = [
-    // Business cards: a pair, front and back
+    // Visiting cards: a pair, front and back
     () => {
       const g = new THREE.Group();
-      const geo = new THREE.BoxGeometry(1.9, 1.09, 0.025);
-      const a = new THREE.Mesh(geo, [creamMat, creamMat, creamMat, creamMat, std(cardFront(), '#fff', 0.35), std(cardBack(), '#fff', 0.45)]);
-      const b = new THREE.Mesh(geo, [creamMat, creamMat, creamMat, creamMat, std(cardBack(), '#fff', 0.45), std(cardFront(), '#fff', 0.35)]);
+      const front = std(photo('altus/card-a'), '#fff', 0.35);
+      const back = std(photo('altus/card-back'), '#fff', 0.35);
+      const a = slab(1.9, 1.12, 0.025, front, back);
+      const b = slab(1.9, 1.12, 0.025, back, front);
       a.rotation.set(-0.12, 0, 0.08);
       a.position.set(0.05, 0.1, 0.12);
       b.rotation.set(0.1, 0, -0.18);
@@ -81,52 +84,41 @@ export function createTouchScene(mount: HTMLElement, opts: { reduced: boolean; o
       g.add(a, b);
       return g;
     },
-    // Packaging: a box with printed faces
+    // Door hanger
     () => {
-      const front = std(boxFace('front'));
-      const side = std(boxFace('side'));
-      const top = std(boxFace('top'));
-      const m = new THREE.Mesh(new RoundedBoxGeometry(1.35, 1.35, 1.35, 3, 0.03), [side, side, top, top, front, front]);
-      m.rotation.x = 0.12;
+      const face = std(photo('ten/door'), '#fff', 0.5);
+      const m = slab(0.86, 2.09, 0.03, face, face);
+      m.rotation.z = -0.06;
       return m;
     },
-    // Signage: a round blade sign on a bracket
+    // Stamp: the impression on a round card
     () => {
       const g = new THREE.Group();
-      const face = std(signFace(), '#fff', 0.4);
-      const disk = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.85, 0.07, 64), [orangeMat, face, face]);
+      const disk = new THREE.Mesh(new THREE.CylinderGeometry(0.98, 0.98, 0.07, 64), [inkMat, paper, paper]);
       disk.rotation.x = Math.PI / 2;
-      disk.position.y = -0.15;
-      const arm = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.06, 1.0), inkMat);
-      arm.position.set(0, 0.88, -0.25);
-      arm.rotation.x = Math.PI / 2;
-      const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.36, 8), inkMat);
-      rod.position.set(0, 0.79, 0);
-      g.add(disk, arm, rod);
+      const ink = new THREE.MeshBasicMaterial({ map: photo('wealthix/stamp'), transparent: true });
+      const a = new THREE.Mesh(new THREE.PlaneGeometry(1.74, 1.74), ink);
+      a.position.z = 0.037;
+      const b = a.clone();
+      b.position.z = -0.037;
+      b.rotation.y = Math.PI;
+      g.add(disk, a, b);
       return g;
     },
-    // Phone: the app screen
+    // Phone: a product post on screen
     () => {
       const g = new THREE.Group();
       const body = new THREE.Mesh(new RoundedBoxGeometry(1.0, 2.05, 0.1, 4, 0.12), std(null, '#19183A', 0.25));
-      const screen = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 1.87), new THREE.MeshBasicMaterial({ map: phoneScreen() }));
+      const screen = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 1.87), new THREE.MeshBasicMaterial({ map: postScreen('flyers/star-05') }));
       screen.position.z = 0.052;
       g.add(body, screen);
       return g;
     },
-    // Tote bag
+    // Magazine: cover and back page
     () => {
-      const g = new THREE.Group();
-      const face = std(toteFace(), '#fff', 0.9);
-      const bag = new THREE.Mesh(new THREE.BoxGeometry(1.45, 1.6, 0.08), [creamMat, creamMat, creamMat, creamMat, face, face]);
-      bag.position.y = -0.2;
-      const hGeo = new THREE.TorusGeometry(0.36, 0.035, 12, 48, Math.PI);
-      const h1 = new THREE.Mesh(hGeo, inkMat);
-      h1.position.set(0, 0.6, 0.03);
-      const h2 = new THREE.Mesh(hGeo, inkMat);
-      h2.position.set(0, 0.6, -0.03);
-      g.add(bag, h1, h2);
-      return g;
+      const m = slab(1.35, 1.91, 0.06, std(photo('docs/ab-magazine/01'), '#fff', 0.45), std(photo('docs/ab-magazine/09'), '#fff', 0.45));
+      m.rotation.z = 0.05;
+      return m;
     },
   ];
 

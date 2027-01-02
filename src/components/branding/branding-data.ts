@@ -6,9 +6,30 @@ export const NAV = [
   { href: '/meta-ads', label: 'Meta ads' },
   { href: '/google-ads', label: 'Google ads' },
   { href: '/personal-branding', label: 'Personal brand' },
+  { href: '/ai-automation', label: 'AI' },
 ];
 
 export const MAIL = 'mailto:info@obsidiansix.com?subject=New%20branding%20project';
+
+// Hero: one piece per client on the ring around the 6 (`open` is a project id or a flyer row),
+// then the pieces that stream past inside it. File names are relative to public/branding.
+export const HERO_RING = [
+  { src: 'altus/card-a', ratio: 560 / 330, client: 'Altus Capitals', label: 'Visiting card', open: 'altus' },
+  { src: 'flyers/star-05', ratio: 420 / 560, client: 'Star Pacific', label: 'Product launch', open: 'Star Pacific' },
+  { src: 'ten/colour-3', ratio: 560 / 396, client: 'TenOnTen Stays', label: 'Logo', open: 'ten' },
+  { src: 'euro/identity', ratio: 396 / 560, client: 'Euro Future', label: 'Identity sheet', open: 'euro' },
+  { src: 'true/card-front', ratio: 560 / 320, client: 'True Value Ventures', label: 'Visiting card', open: 'true' },
+  { src: 'flyers/wealthix-05', ratio: 448 / 560, client: 'Wealthix Advisors', label: 'Campaign creative', open: 'Wealthix Advisors' },
+  { src: 'sporx/board', ratio: 560 / 396, client: 'Sporxcoin', label: 'Logo', open: 'sporx' },
+  { src: 'rez/card', ratio: 1, client: 'Rez My Tour', label: 'Visiting card', open: 'rez' },
+  { src: 'docs/afino-book/03', ratio: 560 / 315, client: 'Afino', label: 'Brand guidelines', open: 'afino' },
+  { src: 'bhopal/cards', ratio: 450 / 560, client: 'Hotel Bhopal Inn', label: 'Visiting card', open: 'bhopal' },
+  { src: 'eurotech/logo-1', ratio: 560 / 396, client: 'Eurotech Xchange', label: 'Logo', open: 'eurotech' },
+];
+export const HERO_TUNNEL = [
+  'wealthix/mockup-sign', 'flyers/star-08', 'docs/altus-profile/01', 'docs/ab-magazine/01', 'euro/card-front', 'flyers/star-02', 'wealthix/mockup-wall',
+  'docs/pachmarhi-tour/01', 'flyers/euro-04', 'altus/logo-1', 'flyers/rez-01', 'wealthix/mockup-cards', 'docs/musawwir-profile/01', 'flyers/bhopal-02',
+];
 
 // Manifesto: words fill from outline to solid as they scroll past; `a` marks accent words
 export const MANIFESTO: { w: string; a?: boolean }[] = [
@@ -45,12 +66,13 @@ export const FAMILIES = [
 
 export const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789&@?!'.split('');
 
+// Real pieces on the turntable, in the order touch-scene.ts builds them
 export const TOUCHPOINTS = [
-  { title: 'Business cards', body: 'Print-ready stationery with finishes chosen to match the brand.' },
-  { title: 'Packaging', body: 'Boxes, labels and sleeves designed around the product and the shelf.' },
-  { title: 'Signage', body: 'Storefront, wayfinding and event signage that reads from across the street.' },
-  { title: 'Digital', body: 'App icons, UI kits and social templates, consistent on every screen.' },
-  { title: 'Merchandise', body: 'Totes, apparel and gifts that people are happy to carry around.' },
+  { title: 'Visiting cards', body: 'Altus Capitals: black and gold, printed on both sides.' },
+  { title: 'Door hangers', body: 'TenOnTen Stays: a door sign guests read from down the corridor.' },
+  { title: 'Stamps', body: 'Wealthix Advisors: a company stamp in English and Arabic.' },
+  { title: 'Social posts', body: 'Star Pacific: product launches designed for the phone first.' },
+  { title: 'Magazines', body: 'AB Capital: a yearly magazine for clients and partners.' },
 ];
 
 export const PROCESS = [

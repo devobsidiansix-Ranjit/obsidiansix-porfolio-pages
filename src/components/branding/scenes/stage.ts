@@ -17,16 +17,16 @@ export type Stage = {
 
 export function createStage(
   mount: HTMLElement,
-  opts: { fov?: number; env?: boolean; aces?: boolean; antialias?: boolean; tick: (t: number, dt: number) => void },
+  opts: { fov?: number; env?: boolean; aces?: boolean; antialias?: boolean; stencil?: boolean; maxDpr?: number; tick: (t: number, dt: number) => void },
 ): Stage | null {
   const small = window.innerWidth < 768;
   let renderer: THREE.WebGLRenderer;
   try {
-    renderer = new THREE.WebGLRenderer({ antialias: opts.antialias ?? true, alpha: true, powerPreference: 'high-performance' });
+    renderer = new THREE.WebGLRenderer({ antialias: opts.antialias ?? true, stencil: opts.stencil ?? false, alpha: true, powerPreference: 'high-performance' });
   } catch {
     return null;
   }
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, small ? 1.5 : 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, small ? 1.5 : opts.maxDpr ?? 2));
   renderer.setClearColor(0x000000, 0);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = opts.aces ? THREE.ACESFilmicToneMapping : THREE.NoToneMapping;

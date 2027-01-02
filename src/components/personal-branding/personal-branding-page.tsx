@@ -612,7 +612,7 @@ export default function PersonalBrandingPage() {
           {NAV.map((n) => (
             <Link key={n.href} href={n.href} onClick={() => setMenuOpen(false)}>{n.label}</Link>
           ))}
-          <span className="font-serif font-normal italic text-[#0070B8]">Personal brand</span>
+          <span className="font-serif font-normal italic text-[#4FB2EA]">Personal brand</span>
         </nav>
         <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm opacity-70">
           {[['Positioning', '.pb-pos'], ['Pillars', '.pb-pillars'], ['Platforms', '.pb-plat'], ['Contact', '.pb-cta']].map(([l, s]) => (
@@ -642,7 +642,7 @@ export default function PersonalBrandingPage() {
               </div>
             </div>
             <div className="pb-spot-ring absolute rounded-full border border-[#0070B8] opacity-0" />
-            <p className="pb-spot-cap absolute left-1/2 top-[14%] -translate-x-1/2 whitespace-nowrap font-mono text-[11px] uppercase tracking-[0.25em] text-[#0070B8] opacity-0 md:top-[12%] md:text-xs">
+            <p className="pb-spot-cap absolute left-1/2 top-[14%] -translate-x-1/2 whitespace-nowrap font-mono text-[11px] uppercase tracking-[0.25em] text-[#4FB2EA] opacity-0 md:top-[12%] md:text-xs">
               Step into the light — scroll
             </p>
           </div>
@@ -655,7 +655,7 @@ export default function PersonalBrandingPage() {
               <h1 className="text-[15.5vw] font-semibold leading-[0.9] tracking-[-0.05em] md:text-[8.4vw]">
                 <span className="pb-hl block">Be known</span>
                 <span className="pb-hl block">for what</span>
-                <span className="pb-hl block">you <span className="font-serif font-normal italic tracking-[-0.02em] text-[#0070B8]">know.</span></span>
+                <span className="pb-hl block">you <span className="font-serif font-normal italic tracking-[-0.02em] text-[#4FB2EA]">know.</span></span>
               </h1>
               <div className="mt-6 flex flex-col gap-6 md:mt-10 md:flex-row md:items-end md:justify-between">
                 <p className="pb-hero-fade max-w-md text-sm leading-relaxed text-[#FFFFFF]/70 md:text-lg">
@@ -722,19 +722,19 @@ export default function PersonalBrandingPage() {
         <section data-bg="#052D69" className="pb-pillars relative h-[100svh] overflow-hidden text-white">
           <div ref={ringMount} className="absolute inset-0" aria-hidden data-cursor="Scroll" />
           <div className="pointer-events-none relative z-10 px-6 pt-20 md:px-10 md:pt-24">
-            <p className={`${label} text-[#0070B8]`}>(02) Content pillars</p>
+            <p className={`${label} text-[#4FB2EA]`}>(02) Content pillars</p>
             <h2 className="pb-pil-title max-w-[18ch] text-[9vw] font-semibold leading-[0.95] tracking-[-0.045em] md:text-[3.6vw]">
               {['Five', 'pillars.'].map((w) => (
                 <span key={w} className="inline-block overflow-hidden pb-[0.08em] align-bottom"><span className="pb-word inline-block">{w}&nbsp;</span></span>
               ))}
-              <span className="inline-block overflow-hidden pb-[0.08em] align-bottom"><span className="pb-word inline-block font-serif font-normal italic text-[#0070B8]">One voice.</span></span>
+              <span className="inline-block overflow-hidden pb-[0.08em] align-bottom"><span className="pb-word inline-block font-serif font-normal italic text-[#4FB2EA]">One voice.</span></span>
             </h2>
           </div>
           <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 grid gap-3 px-6 pb-7 md:grid-cols-[1.1fr_1fr_auto] md:items-end md:gap-12 md:px-10 md:pb-10">
             <Swap text={PILLARS[pillar].title} className="text-[7vw] font-semibold leading-none tracking-[-0.03em] md:text-[2.6vw]" />
             <p key={pillar} className="pb-fade-up hidden max-w-md text-base leading-relaxed text-white/70 md:block">{PILLARS[pillar].body}</p>
             <div className="flex items-center gap-4">
-              <span className="text-sm font-semibold tabular-nums text-[#0070B8]">0{pillar + 1}</span>
+              <span className="text-sm font-semibold tabular-nums text-[#4FB2EA]">0{pillar + 1}</span>
               <div className="h-[2px] w-32 bg-white/15 md:w-40"><div className="pb-pil-bar h-full origin-left scale-x-0 bg-brand-grad" /></div>
               <span className="text-sm font-semibold text-white/50">0{PILLARS.length}</span>
             </div>
@@ -842,9 +842,9 @@ export default function PersonalBrandingPage() {
         {/* 7 — What we do */}
         <section data-bg="#19183A" className="pb-what relative overflow-hidden py-[16vh] text-[#FFFFFF]">
           <div className="px-6 md:px-10">
-            <p className={`${label} text-[#0070B8]`}>(05) What we do</p>
+            <p className={`${label} text-[#4FB2EA]`}>(05) What we do</p>
             <h2 className="pb-split mb-12 max-w-[18ch] text-[10vw] font-semibold leading-[0.92] tracking-[-0.045em] md:mb-16 md:text-[4.6vw]">
-              Everything a name <span className="font-serif font-normal italic text-[#0070B8]">needs to travel.</span>
+              Everything a name <span className="font-serif font-normal italic text-[#4FB2EA]">needs to travel.</span>
             </h2>
           </div>
           <div className="flex flex-col gap-2 md:gap-4" aria-hidden>
@@ -856,7 +856,7 @@ export default function PersonalBrandingPage() {
                       {row.items.map((it) => (
                         <span key={it} className="flex items-center font-display text-[12vw] font-extrabold uppercase leading-[1.05] tracking-[-0.03em] md:text-[7vw]">
                           <span className={row.outline ? 'font-serif font-normal normal-case italic tracking-[-0.02em] text-transparent [-webkit-text-stroke:1.5px_rgba(255, 255, 255,0.7)]' : ''}>{it}</span>
-                          <span className="mx-[0.35em] font-serif text-[0.7em] font-normal normal-case italic text-[#0070B8]">/</span>
+                          <span className="mx-[0.35em] font-serif text-[0.7em] font-normal normal-case italic text-[#4FB2EA]">/</span>
                         </span>
                       ))}
                     </div>
@@ -871,8 +871,8 @@ export default function PersonalBrandingPage() {
               return (
                 <div key={d.title} className="pb-deliv group relative overflow-hidden border-t border-[#FFFFFF]/15 py-7 md:px-6 md:py-10">
                   <span className="absolute inset-0 origin-bottom scale-y-0 bg-brand-grad transition-transform duration-500 ease-[cubic-bezier(0.7,0,0.2,1)] group-hover:scale-y-100" aria-hidden />
-                  <div className="relative flex items-start gap-5 transition-colors duration-500 group-hover:text-[#19183A]">
-                    <Icon className="mt-1 h-6 w-6 shrink-0 text-[#0070B8] transition-colors duration-500 group-hover:text-[#19183A]" strokeWidth={1.6} />
+                  <div className="relative flex items-start gap-5 transition-colors duration-500 group-hover:text-white">
+                    <Icon className="mt-1 h-6 w-6 shrink-0 text-[#4FB2EA] transition-colors duration-500 group-hover:text-white" strokeWidth={1.6} />
                     <div>
                       <h3 className="mb-2 text-xl font-semibold tracking-[-0.02em] md:text-2xl">{d.title}</h3>
                       <p className="text-sm leading-relaxed opacity-70 md:text-base">{d.body}</p>
@@ -887,11 +887,11 @@ export default function PersonalBrandingPage() {
         <CaseStudies current="/personal-branding" />
 
         {/* 8 — CTA + footer */}
-        <section data-bg="#0070B8" className="pb-cta relative flex min-h-[100svh] flex-col justify-between px-6 pb-8 pt-[18vh] text-[#19183A] md:px-10">
+        <section data-bg="#FCEBE0" className="pb-cta relative flex min-h-[100svh] flex-col justify-between px-6 pb-8 pt-[18vh] text-[#19183A] md:px-10">
           <div>
             <p className={`${label} text-[#19183A]`}>(06) Your turn</p>
             <h2 className="pb-cta-title text-[19vw] font-semibold leading-[0.88] tracking-[-0.06em] md:text-[13vw]">
-              Your name, <span className="font-serif font-normal italic text-white">next.</span>
+              Your name, <span className="font-serif font-normal italic text-[#0070B8]">next.</span>
             </h2>
             <div className="mt-12 flex flex-col items-start gap-8 md:flex-row md:items-center md:justify-between">
               <p className="max-w-md text-lg text-[#19183A]/80">

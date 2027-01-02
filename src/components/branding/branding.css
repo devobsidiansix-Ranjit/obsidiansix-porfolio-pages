@@ -52,6 +52,40 @@
   100% { transform: scaleY(0); transform-origin: bottom; }
 }
 
+/* Hero: letters that change weight, the label on a focused piece, the client index */
+.br-wch {
+  font-variation-settings: 'wght' 900;
+}
+.br-piece {
+  transition: opacity 0.25s ease;
+  will-change: transform, opacity;
+}
+.br-index button {
+  position: relative;
+  padding: 6px 0;
+  font-size: clamp(11px, 0.9vw, 14px);
+  font-weight: 500;
+  color: rgba(25, 24, 58, 0.72);
+  transition: color 0.3s ease;
+}
+.br-index button::before {
+  content: '';
+  position: absolute;
+  inset: -13px 0 auto;
+  height: 3px;
+  background: #0070b8;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.br-index button:hover,
+.br-index button[data-on] {
+  color: #0070b8;
+}
+.br-index button[data-on]::before {
+  transform: scaleX(1);
+}
+
 /* Manifesto: each word is an outline with a liquid fill that rises inside it (--f: 0..1) */
 .br-word {
   position: relative;
@@ -134,6 +168,58 @@
   .br-swap-ch,
   .br-fade-up,
   .br-scroll-line {
+    animation: none;
+  }
+}
+
+/* ---------- Real work ---------- */
+/* Project artwork: placed by percentages of its area, desktop and phone separately */
+.br-art {
+  left: var(--xm);
+  top: var(--ym);
+  width: var(--wm);
+  transform: translate(-50%, -50%) rotate(var(--r));
+  will-change: transform, opacity;
+}
+@media (min-width: 768px) {
+  .br-art {
+    left: var(--x);
+    top: var(--y);
+    width: var(--w);
+  }
+}
+
+.br-sheet {
+  box-shadow: 0 12px 30px rgba(25, 24, 58, 0.16);
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@media (hover: hover) {
+  .br-sheet:hover {
+    transform: translateY(-10px);
+  }
+}
+
+.br-reader {
+  animation: br-reader-in 0.35s ease both;
+}
+.br-reader-img {
+  animation: br-reader-img 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes br-reader-in {
+  from { opacity: 0; }
+}
+@keyframes br-reader-img {
+  from { opacity: 0; transform: translateY(14px) scale(0.985); }
+}
+.br-root button:focus-visible,
+.br-root a:focus-visible,
+.br-reader button:focus-visible {
+  outline: 3px solid #4fb2ea;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .br-reader,
+  .br-reader-img {
     animation: none;
   }
 }

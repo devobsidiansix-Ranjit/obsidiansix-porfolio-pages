@@ -9,6 +9,7 @@ export const NAV = [
   { href: '/meta-ads', label: 'Meta Ads' },
   { href: '/google-ads', label: 'Google Ads' },
   { href: '/personal-branding', label: 'Personal branding' },
+  { href: '/ai-automation', label: 'AI' },
 ];
 
 export const MAIL = 'mailto:info@obsidiansix.com?subject=Reels%20enquiry';

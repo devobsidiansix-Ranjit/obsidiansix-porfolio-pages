@@ -11,7 +11,8 @@ export type CaseStudyRoute =
   | '/branding'
   | '/meta-ads'
   | '/google-ads'
-  | '/personal-branding';
+  | '/personal-branding'
+  | '/ai-automation';
 
 type Study = {
   href: CaseStudyRoute;
@@ -151,6 +152,24 @@ const STUDIES: Study[] = [
       </div>
     ),
   },
+  {
+    href: '/ai-automation',
+    title: 'AI Automation',
+    kind: 'Hotels · Restaurants · Sales',
+    blurb: 'Working software that runs the front desk, the kitchen and the follow-ups.',
+    accent: '#E7F5FD',
+    visual: (
+      <div className={V}>
+        <div className="cs-city">
+          {[3, 5, 2].map((floors, b) => (
+            <span key={b}>
+              {Array.from({ length: floors * 2 }, (_, i) => <i key={i} style={{ '--d': `${((i * 7 + b * 3) % 9) * 0.09}s` } as CSSProperties} />)}
+            </span>
+          ))}
+        </div>
+      </div>
+    ),
+  },
 ];
 
 function StudyCard({ study, index, shown }: { study: Study; index: number; shown: boolean }) {
@@ -256,10 +275,10 @@ export default function CaseStudies({ current }: { current: CaseStudyRoute }) {
       <div className="mx-auto w-full max-w-[1500px]">
         <div className="mb-12 flex flex-col justify-between gap-8 sm:mb-16 lg:flex-row lg:items-end">
           <div>
-            <p className="cs-head-fade font-mono text-[11px] uppercase tracking-[0.2em] text-[#0070B8]">(Explore more)</p>
+            <p className="cs-head-fade font-mono text-[11px] uppercase tracking-[0.2em] text-[#4FB2EA]">(Explore more)</p>
             <h2 className="mt-4 overflow-hidden font-display text-[14vw] font-black uppercase leading-[0.86] tracking-[-0.045em] sm:text-[9vw] lg:text-[7.2vw]">
               <span className="cs-head-line block">Case</span>
-              <span className="cs-head-line block font-serif font-normal normal-case italic text-[#0070B8]" style={{ '--d': '0.1s' } as CSSProperties}>
+              <span className="cs-head-line block font-serif font-normal normal-case italic text-[#4FB2EA]" style={{ '--d': '0.1s' } as CSSProperties}>
                 studies
               </span>
             </h2>
@@ -276,10 +295,10 @@ export default function CaseStudies({ current }: { current: CaseStudyRoute }) {
           <a
             href="mailto:info@obsidiansix.com"
             data-cursor="Hello"
-            className={`cs-card cs-cta group relative block ${shown ? 'is-in' : ''}`}
+            className={`cs-card cs-cta group relative block sm:col-span-2 lg:col-span-4 ${shown ? 'is-in' : ''}`}
             style={{ '--accent': '#0070B8', '--i': list.length } as CSSProperties}
           >
-            <div className="cs-card-inner relative flex h-full min-h-[18rem] flex-col justify-between overflow-hidden rounded-[22px] bg-brand-grad p-5 text-white sm:p-6">
+            <div className="cs-card-inner relative flex h-full min-h-[16rem] flex-col justify-between overflow-hidden rounded-[22px] bg-brand-grad p-5 text-white sm:p-6">
               <span className="font-mono text-[10px] uppercase tracking-[0.18em]">(Next up)</span>
               <h3 className="font-display text-[2.2rem] font-black uppercase leading-[0.9] tracking-[-0.035em]">
                 Your project
@@ -319,6 +338,11 @@ const CSS = `
 .cs-fg-dim{color:rgba(255, 255, 255,.6)}
 .cs-arrow-glyph{display:inline-block;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
 .cs-card:hover .cs-arrow-glyph{transform:translate(3px,-3px)}
+@media(min-width:640px){.cs-cta{aspect-ratio:auto}}
+.cs-city{display:flex;align-items:flex-end;gap:10px;height:78%}
+.cs-city span{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:9px;border:1.5px solid currentColor;border-bottom-width:4px}
+.cs-city i{width:13px;height:15px;background:currentColor;opacity:.22;transition:opacity .3s ease var(--d)}
+.cs-card:hover .cs-city i{opacity:1}
 .cs-cta:hover .cs-arrow-glyph{transform:translateX(4px)}
 .cs-cta .cs-card-inner{transition:transform .35s ease,background-color .35s ease}
 .cs-cta:hover .cs-card-inner{background:#FFFFFF;color:#19183A}

@@ -1097,6 +1097,9 @@ export default function SocialOrganicPage() {
           <Link href="/personal-branding" className="hidden hover:underline xl:inline">
             Personal branding
           </Link>
+          <Link href="/ai-automation" className="hover:underline">
+            AI
+          </Link>
           <a href="mailto:info@obsidiansix.com" className="hover:underline">
             Contact
           </a>

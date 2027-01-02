@@ -1053,6 +1053,9 @@ export default function NothinHero({
               <Link href="/personal-branding" onClick={() => setMenuOpen(false)} className="hover:opacity-70">
                 PERSONAL BRANDING
               </Link>
+              <Link href="/ai-automation" onClick={() => setMenuOpen(false)} className="hover:opacity-70">
+                AI AUTOMATION
+              </Link>
               <a href="mailto:info@obsidiansix.com" onClick={() => setMenuOpen(false)} className="hover:opacity-70">
                 CONTACT
               </a>
